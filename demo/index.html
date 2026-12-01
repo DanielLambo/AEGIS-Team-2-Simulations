@@ -687,6 +687,8 @@ const ICON = {
 const T1_ON_LIGHT = {EXECUTING: "#17794a", READY: "#1c5fc0", VALIDATING: "#1c5fc0", REPLANNING: "#6b3fc4", HOLD: "#b25a00", FAULT: "#c23b2e", COMPLETED: "#9a6400", CANCELLED: "#5b6b88", IDLE: "#5b6b88", REJECTED: "#c23b2e"};
 const SHORT = m => {                             // a few characters for the package label
   const ev = m.p.event, code = m.p.fault_code;
+  if (m.ty === "nav.state") return "T5 state";
+  if (m.ty === "nav.route_blocked") return "T5 alert";
   if (m.ty === "NAV_STATUS") return ev ? ({STOP_REQUESTED: "Stopping", STOP_CONFIRMED: "Stopped", ROUTE_BLOCKED: "Replan", LINK_RESTORED: "Outage", BOUNDARY_WARNING: "Boundary"}[ev] || "Status") : "Status";
   return {ROUTE_BLOCKED: "Detour", REROUTE_ESTIMATE: "Estimate", ARRIVAL: "Arrival", FAULT_CLEARED: "Cleared"}[m.ty]
     || {NO_VALID_ROUTE: "No route", POSITION_UNRELIABLE: "Position", MISSION_REJECTED: "Rejected", STOP_NOT_CONFIRMED: "Stop fault"}[code] || "Fault";
@@ -700,6 +702,8 @@ const T1_PLAIN = {IDLE: "No mission yet", VALIDATING: "Checking the mission", RE
 function friendly(m) {                         // what a frame is, without the field names
   const ev = m.p.event, code = m.p.fault_code;
   if (m.ty === "NAV_STATUS") return ev ? ({STOP_REQUESTED: "Stopping notice", STOP_CONFIRMED: "Stopped notice", ROUTE_BLOCKED: "Replanning notice", LINK_RESTORED: "Link outage report", BOUNDARY_WARNING: "Boundary warning"}[ev] || "Status update") : "Status update";
+  if (m.ty === "nav.state") return "Team 5 vehicle state (nav.state)";
+  if (m.ty === "nav.route_blocked") return "Team 5 route-blocked alert";
   if (m.ty === "ROUTE_BLOCKED") return "Detour proposal";
   if (m.ty === "REROUTE_ESTIMATE") return "Route distance estimate";
   if (m.ty === "ARRIVAL") return "Arrival report";

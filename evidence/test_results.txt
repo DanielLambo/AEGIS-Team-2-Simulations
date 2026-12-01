@@ -1,6 +1,6 @@
 PROJECT AEGIS  Team 2 Navigation & Autonomy  verification run
-Run 2026-11-30 20:56:58 CST   Python 3.14.7   command: python -m unittest discover -s tests -v
-Result: 45 of 45 passed in 5.4 s
+Run 2026-11-30 21:04:17 CST   Python 3.14.7   command: python -m unittest discover -s tests -v
+Result: 47 of 47 passed in 4.1 s
 
 PASS  NAV-021  test_nav021_blocked_route_stops_replans_and_waits_for_team1
         Stop, propose a detour, and move again only after Team 1 approves it.
@@ -67,7 +67,7 @@ PASS  NAV-019  test_nav019_arrival_only_inside_the_tolerance
 PASS  NAV-020  test_nav020_reports_completion_and_leaves_the_mission_to_team1
         Team 1 accepts our ARRIVAL; the mission completes only when Team 1 says so.
 PASS  SYSTEM   test_cross_team_envelope_matches_team5s_fields
-        Every frame carries the 13 envelope fields Team 1 proposed (Team 5's format), on I6.
+        Every frame carries the 13 envelope fields Team 1 proposed (Team 5's format), on I6, addressed as Team 5's routing table says.
 PASS  IF-T1    test_if_t1_all_six_team2_message_types_are_exercised
         The scenarios use every message type Team 1 allows from Team 2.
 PASS  IF-T1    test_if_t1_every_frame_passes_team1_validation_after_a_json_round_trip
@@ -84,6 +84,10 @@ PASS  IF-T4    test_if_t4_mode3_caps_speed_at_one_metre_per_second
         In Team 4's Mode 3 (degraded) the speed limit drops to 1.0 m/s.
 PASS  IF-T4    test_if_t4_stop_is_confirmed_only_by_team4s_power_health_rule
         Team 4: stopped = speed 0.0 and both motor brakes engaged, or EMERGENCY_STOP mode.
+PASS  IF-T5    test_if_t5_messages_match_team5s_schema_exactly
+        nav.state and nav.route_blocked carry exactly the fields Team 5's schema requires, with the right types. Checked against Team 5's own schema file, no packages needed.
+PASS  IF-T5    test_if_t5_nav_state_shows_origin_moving_and_destination
+        Team 5's payload controller sees at_origin, then moving, then at_destination stopped.
 PASS  SYSTEM   test_state_machine_uses_only_the_twelve_documented_transitions
         Every state change in every scenario is one of the 12 transitions in document 04.
 PASS  SYSTEM   test_team1_code_is_unmodified_and_its_own_tests_still_pass

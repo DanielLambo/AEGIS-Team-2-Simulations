@@ -238,8 +238,12 @@ class Harness:
             round(progress.remaining_m, 1) if progress else 0])
 
     def deliver(self, frame):
-        """Team 3 carries one frame to Team 1, which rebuilds and checks the message."""
+        """Team 3 carries one frame to its receivers. Team 1 checks what it gets."""
         envelope = frame["envelope"]
+        if "team1.integration" not in envelope["dst"]:       # Team 5 stand-in: delivered
+            record = next(m for m in self.messages if m["envelope"]["msg_id"] == envelope["msg_id"])
+            record.update(result="DELIVERED", i_delivered=len(self.frames), bytes=frame["bytes"])
+            return
         # Team 1's code still takes only SubsystemMessage, so the Team 3 stand-in converts.
         result = self.team1(f"Team 3 delivered {envelope['type']} to Team 1.",
                             self.manager.receive_subsystem_message,

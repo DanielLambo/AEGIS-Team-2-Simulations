@@ -22,6 +22,7 @@ from integration.scenarios import SCENARIOS
 from team2_nav import behavior, config, follower, mission_input, planner, status  # noqa: F401
 from team2_nav.interfaces import NavState, TRANSITIONS
 from team2_nav.requirements import REQUIREMENTS
+from team2_nav.status import TEAM1_TYPES
 from team2_nav.trace import BLOCKS
 from team2_nav.world import SITE, Geo
 import narrative
@@ -88,22 +89,28 @@ def pack(key, title, script, blocks):
 
     results = sorted({m["result"] for m in h.messages})
     messages = [{"seq": m["seq"], "i": m["i"], "d": m["i_delivered"], "r": results.index(m["result"]),
-                 "n": m["bytes"], "ty": m["envelope"]["type"], "p": m["envelope"]["body"],
+                 "n": m["bytes"], "ty": TEAM1_TYPES.get(m["envelope"]["type"], m["envelope"]["type"]),
+                 "wire": m["envelope"]["type"], "p": m["envelope"]["body"],
                  "id": m["envelope"]["msg_id"], "ts": m["envelope"]["sent_at"],
                  "mid": m["envelope"]["mission_id"], "rt": 1 if m["routine"] else 0}
                 for m in h.messages]
     hazards = [{"name": z["name"], "shape": z["shape"], "i": z["i"],
                 "known": 0 if z["known"] else z.get("known_i")} for z in h.hazards]
     about = narrative.SCENARIOS[key]
+    t1 = [m for m in h.messages if m["envelope"]["dst"] == ["team1.integration"]]
+    t5 = [m for m in h.messages if m["envelope"]["dst"] != ["team1.integration"]]
     summary = {
         "key": key, "title": title, "duration_s": h.t, "cycles": len(h.frames),
         "nav_final": h.nav.state.value, "team1_final": h.manager.state.value,
         "team1_history": [s.value for s in h.manager.history],
-        "frames_queued": len(h.messages),
-        "accepted": sum(m["result"] == "ACCEPTED" for m in h.messages),
-        "superseded": sum(m["result"] == "SUPERSEDED" for m in h.messages),
-        "refused": sum(m["result"].startswith("REFUSED") for m in h.messages),
-        "max_frame_bytes": max(m["bytes"] for m in h.messages),
+        "frames_queued": len(t1),
+        "accepted": sum(m["result"] == "ACCEPTED" for m in t1),
+        "superseded": sum(m["result"] == "SUPERSEDED" for m in t1),
+        "refused": sum(m["result"].startswith("REFUSED") for m in t1),
+        "max_frame_bytes": max(m["bytes"] for m in t1),
+        "team5_frames": len(t5),
+        "team5_delivered": sum(m["result"] == "DELIVERED" for m in t5),
+        "team5_max_bytes": max(m["bytes"] for m in t5),
         "violations": h.violations,
         "distance_m": round(sum(v * DT for v in cols["v"])),
     }
@@ -215,7 +222,9 @@ def main():
                   f"   Navigation final state: {s['nav_final']}   Team 1 final state: {s['team1_final']}",
                   f"   Team 1 state history: {' > '.join(s['team1_history'])}",
                   f"   Frames queued {s['frames_queued']}: accepted {s['accepted']}, superseded "
-                  f"{s['superseded']}, refused by Team 1 {s['refused']}; largest {s['max_frame_bytes']} bytes",
+                  f"{s['superseded']}, refused by Team 1 {s['refused']}; largest {s['max_frame_bytes']} bytes\n"
+                  f"   Team 5 frames {s['team5_frames']}: delivered {s['team5_delivered']}; "
+                  f"largest {s['team5_max_bytes']} bytes",
                   f"   Cycles on forbidden ground: {s['violations']}", ""]
     (EVIDENCE / "scenario_runs.txt").write_text("\n".join(lines))
 

@@ -11,6 +11,7 @@ from .config import ARRIVAL_TOL_M, LINK_LOSS_S, POS_SIGMA_MAX_M, STOP_CONFIRM_TI
 from .interfaces import NavState, StopRequest, TRANSITIONS
 from .planner import plan_route
 from .status import miles
+from .world import SITE
 from .trace import block, emit
 
 S = NavState
@@ -32,6 +33,8 @@ class BehaviorController:
         self.detour = None           # route proposed to Team 1, not yet approved
         self.gave_up_on = None       # mission already reported as having no valid route
         self.held_for_payload = None  # mission whose departure Team 5 is holding (reported once)
+        self.fix = self.feedback = None   # this cycle's inputs, for Team 5's nav.state
+        self.blocked_at = None            # where the route was found blocked
 
     # ---- the control cycle ---------------------------------------------------
     @block("F5", reqs="NAV-004 NAV-021 NAV-023 NAV-025 NAV-026", part="Behavior controller",
@@ -41,6 +44,7 @@ class BehaviorController:
     def step(self, now, fix, feedback, link, detections=(), interlock=None):
         """One 5 Hz cycle: read every input, decide, return the command for Team 4."""
         self.now = self.reporter.clock = now
+        self.fix, self.feedback = fix, feedback
         self.watch_link(link)                          # IF-T3
         self.watch_position(fix)                       # position source
         for command in self.missions.commands:         # IF-T1
@@ -84,7 +88,8 @@ class BehaviorController:
             for name, shape in detections:
                 self.grid.add_obstacle(name, shape)
         if self.missions.live:                         # NAV-017: 1 Hz while the mission is active
-            self.reporter.heartbeat(now, self.state, fix, self.follower.progress, link)
+            self.reporter.heartbeat(now, self.state, fix, self.follower.progress, link,
+                                    self.team5_state(fix, feedback))
         if self.state is S.NAVIGATING:
             return self.follower.guide(fix, feedback.speed_limit_mps)   # IF-T4 drive command
         if self.state is S.IDLE:
@@ -160,6 +165,39 @@ class BehaviorController:
             "fault_code": "NO_VALID_ROUTE", "severity": "WARNING",
             "destination": self.missions.tasking.destination})
 
+    # ---- IF-T5: Team 5's nav.state (their contract, interface I6) --------------
+    def latlon(self, x, y):
+        lat, lon = self.geo.to_latlon(x, y)
+        return {"lat": lat, "lon": lon}
+
+    @block("F5", reqs="NAV-018", part="Behavior controller", iface="IF-T5", added=6)
+    def team5_state(self, fix, feedback):
+        """Exactly the nine nav.state fields Team 5's schema requires, nothing else."""
+        moving = feedback.actual_speed_mps > 0.0
+        progress, route, tasking = self.follower.progress, self.follower.route, self.missions.tasking
+        done = progress.done_m if progress else 0.0
+        left = progress.remaining_m if progress else 0.0
+        here = (fix.x, fix.y)
+        goal = self.geo.to_local(tasking.dest_lat, tasking.dest_lon) if tasking else None
+        if not self.position_ok or self.stop_fault:
+            health = "FAULT"
+        elif not self.link_ok or self.state in (S.REPLANNING, S.STOPPING, S.STOPPED):
+            health = "WARN"
+        else:
+            health = "OK"
+        return {
+            "moving": moving,
+            "speed_mps": round(feedback.actual_speed_mps, 2),
+            "position": self.latlon(*here),
+            "at_destination": bool(goal) and not moving and math.dist(here, goal) <= ARRIVAL_TOL_M,
+            "at_origin": not moving and math.dist(here, SITE["start"][:2]) <= ARRIVAL_TOL_M,
+            "eta_s": (round(left / feedback.speed_limit_mps, 1)
+                      if self.state is S.NAVIGATING and progress else None),
+            "progress_pct": min(100.0, round(100.0 * done / (done + left), 1)) if done + left else 0.0,
+            "route": [self.latlon(*p) for p in route.waypoints] if route else [],
+            "health": health,
+        }
+
     # ---- NAV-027 departure interlock (Team 5) -----------------------------------
     @block("F2", reqs="NAV-027", part="Behavior controller", iface="IF-T5", added=6)
     def departure_permitted(self, interlock):
@@ -194,6 +232,7 @@ class BehaviorController:
     def on_route_blocked(self, seen):
         """The route ahead is no longer drivable: stop and say we are replanning."""
         cause = "off the planned route" if seen.off_route else "obstacle on the route ahead"
+        self.blocked_at = self.latlon(self.fix.x, self.fix.y)
         self.detour = None
         self.go(S.REPLANNING, f"{cause}; stop requested.")
         self.reporter.send("NAV_STATUS", {"status": "REPLANNING", "event": "ROUTE_BLOCKED",
@@ -213,6 +252,10 @@ class BehaviorController:
         self.reporter.send("ROUTE_BLOCKED", {
             "reason": "obstacle", "estimated_distance_miles": max(0.001, miles(route.length_m)),
             "basis": "remaining travel on the detour"})
+        self.reporter.send_team5("nav.route_blocked", {
+            "reason": "obstacle", "blocked_at": self.blocked_at or self.latlon(fix.x, fix.y),
+            "new_route": [self.latlon(*p) for p in route.waypoints],
+            "new_eta_s": round(route.length_m / self.feedback.speed_limit_mps, 1)})
         emit("DETOUR_PROPOSED", f"Detour of {route.length_m:.0f} m sent to Team 1. "
                                 f"Holding until Team 1 approves it.")
 
@@ -365,6 +408,7 @@ class BehaviorController:
         miss = math.dist((fix.x, fix.y), self.follower.route.waypoints[-1])
         self.reporter.send("ARRIVAL", {"arrived": True, "lat": lat, "lon": lon,
                                        "miss_m": round(miss, 1)})
+        self.reporter.send_team5("nav.state", self.team5_state(fix, self.feedback))
         self.go(S.IDLE, "navigation completion reported; Team 1 decides mission completion.")
         self.follower.route = self.follower.progress = None
         self.missions.close()
