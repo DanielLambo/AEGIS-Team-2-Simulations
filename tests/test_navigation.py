@@ -4,9 +4,11 @@ requirement ID, plus interface-contract and scenario tests.
 Run from the project folder:  python -m unittest discover -s tests -v
 """
 import functools
+import importlib.util
 import io
 import json
 import math
+import pathlib
 import unittest
 from unittest import mock
 
@@ -21,7 +23,7 @@ from team2_nav import config
 from team2_nav.behavior import build_navigation
 from team2_nav.interfaces import LinkStatus, NavState, TRANSITIONS
 from team2_nav.planner import plan_route
-from team2_nav.status import TEAM1_TYPES, WIRE_TYPES, team1_message
+from team2_nav.status import TEAM1_TYPES, TEAM5_ROUTES, WIRE_TYPES, team1_message
 from team2_nav.world import SITE, build_site, inside_shape
 
 START = SITE["start"][:2]
@@ -45,6 +47,19 @@ def run_script(script):
 def events(h, kind=None, actor=None):
     return [e for e in h.events if (kind is None or e["kind"] == kind)
             and (actor is None or e["actor"] == actor)]
+
+
+def team1_frames(h):
+    return [m for m in h.messages if m["envelope"]["dst"] == ["team1.integration"]]
+
+
+def team5_frames(h, kind=None):
+    return [m for m in h.messages if m["envelope"]["type"] in TEAM5_ROUTES
+            and (kind is None or m["envelope"]["type"] == kind)]
+
+
+TEAM5_SCHEMA = json.loads((pathlib.Path(__file__).resolve().parent.parent / "contracts"
+                           / "team5_messages.schema.json").read_text())
 
 
 def frames_of_type(h, message_type):
@@ -230,7 +245,7 @@ class F5_MonitorProgress(unittest.TestCase):
 
     def test_nav018_status_carries_what_the_operator_display_needs(self):
         """Each status has state, position, progress, distance remaining and link quality."""
-        payload = next(m for m in ran("nominal").messages if m["routine"])["envelope"]["body"]
+        payload = frames_of_type(ran("nominal"), "NAV_STATUS")[0]["envelope"]["body"]
         self.assertEqual(set(payload), {"status", "lat", "lon", "progress_pct",
                                         "remaining_miles", "link"})
 
@@ -422,7 +437,7 @@ class InterfaceContract(unittest.TestCase):
     def test_if_t1_every_frame_passes_team1_validation_after_a_json_round_trip(self):
         """Each frame survives JSON and converts into a SubsystemMessage Team 1's validate() accepts."""
         for key, _, _ in SCENARIOS:
-            for m in ran(key).messages:
+            for m in team1_frames(ran(key)):
                 rebuilt = team1_message(json.loads(json.dumps(m["envelope"])))
                 rebuilt.validate()
                 self.assertEqual((rebuilt.source, rebuilt.destination), ("TEAM2", "TEAM1"))
@@ -430,13 +445,13 @@ class InterfaceContract(unittest.TestCase):
     def test_if_t1_all_six_team2_message_types_are_exercised(self):
         """The scenarios use every message type Team 1 allows from Team 2."""
         used = {TEAM1_TYPES[m["envelope"]["type"]] for key, _, _ in SCENARIOS
-                for m in ran(key).messages}
+                for m in team1_frames(ran(key))}
         self.assertEqual(used, MESSAGE_TYPES["TEAM2"])
 
     def test_if_t1_team1_accepts_every_frame_except_after_cancel(self):
         """Team 1 accepts all delivered frames; the only refusals are the known DEF-02 case."""
         for key, _, _ in SCENARIOS:
-            for m in ran(key).messages:
+            for m in team1_frames(ran(key)):
                 if m["result"].startswith("REFUSED"):
                     self.assertIn("CANCELLED", m["result"], key)
                 else:
@@ -445,7 +460,8 @@ class InterfaceContract(unittest.TestCase):
     def test_if_t3_frames_are_small_and_held_while_the_link_is_down(self):
         """Frames stay under 400 bytes; during the outage nothing is delivered, then the queue flushes."""
         h = ran("comms")
-        self.assertLess(max(m["bytes"] for key, _, _ in SCENARIOS for m in ran(key).messages), 400)
+        self.assertLess(max(m["bytes"] for key, _, _ in SCENARIOS for m in team1_frames(ran(key))), 400)
+        self.assertLess(max(m["bytes"] for key, _, _ in SCENARIOS for m in team5_frames(ran(key))), 1024)
         lost, restored = events(h, "LINK_LOST")[0], events(h, "LINK_RESTORED")[0]
         during = [m for m in h.messages if lost["i"] < (m["i_delivered"] or -1) < restored["i"]]
         self.assertFalse(during)
@@ -472,16 +488,66 @@ class InterfaceContract(unittest.TestCase):
 
 
     def test_cross_team_envelope_matches_team5s_fields(self):
-        """Every frame carries the 13 envelope fields Team 1 proposed (Team 5's format), on I6."""
+        """Every frame carries the 13 envelope fields Team 1 proposed (Team 5's format), on I6,
+        addressed as Team 5's routing table says."""
         fields = {"v", "msg_id", "type", "iface", "src", "dst", "sent_at", "priority",
                   "mission_id", "payload_id", "corr_id", "buffered", "body"}
         for key, _, _ in SCENARIOS:
             for m in ran(key).messages:
                 env = m["envelope"]
                 self.assertEqual(set(env), fields, key)
-                self.assertEqual((env["v"], env["iface"], env["src"], env["dst"], env["priority"]),
-                                 (1, "I6", "team2.nav", ["team1.integration"], 2))
+                self.assertEqual((env["v"], env["iface"], env["src"]), (1, "I6", "team2.nav"))
+                expected = TEAM5_ROUTES.get(env["type"], (["team1.integration"], 2))
+                self.assertEqual((env["dst"], env["priority"]), expected, env["type"])
                 self.assertTrue(env["sent_at"].endswith("Z"))
+
+    def test_if_t5_messages_match_team5s_schema_exactly(self):
+        """nav.state and nav.route_blocked carry exactly the fields Team 5's schema requires,
+        with the right types. Checked against Team 5's own schema file, no packages needed."""
+        defs = TEAM5_SCHEMA["$defs"]
+        shape = {"nav.state": defs["NavState"], "nav.route_blocked": defs["RouteBlocked"]}
+        types = {"boolean": bool, "number": (int, float), "string": str, "array": list, "object": dict}
+        seen = set()
+        for key, _, _ in SCENARIOS:
+            for m in team5_frames(ran(key)):
+                kind, body = m["envelope"]["type"], m["envelope"]["body"]
+                spec = shape[kind]
+                seen.add(kind)
+                self.assertEqual(set(body), set(spec["required"]), kind)
+                for name, rule in spec["properties"].items():
+                    value = body[name]
+                    if "$ref" in rule or rule.get("items", {}).get("$ref"):
+                        points = value if isinstance(value, list) else [value]
+                        for p in points:
+                            self.assertEqual(set(p), {"lat", "lon"}, name)
+                    elif "anyOf" in rule:
+                        self.assertTrue(value is None or isinstance(value, (int, float)), name)
+                    else:
+                        self.assertIsInstance(value, types[rule["type"]], name)
+                        if "enum" in rule:
+                            self.assertIn(value, rule["enum"], name)
+        self.assertEqual(seen, {"nav.state", "nav.route_blocked"})
+
+    @unittest.skipUnless(importlib.util.find_spec("jsonschema"), "jsonschema not installed")
+    def test_if_t5_messages_pass_team5s_full_schema_validator(self):
+        """With the jsonschema package installed, run Team 5's full schema on every Team 5 frame."""
+        from jsonschema import Draft202012Validator, FormatChecker
+        mapping = TEAM5_SCHEMA["discriminator"]["mapping"]
+        for key, _, _ in SCENARIOS:
+            for m in team5_frames(ran(key)):
+                env = m["envelope"]
+                spec = dict(TEAM5_SCHEMA["$defs"][mapping[env["type"]].split("/")[-1]])
+                spec["$defs"] = TEAM5_SCHEMA["$defs"]
+                errors = list(Draft202012Validator(spec, format_checker=FormatChecker())
+                              .iter_errors(env))
+                self.assertEqual(errors, [], f"{key} {env['type']}")
+
+    def test_if_t5_nav_state_shows_origin_moving_and_destination(self):
+        """Team 5's payload controller sees at_origin, then moving, then at_destination stopped."""
+        states = [m["envelope"]["body"] for m in team5_frames(ran("nominal"), "nav.state")]
+        self.assertTrue(states[0]["at_origin"] and not states[0]["moving"])
+        self.assertTrue(any(s["moving"] and s["eta_s"] for s in states))
+        self.assertTrue(states[-1]["at_destination"] and not states[-1]["moving"])
 
     def test_if_t3_frames_replayed_after_an_outage_are_marked_buffered(self):
         """Frames held while the link was down arrive with buffered true; live frames do not."""

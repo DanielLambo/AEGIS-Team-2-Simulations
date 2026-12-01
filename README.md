@@ -7,7 +7,7 @@ Teams 3, 4 and 5 are Team 2 stand-ins (`integration/stubs.py`).
 ## Run it
 
 ```bash
-python -m unittest discover -s tests -v   # 45 verification tests
+python -m unittest discover -s tests -v   # 48 verification tests (47 run, 1 needs jsonschema)
 python trade_study.py                     # Sprint 3 trade studies
 python build_demo.py                      # run all 7 scenarios, write evidence + the demo page
 ```
@@ -38,10 +38,10 @@ To see the demo without running anything, open `AEGIS_Navigation_Demo.html` in t
   `MissionState`. Authorization means Team 1 is `EXECUTING`. Detour lengths go to Team 1 as
   `estimated_distance_miles`, the remaining distance along the proposed detour (confirmed by Team 1, 30 Nov). Each Team 1 state change becomes one
   command: start, hold, resume, reroute approved, cancel.
-- **Out to Team 3 (IF-T3):** one JSON Lines frame per message, under 400 bytes (largest 369), in
-  `StatusReporter.outbox`, in the cross-team envelope below. Each report first passes Team 1's own
-  `validate()`. While the link is down, event frames are kept and only the newest routine status is
-  kept; frames replayed after an outage carry `buffered: true`.
+- **Out to Team 3 (IF-T3):** one JSON Lines frame per message in `StatusReporter.outbox`, in the
+  cross-team envelope below: a Team 1 stream (under 400 bytes) and a Team 5 stream. While the link
+  is down, event frames are kept and only the newest routine status of each kind is kept; frames
+  replayed after an outage carry `buffered: true`.
 - **In from Team 5 (IF-T5), agreed 30 Nov 2026:** `payload.interlock` (`departure_permitted`, `reason`)
   on I6. Navigation will not depart while it is false, and treats a missing interlock as false
   (NAV-027). It gates departure only: Team 5 sets it false by design once the vehicle is travelling,
@@ -57,28 +57,39 @@ To see the demo without running anything, open `AEGIS_Navigation_Demo.html` in t
 
 ## Cross-team message envelope (adopted 30 Nov 2026)
 
-Team 1 proposed moving every team to Team 5's JSON Lines envelope, and we adopted it. Each frame:
+Team 1 proposed moving every team to Team 5's JSON Lines envelope, and we adopted it. Every frame has
+the same 13 envelope fields (`v`, `msg_id` as a UUID, `type`, `iface: "I6"`, `src: "team2.nav"`,
+`dst`, `sent_at`, `priority`, `mission_id`, `payload_id`, `corr_id`, `buffered`, `body`). We send two
+streams, because Team 1's code and Team 5's schema require different bodies:
 
-```json
-{"v": 1, "msg_id": "T2-IRONHAWK-01-0125", "type": "nav.state", "iface": "I6",
- "src": "team2.nav", "dst": ["team1.integration"], "sent_at": "2026-11-30T08:10:21.000Z",
- "priority": 2, "mission_id": "IRONHAWK-01", "payload_id": null, "corr_id": null,
- "buffered": false, "body": {"status": "NAVIGATING", "lat": 34.784347, "lon": -86.568973, "...": "..."}}
-```
+**To Team 1** (`dst: ["team1.integration"]`, priority 2): the six types Team 1's code accepts, with
+the fields it reads. Each is checked by Team 1's own `SubsystemMessage.validate()` before it leaves.
 
-| Team 1 type (still checked) | Sent as |
+| Team 1 type | Sent as |
 |---|---|
-| `NAV_STATUS` | `nav.state` (Team 5's name) |
-| `ROUTE_BLOCKED` | `nav.route_blocked` (Team 5's name) |
-| `REROUTE_ESTIMATE` | `nav.reroute_estimate` (our proposal) |
-| `ARRIVAL` | `nav.arrival` (our proposal) |
-| `FAULT_REPORT` / `FAULT_CLEARED` | `fault.raised` / `fault.cleared` (Team 5's names) |
+| `NAV_STATUS` | `t1.nav_status` |
+| `ROUTE_BLOCKED` | `t1.route_blocked` |
+| `REROUTE_ESTIMATE` | `t1.reroute_estimate` |
+| `ARRIVAL` | `t1.arrival` |
+| `FAULT_REPORT` / `FAULT_CLEARED` | `t1.nav_fault` / `t1.nav_fault_cleared` |
 
-Endpoint names (`team2.nav`, `team1.integration`) and interface `I6` come from Team 5's interface
-sheet. All our messages are status, so `priority` is 2. **Interim step:** Team 1's code still accepts
-only `SubsystemMessage`, so the Team 3 stand-in converts each frame back (`status.team1_message`)
-before handing it to Team 1. When Team 1 switches, that conversion is deleted. Our `nav.state` body
-does not yet carry every field Team 5 listed (speed, ETA, route, at origin).
+**To Team 5**, exactly as their contract and schema define:
+
+| Type | Receivers (Team 5's routing table) | Priority | When |
+|---|---|---|---|
+| `nav.state` | `vehicle.payload_controller`, `ground.status_monitor` | 2 | 1 Hz, and on arrival |
+| `nav.route_blocked` | `ground.status_monitor`, `ground.alert_manager` | 1 | When a detour is planned |
+
+`nav.state` carries `moving`, `speed_mps`, `position`, `at_destination`, `at_origin`, `eta_s`,
+`progress_pct`, `route` and `health`, and nothing else. Team 5's schema is copied in
+`contracts/team5_messages.schema.json` (from their repo, 30 Nov 2026). A test checks every Team 5
+frame against it, and with `pip install jsonschema` a second test runs their full validator.
+Team 1 frames stay under 400 bytes (largest 390). `nav.state` is up to about 650 bytes because it
+carries the route; the test limit for Team 5 frames is 1 KB.
+
+**Interim step:** Team 1's code still accepts only `SubsystemMessage`, so the Team 3 stand-in
+converts each Team 1 frame back (`status.team1_message`) before handing it over. When Team 1
+switches, that conversion is deleted.
 
 Routing agreed in the same proposal: mission commands go Team 5 → Team 3 → Team 1 → Team 2, movement
 commands go Team 2 → Team 4 directly, and an emergency stop goes directly to the affected subsystems

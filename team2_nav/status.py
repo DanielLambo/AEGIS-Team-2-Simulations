@@ -7,6 +7,7 @@ goes out in the cross-team JSON Lines envelope Team 1 proposed on 30 Nov 2026
 Navigation never talks to the radio directly.
 """
 import json
+import uuid
 from datetime import datetime, timedelta, timezone
 
 from subsystem_messages import SubsystemMessage   # Team 1's contract, unmodified
@@ -15,14 +16,22 @@ from .config import M_PER_MILE, STATUS_PERIOD_S
 from .trace import block, emit
 
 
-# Team 1 message type -> cross-team type. nav.state and nav.route_blocked are Team 5's
-# names; the rest follow the same pattern and are our proposal.
-WIRE_TYPES = {"NAV_STATUS": "nav.state", "ROUTE_BLOCKED": "nav.route_blocked",
-              "REROUTE_ESTIMATE": "nav.reroute_estimate", "ARRIVAL": "nav.arrival",
-              "FAULT_REPORT": "fault.raised", "FAULT_CLEARED": "fault.cleared"}
+# Two streams share the cross-team envelope:
+#  - to Team 1: the six message types Team 1's code accepts, with the fields it reads.
+#    Named t1.* (the pattern Team 4 and Team 5 use for messages to Team 1).
+#  - to Team 5: nav.state and nav.route_blocked with exactly the fields in Team 5's
+#    contract (docs/02-contracts.md and contracts/messages.schema.json in their repo).
+WIRE_TYPES = {"NAV_STATUS": "t1.nav_status", "ROUTE_BLOCKED": "t1.route_blocked",
+              "REROUTE_ESTIMATE": "t1.reroute_estimate", "ARRIVAL": "t1.arrival",
+              "FAULT_REPORT": "t1.nav_fault", "FAULT_CLEARED": "t1.nav_fault_cleared"}
 TEAM1_TYPES = {wire: kind for kind, wire in WIRE_TYPES.items()}
 SRC, DST, IFACE = "team2.nav", ["team1.integration"], "I6"   # Team 5's endpoint names
 PRIORITY_STATUS = 2              # Team 5: 0 emergency stop, 1 commands and acks, 2 status
+# Team 5's routing table: who receives each Team 5 message, and at what priority.
+TEAM5_ROUTES = {
+    "nav.state": (["vehicle.payload_controller", "ground.status_monitor"], 2),
+    "nav.route_blocked": (["ground.status_monitor", "ground.alert_manager"], 1),
+}
 
 
 def wire_envelope(message):
@@ -69,29 +78,45 @@ class StatusReporter:
                         "replayed frames are marked buffered"})
     def send(self, kind, payload, routine=False):
         """Build one Team 1 message and queue it as a frame for Team 3 to carry."""
-        self.sent += 1
         message = SubsystemMessage(
             mission_id=self.mission_id, source="TEAM2", message_type=kind,
-            payload=payload, message_id=f"T2-{self.mission_id}-{self.sent:04d}",
+            payload=payload, message_id=str(uuid.uuid4()),
             timestamp=(self.epoch + timedelta(seconds=self.clock)).isoformat())
         message.validate()               # Team 1's check: raises if we break their contract
-        envelope = wire_envelope(message)
-        if routine:                      # a stale routine status is not worth air time
-            self.outbox = [f for f in self.outbox if not f["routine"]]
+        return self.queue(wire_envelope(message), routine)
+
+    @block("F5", reqs="NAV-018", part="Status reporting", iface="IF-T5", added=6)
+    def send_team5(self, kind, body, routine=False):
+        """Queue one Team 5 message (nav.state or nav.route_blocked) in their exact format."""
+        dst, priority = TEAM5_ROUTES[kind]
+        sent = (self.epoch + timedelta(seconds=self.clock)).isoformat(timespec="milliseconds")
+        envelope = {"v": 1, "msg_id": str(uuid.uuid4()), "type": kind, "iface": IFACE,
+                    "src": SRC, "dst": list(dst), "sent_at": sent.replace("+00:00", "Z"),
+                    "priority": priority, "mission_id": self.mission_id, "payload_id": None,
+                    "corr_id": None, "buffered": False, "body": body}
+        return self.queue(envelope, routine)
+
+    def queue(self, envelope, routine):
+        self.sent += 1
+        if routine:                      # a stale routine status of the same kind is not worth air time
+            self.outbox = [f for f in self.outbox
+                           if not (f["routine"] and f["envelope"]["type"] == envelope["type"])]
         frame = {"seq": self.sent, "routine": routine, "envelope": envelope,
                  "queued_at": self.clock, "bytes": size(envelope)}
         self.outbox.append(frame)
-        emit("FRAME", f"{kind} queued for Team 3 ({frame['bytes']} bytes).", frame=frame)
+        emit("FRAME", f"{envelope['type']} queued for Team 3 ({frame['bytes']} bytes).", frame=frame)
         return frame
 
     @block("F5", reqs="NAV-017 NAV-018", part="Status reporting", iface="IF-T1 IF-T5",
            added=4)
-    def heartbeat(self, now, state, fix, progress, link):
-        """Once a second while a mission is active: where we are and what we are doing."""
+    def heartbeat(self, now, state, fix, progress, link, team5_state=None):
+        """Once a second while a mission is active: status to Team 1, nav.state to Team 5."""
         self.clock = now
         if self.mission_id is None or now - self.last_status < STATUS_PERIOD_S - 1e-6:
             return None
         self.last_status = now
+        if team5_state is not None:
+            self.send_team5("nav.state", team5_state, routine=True)
         return self.send("NAV_STATUS", self.snapshot(state, fix, progress, link),
                          routine=True)
 
