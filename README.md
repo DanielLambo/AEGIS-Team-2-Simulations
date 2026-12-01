@@ -7,7 +7,7 @@ Teams 3, 4 and 5 are Team 2 stand-ins (`integration/stubs.py`).
 ## Run it
 
 ```bash
-python -m unittest discover -s tests -v   # 40 verification tests
+python -m unittest discover -s tests -v   # 43 verification tests
 python trade_study.py                     # Sprint 3 trade studies
 python build_demo.py                      # run all 7 scenarios, write evidence + the demo page
 ```
@@ -40,8 +40,13 @@ To see the demo without running anything, open `AEGIS_Navigation_Demo.html` in t
 - **Out to Team 3 (IF-T3):** one JSON frame per message, under 400 bytes, in `StatusReporter.outbox`.
   Each frame is a Team 1 `SubsystemMessage` that already passed Team 1's `validate()`.
   While the link is down, event frames are kept and only the newest routine status is kept.
-- **Team 4 (IF-T4):** `MoveCommand(speed_mps, heading_deg)` or `StopRequest(reason)` out,
-  `VehicleFeedback(speed_mps, stopped)` in. Format and limits are placeholders.
+- **Team 4 (IF-T4), from Team 4's answers of 30 Nov 2026:** `MoveCommand(speed_mps, steering_rate_rps)`
+  or `StopRequest(reason)` out, at 5 Hz. In: the `t1.power_health` fields `actual_speed_mps`,
+  one `brake_engaged` flag per motor, and `system_mode`. A stop is confirmed only when speed is 0.0
+  and both brakes are engaged, or `system_mode == "EMERGENCY_STOP"`. Limits: 2.0 m/s nominal,
+  1.0 m/s in Mode 3, about 1.0 m/s² braking, 1.2 m/s² acceleration, 45 deg/s turn.
+  Our assumptions (not stated by Team 4): positive steering rate turns left, Mode 3 is reported as
+  `system_mode == "MODE_3"`, and the field names above are used as written.
 
 ## Link-loss rule (agreed with Team 3, 29 Nov 2026)
 
@@ -62,6 +67,6 @@ returns it reports the loss and resumes automatically. This replaces the Sprint 
 
 ## Honest limits
 
-Simulation only. The site map is synthetic, anchored at a Huntsville, Alabama datum. Team 4 speeds,
-deceleration and turn rate are placeholders. Nothing here is integrated-system validation with
+Simulation only. The site map is synthetic, anchored at a Huntsville, Alabama datum. Team 4's limits
+come from their written answers; their real transport and message format are not connected. Nothing here is integrated-system validation with
 Teams 3, 4 or 5.

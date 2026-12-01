@@ -3,7 +3,7 @@ import math
 from dataclasses import dataclass
 
 from .config import (APPROACH_DECEL, ARRIVAL_TOL_M, BOUNDARY_MARGIN_M, CRUISE_MPS,
-                     LOOKAHEAD_M, OFF_ROUTE_M)
+                     LOOKAHEAD_M, OFF_ROUTE_M, STEER_GAIN, TEAM4_MAX_TURN_RPS)
 from .interfaces import MoveCommand
 from .trace import block, emit
 
@@ -50,17 +50,21 @@ class RouteFollower:
                         pts[i - 1][1] + t * (pts[i][1] - pts[i - 1][1]))
         return pts[-1]
 
-    @block("F4", reqs="NAV-013 NAV-015", part="Route follower", iface="IF-T4", added=4,
-           improved={5: "slows for turns and for arrival so Team 4 can hold the route"})
-    def guide(self, fix):
+    @block("F4", reqs="NAV-012 NAV-013 NAV-015", part="Route follower", iface="IF-T4", added=4,
+           improved={5: "slows for turns and for arrival so Team 4 can hold the route",
+                     6: "Team 4's drive command: speed plus steering rate in rad/s, "
+                        "capped at 2.0 m/s, or 1.0 m/s in Team 4's Mode 3"})
+    def guide(self, fix, speed_limit=CRUISE_MPS):
         """Turn the route into the next movement command for Team 4 (pure pursuit)."""
         aim = self.point_at(self.along + LOOKAHEAD_M)
         heading = math.degrees(math.atan2(aim[1] - fix.y, aim[0] - fix.x))
-        turn = abs((heading - fix.heading_deg + 180.0) % 360.0 - 180.0)
+        error = (heading - fix.heading_deg + 180.0) % 360.0 - 180.0   # + is a left turn
         to_goal = math.dist((fix.x, fix.y), self.route.waypoints[-1])
-        speed = min(CRUISE_MPS, max(0.6, math.sqrt(2.0 * APPROACH_DECEL * to_goal)))
-        speed *= max(0.3, math.cos(math.radians(min(turn, 90.0))))
-        return MoveCommand(round(speed, 2), round(heading, 1))
+        speed = min(speed_limit, max(0.6, math.sqrt(2.0 * APPROACH_DECEL * to_goal)))
+        speed *= max(0.3, math.cos(math.radians(min(abs(error), 90.0))))
+        rate = round(STEER_GAIN * math.radians(error), 4)
+        rate = max(-TEAM4_MAX_TURN_RPS, min(TEAM4_MAX_TURN_RPS, rate))   # clamp after rounding
+        return MoveCommand(round(speed, 2), rate)
 
     @block("F5", reqs="NAV-009 NAV-014 NAV-016", part="Route follower", added=4,
            improved={5: "obstacle reports update the map and re-check the rest of the route"})

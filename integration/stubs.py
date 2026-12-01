@@ -5,30 +5,42 @@ our interfaces. None of them is another team's real implementation.
 """
 import math
 
-from team2_nav.config import LINK_LOSS_S, SENSOR_RANGE_M, TEAM4_MAX_DECEL
+from team2_nav.config import (CRUISE_MPS, ESTOP_NAME, LINK_LOSS_S, MODE3_MPS, MODE3_NAME,
+                              SENSOR_RANGE_M, TEAM4_MAX_ACCEL, TEAM4_MAX_DECEL,
+                              TEAM4_MAX_TURN_RPS)
 from team2_nav.interfaces import (LinkStatus, MoveCommand, PositionFix, StopRequest,
                                   VehicleFeedback)
 from team2_nav.world import shape_gap
 
 
 class Team4Vehicle:
-    """IF-T4. Drive and stop equipment with placeholder limits (Team 4 to confirm)."""
-    MAX_ACCEL = 1.2        # m/s2
+    """IF-T4. Drive and stop equipment built to Team 4's answers of 30 Nov 2026.
+
+    Takes speed plus steering rate (rad/s) and reports the t1.power_health fields
+    Navigation reads: actual speed, one brake flag per motor, and system mode.
+    """
+    MAX_ACCEL = TEAM4_MAX_ACCEL
     MAX_DECEL = TEAM4_MAX_DECEL
-    MAX_TURN_DPS = 45.0
+    MAX_TURN_RPS = TEAM4_MAX_TURN_RPS
 
     def __init__(self, x, y, heading_deg):
         self.x, self.y, self.heading, self.speed = x, y, heading_deg, 0.0
+        self.turn_rps = 0.0
+        self.mode = "NORMAL"            # NORMAL, MODE_3 (degraded) or EMERGENCY_STOP
         self.ignores_stop = False       # set by a test to model a failed stop path
 
     def apply(self, command, dt):
-        target_speed, target_heading = 0.0, self.heading
+        target_speed, rate = 0.0, 0.0
+        if self.mode == ESTOP_NAME:
+            self.speed = self.turn_rps = 0.0    # hardware E-stop: bus open, brakes locked
+            return
         if isinstance(command, MoveCommand):
-            target_speed, target_heading = command.speed_mps, command.heading_deg
+            cap = MODE3_MPS if self.mode == MODE3_NAME else CRUISE_MPS
+            target_speed, rate = min(command.speed_mps, cap), command.steering_rate_rps
         elif isinstance(command, StopRequest) and self.ignores_stop:
             target_speed = self.speed
-        error = (target_heading - self.heading + 180.0) % 360.0 - 180.0
-        self.heading += max(-self.MAX_TURN_DPS * dt, min(self.MAX_TURN_DPS * dt, error))
+        self.turn_rps = max(-self.MAX_TURN_RPS, min(self.MAX_TURN_RPS, rate))
+        self.heading += math.degrees(self.turn_rps) * dt
         if target_speed > self.speed:
             self.speed = min(target_speed, self.speed + self.MAX_ACCEL * dt)
         else:
@@ -37,7 +49,9 @@ class Team4Vehicle:
         self.y += math.sin(math.radians(self.heading)) * self.speed * dt
 
     def feedback(self):
-        return VehicleFeedback(round(self.speed, 2), self.speed < 0.01)
+        """Mechanical brakes engage at zero speed and zero turn (fail-safe)."""
+        brakes = self.speed == 0.0 and self.turn_rps == 0.0
+        return VehicleFeedback(round(self.speed, 2), (brakes, brakes), self.mode)
 
 
 class PositionSource:

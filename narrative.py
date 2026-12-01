@@ -147,8 +147,9 @@ DECISIONS = [
      "With 4 m of clearance from the water on both sides no crossing could be planned."),
     ("Coordinates", "Latitude and longitude at interfaces, local metres from a Huntsville "
                     "datum inside", "Matches the Sprint 2 proposal; planning needs metres."),
-    ("Path following", "Pure pursuit, 6 m lookahead, 4 m/s cruise, slower in turns",
-     "Speeds and limits are placeholders until Team 4 confirms."),
+    ("Path following", "Pure pursuit, 6 m lookahead, 2 m/s cruise (1 m/s in Team 4 Mode 3), "
+                       "slower in turns; steering sent as a rate in rad/s",
+     "Limits from Team 4's answers of 30 Nov 2026."),
     ("Rates", "5 Hz control cycle, 1 Hz status", "Status rate is the Sprint 2 proposal."),
     ("Position trust", "Unreliable above 2.5 m of error", "Half the 5 m arrival tolerance."),
     ("Arrival", "Declared inside 5 m, reported after Team 4 confirms the stop",
@@ -203,8 +204,9 @@ OPEN_ITEMS = [
      "Mapped onto FAULT_REPORT codes and a NAV_STATUS event field."),
     ("OPEN-T3", "Team 3", "Frame format, size limit and the 1 Hz status rate are our proposal.",
      "Team 3 to confirm the frame and who declares the link lost."),
-    ("OPEN-T4", "Team 4", "Movement command format, stop path, stopped feedback and limits are placeholders.",
-     "Team 4 to confirm; the 5.3 m stopping distance assumes 1.5 m/s2."),
+    ("OPEN-T4", "Team 4", "Limits, drive command and stop confirmation follow Team 4's 30 Nov answers; "
+                          "exact message fields, steering sign and the Mode 3 name are our assumptions.",
+     "2 m stopping distance at 2.0 m/s and 1.0 m/s2. Team 4's real transport is not connected."),
     ("OPEN-T5", "Team 5", "Operator display content is not agreed.",
      "Status already carries state, position, progress and link quality."),
 ]

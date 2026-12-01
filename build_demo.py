@@ -57,13 +57,13 @@ def pack(key, title, script, blocks):
     h = Harness().run(script)
     reasons = sorted({f[12] for f in h.frames})
     names = ["x", "y", "hdg", "v", "nav", "t1", "link", "sigma", "queue", "cmd", "cspd",
-             "chdg", "reason", "silent", "stopped", "done", "rem"]
+             "csteer", "reason", "silent", "stopped", "done", "rem"]
     cols = {n: [] for n in names}
     for f in h.frames:
         row = list(f)
         row[0], row[1], row[2] = round(f[0], 1), round(f[1], 1), round(f[2])
         row[4], row[5], row[6] = NAV_STATES.index(f[4]), TEAM1_STATES.index(f[5]), LINKS.index(f[6])
-        row[7], row[11], row[12] = round(f[7], 1), round(f[11]), reasons.index(f[12])
+        row[7], row[11], row[12] = round(f[7], 1), round(f[11], 3), reasons.index(f[12])
         row[15], row[16] = round(f[15]), round(f[16])
         for n, v in zip(names, row):
             cols[n].append(v)
