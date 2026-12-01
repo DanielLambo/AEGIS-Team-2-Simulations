@@ -7,7 +7,7 @@ Teams 3, 4 and 5 are Team 2 stand-ins (`integration/stubs.py`).
 ## Run it
 
 ```bash
-python -m unittest discover -s tests -v   # 43 verification tests
+python -m unittest discover -s tests -v   # 42 verification tests
 python trade_study.py                     # Sprint 3 trade studies
 python build_demo.py                      # run all 7 scenarios, write evidence + the demo page
 ```
@@ -35,7 +35,8 @@ To see the demo without running anything, open `AEGIS_Navigation_Demo.html` in t
 ## Interfaces
 
 - **In from Team 1 (IF-T1):** their `Mission(mission_id, destination, payload_weight_lb)` and their
-  `MissionState`. Authorization means Team 1 is `EXECUTING`. Each Team 1 state change becomes one
+  `MissionState`. Authorization means Team 1 is `EXECUTING`. Detour lengths go to Team 1 as
+  `estimated_distance_miles`, the remaining distance along the proposed detour (confirmed by Team 1, 30 Nov). Each Team 1 state change becomes one
   command: start, hold, resume, reroute approved, cancel.
 - **Out to Team 3 (IF-T3):** one JSON frame per message, under 400 bytes, in `StatusReporter.outbox`.
   Each frame is a Team 1 `SubsystemMessage` that already passed Team 1's `validate()`.
@@ -48,6 +49,17 @@ To see the demo without running anything, open `AEGIS_Navigation_Demo.html` in t
   Our assumptions (not stated by Team 4): positive steering rate turns left, Mode 3 is reported as
   `system_mode == "MODE_3"`, and the field names above are used as written.
 
+## Planned interface change (proposed by Team 1, 30 Nov 2026)
+
+Team 1 proposes adopting Team 5's JSON Lines envelope for cross-team messages. Team 1's code still
+accepts only `SubsystemMessage`, so we keep it until Team 1 switches. Our fields map as follows:
+`message_id` → `msg_id`, `source` → `src`, `destination` → `dst` (a list), `timestamp` → `sent_at`,
+`schema_version` → `v`, `payload` → `body`, `mission_id` unchanged. New fields we would set: `priority`
+(2 for status, 0 for emergency), `buffered` (true for frames held during a link outage), `iface` and
+`payload_id`/`corr_id` where they apply. Routing agreed in the same proposal: mission commands go
+Team 5 → Team 3 → Team 1 → Team 2, movement commands go Team 2 → Team 4 directly, and an emergency
+stop goes directly to the affected subsystems with a notice to Team 1.
+
 ## Link-loss rule (agreed with Team 3, 29 Nov 2026)
 
 3 s with no contact is a lost link. Navigation makes a controlled safe stop. When the link
@@ -58,11 +70,11 @@ returns it reports the loss and resumes automatically. This replaces the Sprint 
 
 | ID | Finding |
 |---|---|
-| DEF-01 | Team 1 stays in HOLD after the link returns and needs `resume()`; the Team 3 agreement says resume is automatic. The harness issues the `resume()` as a workaround. |
-| DEF-02 | Once CANCELLED, Team 1 refuses every Team 2 message, so STOPPING and STOPPED reports after a cancel are rejected. |
-| DEF-03 | Team 1 refuses subsystem messages before `start()`, so a mission rejection sent while READY is lost. Navigation repeats it when the mission is started. |
-| GAP-01 | Team 1's `Mission` has no priority, coordinates or allowed area. A site table resolves the destination name. |
-| GAP-02 | Team 1 has no message addressed to Team 2. Mission update (NAV-024) is verified at unit level only. |
+| DEF-01 | Team 1 stays in HOLD after the link returns and needs `resume()`. **Accepted by Team 1 (30 Nov):** they will resume automatically once the link is stable with no active faults. Fix pending in their code; the harness issues the `resume()` until then. |
+| DEF-02 | Once CANCELLED, Team 1 refuses every Team 2 message, so STOPPING and STOPPED reports after a cancel are rejected. **Accepted by Team 1 (30 Nov):** fix pending in their code. |
+| DEF-03 | Team 1 refuses subsystem messages before `start()`, so a mission rejection sent while READY is lost. **Accepted by Team 1 (30 Nov):** they will accept rejections and fault reports in READY. Until then Navigation repeats it when the mission is started. |
+| GAP-01 | Team 1's `Mission` has no coordinates or allowed area. A site table resolves the destination name. Mission priority was dropped (NAV-010 deleted, 30 Nov): Team 1 confirmed it is unused. |
+| GAP-02 | Team 1 has no message addressed to Team 2. **Team 1 proposed (30 Nov)** sending `START_MISSION`, `HOLD`, `RESUME`, `CANCEL_MISSION` and `UPDATE_MISSION` directly to us. Until they ship it, Navigation reads their `MissionState`, and mission update (NAV-024) is verified at unit level only. |
 | GAP-03 | No Team 1 message types for no valid route, mission rejection or boundary warning. Mapped to `FAULT_REPORT` codes and a `NAV_STATUS` event field. |
 
 ## Honest limits

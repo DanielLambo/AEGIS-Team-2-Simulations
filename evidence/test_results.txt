@@ -1,6 +1,6 @@
 PROJECT AEGIS  Team 2 Navigation & Autonomy  verification run
-Run 2026-11-30 20:16:06 CST   Python 3.14.7   command: python -m unittest discover -s tests -v
-Result: 43 of 43 passed in 4.1 s
+Run 2026-11-30 20:36:54 CST   Python 3.14.7   command: python -m unittest discover -s tests -v
+Result: 42 of 42 passed in 3.8 s
 
 PASS  NAV-021  test_nav021_blocked_route_stops_replans_and_waits_for_team1
         Stop, propose a detour, and move again only after Team 1 approves it.
@@ -25,15 +25,13 @@ PASS  NAV-026  test_nav026_team1_cannot_resume_while_our_fault_is_active
 PASS  NAV-026  test_nav026_unreliable_position_stops_and_is_reported
         Above 2.5 m of position error: stop, fault to Team 1, and no resume until it clears.
 PASS  NAV-001  test_nav001_accepts_a_valid_team1_mission
-        A Team 1 Mission becomes a tasking with ID, destination, priority and area.
+        A Team 1 Mission becomes a tasking with ID, destination and area.
 PASS  NAV-002  test_nav002_every_output_carries_the_active_mission_id
         Every frame queued during IRON HAWK is tagged with the mission active at that moment.
 PASS  NAV-003  test_nav003_rejects_a_destination_outside_the_allowed_area
         A destination outside the allowed operating area is refused at intake.
 PASS  NAV-003  test_nav003_rejects_an_unknown_destination_and_does_not_move
         A mission Navigation cannot read is rejected, reported, and causes no movement.
-PASS  NAV-010  test_nav010_priority_is_carried_but_does_not_change_the_route
-        Priority is undefined by Team 1, so it must have no effect on planning.
 PASS  NAV-004  test_nav004_no_planning_or_movement_before_team1_authorizes
         With the mission READY but not started, Navigation neither plans nor moves.
 PASS  NAV-005  test_nav005_only_team1_executing_authorizes

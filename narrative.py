@@ -188,18 +188,22 @@ CHANGES = [
 OPEN_ITEMS = [
     ("DEF-01", "Team 1", "Team 1 stays in HOLD after the link returns and needs resume(). "
      "The Team 3 agreement says resume is automatic.",
-     "Workaround in the harness issues the resume(). Team 1 to change its policy or Team 3's answer 3 changes."),
+     "Team 1 agreed 30 Nov to resume automatically once the link is stable with no active faults; "
+     "fix pending in their code. Until then the harness issues the resume()."),
     ("DEF-02", "Team 1", "Once CANCELLED, Team 1 refuses every Team 2 message, so our STOPPING "
      "and STOPPED reports after a cancel are rejected.",
-     "Team 1 to accept status until Navigation reports STOPPED."),
+     "Team 1 agreed 30 Nov to accept STOPPING and STOPPED after a cancel; fix pending in their code."),
     ("DEF-03", "Team 1", "Team 1 refuses subsystem messages before start(), so a mission "
      "rejection sent while it is READY is lost.",
-     "Navigation repeats the rejection when Team 1 starts the mission. Team 1 to accept it in READY."),
-    ("GAP-01", "Team 1", "Team 1's Mission has no priority, coordinates or allowed area; "
-     "NAV-001 expects all three.",
-     "Site table resolves the destination name; priority defaults to ROUTINE."),
+     "Team 1 agreed 30 Nov to accept rejections and fault reports in READY; fix pending. "
+     "Until then Navigation repeats the rejection when the mission starts."),
+    ("GAP-01", "Team 1", "Team 1's Mission has no coordinates or allowed area.",
+     "Site table resolves the destination name. Priority was dropped (NAV-010 deleted): "
+     "Team 1 confirmed on 30 Nov it is unused."),
     ("GAP-02", "Team 1", "Team 1 has no message addressed to Team 2 (authorize, cancel, update).",
-     "Navigation reads Team 1's MissionState. Mission update (NAV-024) is verified at unit level only."),
+     "Team 1 proposed on 30 Nov to send START_MISSION, HOLD, RESUME, CANCEL_MISSION and UPDATE_MISSION "
+     "directly to Team 2. Until they ship it, Navigation reads Team 1's MissionState; "
+     "mission update (NAV-024) is verified at unit level only."),
     ("GAP-03", "Team 1", "No message types for no valid route, mission rejection or boundary warning.",
      "Mapped onto FAULT_REPORT codes and a NAV_STATUS event field."),
     ("OPEN-T3", "Team 3", "Frame format, size limit and the 1 Hz status rate are our proposal.",

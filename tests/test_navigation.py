@@ -59,11 +59,11 @@ def samples(route, step=1.0):
 
 class F1_ReceiveMission(unittest.TestCase):
     def test_nav001_accepts_a_valid_team1_mission(self):
-        """A Team 1 Mission becomes a tasking with ID, destination, priority and area."""
+        """A Team 1 Mission becomes a tasking with ID, destination and area."""
         nav = build_navigation()
         tasking = nav.missions.receive(Mission("M-1", "Supply Point Alpha", 250))
         self.assertEqual((tasking.mission_id, tasking.destination), ("M-1", "Supply Point Alpha"))
-        self.assertTrue(tasking.priority and tasking.area_id)
+        self.assertTrue(tasking.area_id)
         self.assertAlmostEqual(nav.geo.to_local(tasking.dest_lat, tasking.dest_lon)[0], ALPHA[0], delta=0.2)
 
     def test_nav002_every_output_carries_the_active_mission_id(self):
@@ -98,16 +98,6 @@ class F1_ReceiveMission(unittest.TestCase):
         with mock.patch.dict(SITE["sites"], {"Outside Point": (595.0, 395.0)}):
             nav = build_navigation()
             self.assertIsNone(nav.missions.receive(Mission("M-OUT", "Outside Point", 100)))
-
-    def test_nav010_priority_is_carried_but_does_not_change_the_route(self):
-        """Priority is undefined by Team 1, so it must have no effect on planning."""
-        lengths = []
-        for priority in ("ROUTINE", "URGENT"):
-            nav = build_navigation()
-            nav.missions.receive(Mission("M-P", "Supply Point Alpha", 100), priority=priority)
-            self.assertEqual(nav.missions.tasking.priority, priority)
-            lengths.append(round(plan_route(nav.grid, START, ALPHA).length_m, 3))
-        self.assertEqual(lengths[0], lengths[1])
 
 
 class F2_Authorization(unittest.TestCase):

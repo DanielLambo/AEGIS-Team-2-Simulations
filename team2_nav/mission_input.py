@@ -29,11 +29,11 @@ class MissionInputHandler:
         """NAV-004: no planning and no movement unless Team 1 is EXECUTING this mission."""
         return self.tasking is not None and self.team1_state == "EXECUTING"
 
-    @block("F1", reqs="NAV-001 NAV-002 NAV-003 NAV-010", part="Mission-input handler",
+    @block("F1", reqs="NAV-001 NAV-002 NAV-003", part="Mission-input handler",
            iface="IF-T1", added=4,
            improved={5: "reads Team 1's real Mission object; its destination name is "
                         "resolved to latitude and longitude through the site table"})
-    def receive(self, mission, priority="ROUTINE"):
+    def receive(self, mission):
         """Accept or reject a mission from Team 1. A rejected mission never moves the vehicle."""
         if self.tasking and self.tasking.mission_id == mission.mission_id:
             return self.tasking
@@ -52,7 +52,7 @@ class MissionInputHandler:
             return None
         self.rejected = None
         self.tasking = NavTasking(mission.mission_id, mission.destination, where[0],
-                                  where[1], priority, SITE["name"])
+                                  where[1], SITE["name"])
         self.reporter.mission_id = mission.mission_id     # NAV-002: tag every output
         emit("MISSION_ACCEPTED",
              f"Mission {mission.mission_id} accepted: {mission.destination} at "
@@ -92,7 +92,7 @@ class MissionInputHandler:
             emit("UPDATE_IGNORED", "Mission update ignored: not authorized or not valid.")
             return None
         self.tasking = NavTasking(mission.mission_id, mission.destination, where[0],
-                                  where[1], self.tasking.priority, SITE["name"])
+                                  where[1], SITE["name"])
         self.commands.append("UPDATE")
         emit("MISSION_UPDATED", f"Destination changed to {mission.destination}.")
         return self.tasking
