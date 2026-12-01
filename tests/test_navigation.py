@@ -13,7 +13,7 @@ from unittest import mock
 import team2_nav  # noqa: F401
 from mission_manager import Mission
 from mission_states import MissionState
-from subsystem_messages import MESSAGE_TYPES, SubsystemMessage
+from subsystem_messages import MESSAGE_TYPES
 
 from integration.harness import DT, Harness
 from integration.scenarios import SCENARIOS
@@ -21,6 +21,7 @@ from team2_nav import config
 from team2_nav.behavior import build_navigation
 from team2_nav.interfaces import LinkStatus, NavState, TRANSITIONS
 from team2_nav.planner import plan_route
+from team2_nav.status import TEAM1_TYPES, WIRE_TYPES, team1_message
 from team2_nav.world import SITE, build_site, inside_shape
 
 START = SITE["start"][:2]
@@ -47,7 +48,8 @@ def events(h, kind=None, actor=None):
 
 
 def frames_of_type(h, message_type):
-    return [m for m in h.messages if m["envelope"]["message_type"] == message_type]
+    """Frames of one Team 1 message type, e.g. ARRIVAL (sent as nav.arrival)."""
+    return [m for m in h.messages if m["envelope"]["type"] == WIRE_TYPES[message_type]]
 
 
 def samples(route, step=1.0):
@@ -88,7 +90,7 @@ class F1_ReceiveMission(unittest.TestCase):
         self.assertEqual(max(f[SPEED] for f in h.frames), 0.0)
         self.assertFalse(events(h, "ROUTE_PLANNED"))
         reports = frames_of_type(h, "FAULT_REPORT")
-        self.assertEqual(reports[0]["envelope"]["payload"]["fault_code"], "MISSION_REJECTED")
+        self.assertEqual(reports[0]["envelope"]["body"]["fault_code"], "MISSION_REJECTED")
         self.assertIn("READY", reports[0]["result"])           # DEF-03: Team 1 is not listening yet
         self.assertEqual(reports[1]["result"], "ACCEPTED")     # repeated once Team 1 starts it
         self.assertEqual(h.manager.state, MissionState.HOLD)
@@ -153,7 +155,7 @@ class F3_RoutePlanning(unittest.TestCase):
             yield h.after(10)
         h = run_script(script)
         fault = frames_of_type(h, "FAULT_REPORT")[0]
-        self.assertEqual(fault["envelope"]["payload"]["fault_code"], "NO_VALID_ROUTE")
+        self.assertEqual(fault["envelope"]["body"]["fault_code"], "NO_VALID_ROUTE")
         self.assertEqual(fault["result"], "ACCEPTED")
         self.assertEqual(h.manager.state, MissionState.HOLD)
         self.assertEqual(h.nav.state, NavState.IDLE)
@@ -203,10 +205,10 @@ class F5_MonitorProgress(unittest.TestCase):
         """Approaching Supply Point Bravo, a warning is reported once inside 10 m of the boundary."""
         h = ran("ironhawk")
         warnings = [m for m in frames_of_type(h, "NAV_STATUS")
-                    if m["envelope"]["payload"].get("event") == "BOUNDARY_WARNING"]
+                    if m["envelope"]["body"].get("event") == "BOUNDARY_WARNING"]
         self.assertEqual(len(warnings), 1)
         # The code warns when the distance is < 10 m; the report rounds to 0.1 m, so 9.96 reads 10.0.
-        self.assertLessEqual(warnings[0]["envelope"]["payload"]["boundary_m"],
+        self.assertLessEqual(warnings[0]["envelope"]["body"]["boundary_m"],
                              config.BOUNDARY_MARGIN_M)
         self.assertEqual(warnings[0]["result"], "ACCEPTED")
         self.assertFalse(events(ran("nominal"), "BOUNDARY_WARNING"))
@@ -228,7 +230,7 @@ class F5_MonitorProgress(unittest.TestCase):
 
     def test_nav018_status_carries_what_the_operator_display_needs(self):
         """Each status has state, position, progress, distance remaining and link quality."""
-        payload = next(m for m in ran("nominal").messages if m["routine"])["envelope"]["payload"]
+        payload = next(m for m in ran("nominal").messages if m["routine"])["envelope"]["body"]
         self.assertEqual(set(payload), {"status", "lat", "lon", "progress_pct",
                                         "remaining_miles", "link"})
 
@@ -241,7 +243,7 @@ class F6_ReportArrival(unittest.TestCase):
             arrived = [e for e in events(h, "STATE") if e["data"]["state"] == "ARRIVED"][-1]
             x, y = h.frames[arrived["i"]][X], h.frames[arrived["i"]][Y]
             self.assertLessEqual(math.dist((x, y), goal), config.ARRIVAL_TOL_M + 1.0)
-            report = frames_of_type(h, "ARRIVAL")[-1]["envelope"]["payload"]
+            report = frames_of_type(h, "ARRIVAL")[-1]["envelope"]["body"]
             self.assertLessEqual(report["miss_m"], config.ARRIVAL_TOL_M)
 
     def test_nav020_reports_completion_and_leaves_the_mission_to_team1(self):
@@ -288,7 +290,7 @@ class BehaviorRules(unittest.TestCase):
         """No route after a block: report it, stop, and wait for Team 1's direction."""
         h = ran("noroute")
         fault = frames_of_type(h, "FAULT_REPORT")[0]
-        self.assertEqual((fault["envelope"]["payload"]["fault_code"], fault["result"]),
+        self.assertEqual((fault["envelope"]["body"]["fault_code"], fault["result"]),
                          ("NO_VALID_ROUTE", "ACCEPTED"))
         hold = next(i for i, f in enumerate(h.frames) if f[TEAM1] == "HOLD")
         cancel = next(i for i, f in enumerate(h.frames) if f[TEAM1] == "CANCELLED")
@@ -319,7 +321,7 @@ class BehaviorRules(unittest.TestCase):
         self.assertEqual(len(events(h, "STOP_FAULT")), 1)
         self.assertEqual(h.nav.state, NavState.STOPPING)
         self.assertNotIn("STOPPED", [f[NAV] for f in h.frames])
-        fault = frames_of_type(h, "FAULT_REPORT")[0]["envelope"]["payload"]
+        fault = frames_of_type(h, "FAULT_REPORT")[0]["envelope"]["body"]
         self.assertEqual((fault["fault_code"], fault["severity"]), ("STOP_NOT_CONFIRMED", "CRITICAL"))
 
     def test_nav024_mission_update_replans_to_the_new_destination(self):
@@ -349,8 +351,8 @@ class BehaviorRules(unittest.TestCase):
         """When the link returns the loss is reported and movement resumes with no operator call."""
         h = ran("comms")
         report = next(m for m in frames_of_type(h, "NAV_STATUS")
-                      if m["envelope"]["payload"].get("event") == "LINK_RESTORED")
-        self.assertGreater(report["envelope"]["payload"]["link_lost_s"], config.LINK_LOSS_S)
+                      if m["envelope"]["body"].get("event") == "LINK_RESTORED")
+        self.assertGreater(report["envelope"]["body"]["link_lost_s"], config.LINK_LOSS_S)
         self.assertEqual(report["result"], "ACCEPTED")
         restored = events(h, "LINK_RESTORED")[0]
         moving_again = next(i for i in range(restored["i"], len(h.frames)) if h.frames[i][SPEED] > 0)
@@ -398,16 +400,17 @@ class BehaviorRules(unittest.TestCase):
 
 class InterfaceContract(unittest.TestCase):
     def test_if_t1_every_frame_passes_team1_validation_after_a_json_round_trip(self):
-        """Each frame survives JSON and rebuilds into a SubsystemMessage Team 1's validate() accepts."""
+        """Each frame survives JSON and converts into a SubsystemMessage Team 1's validate() accepts."""
         for key, _, _ in SCENARIOS:
             for m in ran(key).messages:
-                rebuilt = SubsystemMessage(**json.loads(json.dumps(m["envelope"])))
+                rebuilt = team1_message(json.loads(json.dumps(m["envelope"])))
                 rebuilt.validate()
                 self.assertEqual((rebuilt.source, rebuilt.destination), ("TEAM2", "TEAM1"))
 
     def test_if_t1_all_six_team2_message_types_are_exercised(self):
         """The scenarios use every message type Team 1 allows from Team 2."""
-        used = {m["envelope"]["message_type"] for key, _, _ in SCENARIOS for m in ran(key).messages}
+        used = {TEAM1_TYPES[m["envelope"]["type"]] for key, _, _ in SCENARIOS
+                for m in ran(key).messages}
         self.assertEqual(used, MESSAGE_TYPES["TEAM2"])
 
     def test_if_t1_team1_accepts_every_frame_except_after_cancel(self):
@@ -447,6 +450,27 @@ class InterfaceContract(unittest.TestCase):
             result = unittest.TextTestRunner(stream=io.StringIO()).run(suite)
         self.assertEqual((result.testsRun, len(result.failures), len(result.errors)), (38, 0, 0))
 
+
+    def test_cross_team_envelope_matches_team5s_fields(self):
+        """Every frame carries the 13 envelope fields Team 1 proposed (Team 5's format), on I6."""
+        fields = {"v", "msg_id", "type", "iface", "src", "dst", "sent_at", "priority",
+                  "mission_id", "payload_id", "corr_id", "buffered", "body"}
+        for key, _, _ in SCENARIOS:
+            for m in ran(key).messages:
+                env = m["envelope"]
+                self.assertEqual(set(env), fields, key)
+                self.assertEqual((env["v"], env["iface"], env["src"], env["dst"], env["priority"]),
+                                 (1, "I6", "team2.nav", ["team1.integration"], 2))
+                self.assertTrue(env["sent_at"].endswith("Z"))
+
+    def test_if_t3_frames_replayed_after_an_outage_are_marked_buffered(self):
+        """Frames held while the link was down arrive with buffered true; live frames do not."""
+        h = ran("comms")
+        restored = events(h, "LINK_RESTORED")[0]
+        flushed = [m for m in h.messages if m["i_delivered"] == restored["i"] and m["i"] < restored["i"]]
+        self.assertTrue(flushed and all(m["envelope"]["buffered"] for m in flushed))
+        live = [m for m in ran("nominal").messages if m["i_delivered"] == m["i"]]
+        self.assertTrue(live and not any(m["envelope"]["buffered"] for m in live))
 
     def test_if_t4_stop_is_confirmed_only_by_team4s_power_health_rule(self):
         """Team 4: stopped = speed 0.0 and both motor brakes engaged, or EMERGENCY_STOP mode."""

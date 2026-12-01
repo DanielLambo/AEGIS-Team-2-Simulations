@@ -156,7 +156,8 @@ DECISIONS = [
      "A stop request is not a stop."),
     ("Authorization", "Team 1 MissionState EXECUTING, and nothing else",
      "Team 1 is the single authority (NAV-005)."),
-    ("Messages to Team 1", "Team 1's SubsystemMessage v0.1-proposed, checked by its validate(); "
+    ("Messages to Team 1", "Cross-team JSON Lines envelope (Team 5's, adopted 30 Nov), each report "
+                           "first checked by Team 1's SubsystemMessage validate(); "
                            "distances in miles of remaining travel",
      "Answers Team 1's open question on route distance units and meaning."),
     ("Hand-off to Team 3", "One JSON frame per message, under 400 bytes; while the link is "

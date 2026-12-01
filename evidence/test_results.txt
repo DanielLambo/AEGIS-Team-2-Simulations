@@ -1,6 +1,6 @@
 PROJECT AEGIS  Team 2 Navigation & Autonomy  verification run
-Run 2026-11-30 20:36:54 CST   Python 3.14.7   command: python -m unittest discover -s tests -v
-Result: 42 of 42 passed in 3.8 s
+Run 2026-11-30 20:44:48 CST   Python 3.14.7   command: python -m unittest discover -s tests -v
+Result: 44 of 44 passed in 3.8 s
 
 PASS  NAV-021  test_nav021_blocked_route_stops_replans_and_waits_for_team1
         Stop, propose a detour, and move again only after Team 1 approves it.
@@ -64,14 +64,18 @@ PASS  NAV-019  test_nav019_arrival_only_inside_the_tolerance
         Arrival is declared within 5 m and the vehicle comes to rest within 5 m.
 PASS  NAV-020  test_nav020_reports_completion_and_leaves_the_mission_to_team1
         Team 1 accepts our ARRIVAL; the mission completes only when Team 1 says so.
+PASS  SYSTEM   test_cross_team_envelope_matches_team5s_fields
+        Every frame carries the 13 envelope fields Team 1 proposed (Team 5's format), on I6.
 PASS  IF-T1    test_if_t1_all_six_team2_message_types_are_exercised
         The scenarios use every message type Team 1 allows from Team 2.
 PASS  IF-T1    test_if_t1_every_frame_passes_team1_validation_after_a_json_round_trip
-        Each frame survives JSON and rebuilds into a SubsystemMessage Team 1's validate() accepts.
+        Each frame survives JSON and converts into a SubsystemMessage Team 1's validate() accepts.
 PASS  IF-T1    test_if_t1_team1_accepts_every_frame_except_after_cancel
         Team 1 accepts all delivered frames; the only refusals are the known DEF-02 case.
 PASS  IF-T3    test_if_t3_frames_are_small_and_held_while_the_link_is_down
         Frames stay under 400 bytes; during the outage nothing is delivered, then the queue flushes.
+PASS  IF-T3    test_if_t3_frames_replayed_after_an_outage_are_marked_buffered
+        Frames held while the link was down arrive with buffered true; live frames do not.
 PASS  IF-T4    test_if_t4_drive_command_respects_team4_speed_and_turn_limits
         Every drive command is speed <= 2.0 m/s and steering rate <= 45 deg/s, in rad/s.
 PASS  IF-T4    test_if_t4_mode3_caps_speed_at_one_metre_per_second

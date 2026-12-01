@@ -10,12 +10,12 @@ import io
 import team2_nav  # noqa: F401  (puts Team 1's folder on the import path)
 from mission_manager import Mission, MissionManager
 from mission_states import MissionState
-from subsystem_messages import SubsystemMessage
 from subsystem_simulators import (communications_status, fault_cleared, fault_report,
                                   payload_delivered, power_status)
 
 from team2_nav.behavior import build_navigation
 from team2_nav.interfaces import MoveCommand, NavState, StopRequest
+from team2_nav.status import team1_message
 from team2_nav.trace import listen
 from team2_nav.world import SITE
 
@@ -232,11 +232,13 @@ class Harness:
     def deliver(self, frame):
         """Team 3 carries one frame to Team 1, which rebuilds and checks the message."""
         envelope = frame["envelope"]
-        result = self.team1(f"Team 3 delivered {envelope['message_type']} to Team 1.",
+        # Team 1's code still takes only SubsystemMessage, so the Team 3 stand-in converts.
+        result = self.team1(f"Team 3 delivered {envelope['type']} to Team 1.",
                             self.manager.receive_subsystem_message,
-                            SubsystemMessage(**envelope), actor="TEAM3", kind="DELIVERED")
+                            team1_message(envelope), actor="TEAM3", kind="DELIVERED")
         record = next(m for m in self.messages
-                      if m["envelope"]["message_id"] == envelope["message_id"])
+                      if m["envelope"]["msg_id"] == envelope["msg_id"])
+        record["bytes"] = frame["bytes"]
         record["result"] = f"REFUSED: {result}" if isinstance(result, ValueError) else str(result)
         record["i_delivered"] = len(self.frames)
         self.events[-1]["data"]["seq"] = frame["seq"]
@@ -270,10 +272,10 @@ class Harness:
             else:
                 self.tick()
         listen(None)
-        waiting_frames = {f["envelope"]["message_id"] for f in self.nav.reporter.outbox}
+        waiting_frames = {f["envelope"]["msg_id"] for f in self.nav.reporter.outbox}
         for record in self.messages:     # routine statuses replaced by a newer one never flew
             if record["result"] is None:
-                record["result"] = ("QUEUED" if record["envelope"]["message_id"] in waiting_frames
+                record["result"] = ("QUEUED" if record["envelope"]["msg_id"] in waiting_frames
                                     else "SUPERSEDED")
         return self
 

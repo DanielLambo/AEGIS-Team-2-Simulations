@@ -88,8 +88,8 @@ def pack(key, title, script, blocks):
 
     results = sorted({m["result"] for m in h.messages})
     messages = [{"seq": m["seq"], "i": m["i"], "d": m["i_delivered"], "r": results.index(m["result"]),
-                 "n": m["bytes"], "ty": m["envelope"]["message_type"], "p": m["envelope"]["payload"],
-                 "id": m["envelope"]["message_id"], "ts": m["envelope"]["timestamp"],
+                 "n": m["bytes"], "ty": m["envelope"]["type"], "p": m["envelope"]["body"],
+                 "id": m["envelope"]["msg_id"], "ts": m["envelope"]["sent_at"],
                  "mid": m["envelope"]["mission_id"], "rt": 1 if m["routine"] else 0}
                 for m in h.messages]
     hazards = [{"name": z["name"], "shape": z["shape"], "i": z["i"],
