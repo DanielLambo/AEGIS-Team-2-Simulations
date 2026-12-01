@@ -1,44 +1,44 @@
 PROJECT AEGIS  Team 2  scenario runs against Team 1's MissionManager
-Run 2026-11-30 02:47:32 CST
+Run 2026-11-30 20:16:06 CST
 
-Nominal delivery  (141.2 s simulated, 511 m driven)
+Nominal delivery  (267.6 s simulated, 511 m driven)
    Navigation final state: IDLE   Team 1 final state: COMPLETED
    Team 1 state history: IDLE > VALIDATING > READY > EXECUTING > COMPLETED
-   Frames queued 133: accepted 133, superseded 0, refused by Team 1 0; largest 330 bytes
+   Frames queued 260: accepted 260, superseded 0, refused by Team 1 0; largest 330 bytes
    Cycles on forbidden ground: 0
 
-Blocked route  (205.2 s simulated, 742 m driven)
+Blocked route  (386.4 s simulated, 737 m driven)
    Navigation final state: IDLE   Team 1 final state: COMPLETED
    Team 1 state history: IDLE > VALIDATING > READY > EXECUTING > REPLANNING > EXECUTING > COMPLETED
-   Frames queued 201: accepted 201, superseded 0, refused by Team 1 0; largest 330 bytes
+   Frames queued 383: accepted 383, superseded 0, refused by Team 1 0; largest 330 bytes
    Cycles on forbidden ground: 0
 
-Lost link  (154.0 s simulated, 510 m driven)
+Lost link  (280.2 s simulated, 511 m driven)
    Navigation final state: IDLE   Team 1 final state: COMPLETED
    Team 1 state history: IDLE > VALIDATING > READY > EXECUTING > HOLD > EXECUTING > COMPLETED
-   Frames queued 152: accepted 134, superseded 18, refused by Team 1 0; largest 334 bytes
+   Frames queued 278: accepted 260, superseded 18, refused by Team 1 0; largest 334 bytes
    Cycles on forbidden ground: 0
 
-Cancellation  (63.0 s simulated, 210 m driven)
+Cancellation  (112.8 s simulated, 207 m driven)
    Navigation final state: IDLE   Team 1 final state: CANCELLED
    Team 1 state history: IDLE > VALIDATING > READY > EXECUTING > CANCELLED
-   Frames queued 59: accepted 54, superseded 0, refused by Team 1 5; largest 330 bytes
+   Frames queued 109: accepted 105, superseded 0, refused by Team 1 4; largest 330 bytes
    Cycles on forbidden ground: 0
 
-Unreliable position  (155.6 s simulated, 510 m driven)
+Unreliable position  (280.6 s simulated, 509 m driven)
    Navigation final state: IDLE   Team 1 final state: COMPLETED
    Team 1 state history: IDLE > VALIDATING > READY > EXECUTING > HOLD > EXECUTING > COMPLETED
-   Frames queued 155: accepted 155, superseded 0, refused by Team 1 0; largest 330 bytes
+   Frames queued 280: accepted 280, superseded 0, refused by Team 1 0; largest 330 bytes
    Cycles on forbidden ground: 0
 
-No valid route  (70.4 s simulated, 219 m driven)
+No valid route  (122.4 s simulated, 216 m driven)
    Navigation final state: IDLE   Team 1 final state: CANCELLED
    Team 1 state history: IDLE > VALIDATING > READY > EXECUTING > HOLD > CANCELLED
-   Frames queued 70: accepted 70, superseded 0, refused by Team 1 0; largest 330 bytes
+   Frames queued 122: accepted 122, superseded 0, refused by Team 1 0; largest 330 bytes
    Cycles on forbidden ground: 0
 
-Operation IRON HAWK  (234.0 s simulated, 724 m driven)
+Operation IRON HAWK  (408.0 s simulated, 719 m driven)
    Navigation final state: IDLE   Team 1 final state: COMPLETED
    Team 1 state history: IDLE > VALIDATING > READY > EXECUTING > HOLD > EXECUTING > REPLANNING > EXECUTING > CANCELLED > IDLE > VALIDATING > READY > EXECUTING > FAULT > HOLD > EXECUTING > COMPLETED
-   Frames queued 236: accepted 216, superseded 15, refused by Team 1 5; largest 338 bytes
+   Frames queued 410: accepted 390, superseded 15, refused by Team 1 5; largest 338 bytes
    Cycles on forbidden ground: 0

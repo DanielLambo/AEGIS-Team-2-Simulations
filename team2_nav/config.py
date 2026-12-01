@@ -4,6 +4,7 @@ Sprint 1 set the requirement thresholds (documents 03 and 04).
 Sprint 3 fixed the design values. Sprint 5 changed the link-loss rule after
 Team 3 answered our interface questions on 29 Nov 2026.
 """
+import math
 
 # --- Sprint 1: requirement thresholds ---------------------------------------
 ARRIVAL_TOL_M = 5.0            # NAV-019  arrive within 5 m of the destination
@@ -25,9 +26,18 @@ OFF_ROUTE_M = 8.0              # cross-track error that forces a replan
 POS_SIGMA_MAX_M = 2.5          # NAV-026  half the arrival tolerance
 DATUM = (34.78300, -86.57200)  # south-west corner of the range, Huntsville AL
 
-# --- Placeholders until Team 4 confirms its limits (NAV-012) -----------------
-CRUISE_MPS = 4.0
-APPROACH_DECEL = 0.8           # m/s2 used to slow down for arrival
-TEAM4_MAX_DECEL = 1.5          # m/s2 controlled safe stop
+# --- Team 4 limits, from Team 4's answers of 30 Nov 2026 (NAV-012) ----------
+CRUISE_MPS = 2.0               # Team 4 nominal max speed (was a 4.0 placeholder)
+MODE3_MPS = 1.0                # Team 4 max speed in Mode 3 (degraded)
+APPROACH_DECEL = 0.8           # m/s2 used to slow down for arrival; Team 4 says this is safe
+TEAM4_MAX_DECEL = 1.0          # m/s2 Team 4 normal braking, used for a safe stop (was 1.5)
+TEAM4_MAX_ACCEL = 1.2          # m/s2 Team 4 upper acceleration (1.0 to 1.2)
+TEAM4_MAX_TURN_RPS = math.radians(45.0)   # 45 deg/s, confirmed by Team 4
+STEER_GAIN = 5.0               # 1/s: heading error to steering rate, closed in one 5 Hz cycle
+# Team 2 assumptions Team 4 did not specify:
+#   a positive steering_rate_rps turns left (counter-clockwise)
+#   Mode 3 is reported in t1.power_health as system_mode == "MODE_3"
+MODE3_NAME = "MODE_3"
+ESTOP_NAME = "EMERGENCY_STOP"  # Team 4's system_mode during a hardware E-stop
 
 M_PER_MILE = 1609.344          # Team 1's message fields are in miles

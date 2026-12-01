@@ -8,6 +8,8 @@ IF-T5  Team 5 Payload & Operator Interface    route and status for the operator
 from dataclasses import dataclass
 from enum import Enum
 
+from .config import CRUISE_MPS, ESTOP_NAME, MODE3_MPS, MODE3_NAME
+
 
 class NavState(str, Enum):
     IDLE = "IDLE"
@@ -64,11 +66,11 @@ class LinkStatus:
     silent_s: float      # seconds since the last contact with Team 1
 
 
-# ---- IF-T4: commands out, feedback in ---------------------------------------
+# ---- IF-T4: commands out, feedback in (Team 4's answers, 30 Nov 2026) -------
 @dataclass(frozen=True)
-class MoveCommand:
+class MoveCommand:       # Team 4 drive command
     speed_mps: float
-    heading_deg: float
+    steering_rate_rps: float   # rad/s; positive turns left (Team 2 assumption)
 
 
 @dataclass(frozen=True)
@@ -77,6 +79,20 @@ class StopRequest:       # a request, not proof of a stop
 
 
 @dataclass(frozen=True)
-class VehicleFeedback:
-    speed_mps: float
-    stopped: bool        # Team 4's confirmation that the vehicle is stationary
+class VehicleFeedback:   # the fields of Team 4's t1.power_health that Navigation reads
+    actual_speed_mps: float
+    brake_engaged: tuple       # one flag per motor
+    system_mode: str
+
+    @property
+    def stopped(self):
+        """Team 4's rule: speed exactly 0.0 and both motor brakes engaged, or E-stop mode."""
+        if self.system_mode == ESTOP_NAME:
+            return True
+        return (self.actual_speed_mps == 0.0 and len(self.brake_engaged) == 2
+                and all(self.brake_engaged))
+
+    @property
+    def speed_limit_mps(self):
+        """Team 4 caps speed at 1.0 m/s in Mode 3 (degraded), 2.0 m/s otherwise."""
+        return MODE3_MPS if self.system_mode == MODE3_NAME else CRUISE_MPS

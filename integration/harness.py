@@ -223,7 +223,7 @@ class Harness:
             status.quality, fix.sigma_m, len(self.nav.reporter.outbox),
             1 if isinstance(command, MoveCommand) else 2 if isinstance(command, StopRequest) else 0,
             command.speed_mps if isinstance(command, MoveCommand) else 0,
-            command.heading_deg if isinstance(command, MoveCommand) else 0,
+            command.steering_rate_rps if isinstance(command, MoveCommand) else 0,
             command.reason if isinstance(command, StopRequest) else "",
             status.silent_s, 1 if feedback.stopped else 0,
             round(progress.done_m, 1) if progress else 0,

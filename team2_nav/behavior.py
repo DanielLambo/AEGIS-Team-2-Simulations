@@ -84,7 +84,7 @@ class BehaviorController:
         if self.missions.live:                         # NAV-017: 1 Hz while the mission is active
             self.reporter.heartbeat(now, self.state, fix, self.follower.progress, link)
         if self.state is S.NAVIGATING:
-            return self.follower.guide(fix)            # IF-T4 movement command
+            return self.follower.guide(fix, feedback.speed_limit_mps)   # IF-T4 drive command
         if self.state is S.IDLE:
             return None
         return StopRequest(self.stop_reason or self.state.value)   # IF-T4 stop request

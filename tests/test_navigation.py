@@ -26,7 +26,7 @@ from team2_nav.world import SITE, build_site, inside_shape
 START = SITE["start"][:2]
 ALPHA = SITE["sites"]["Supply Point Alpha"]
 BRAVO = SITE["sites"]["Supply Point Bravo"]
-(X, Y, HEADING, SPEED, NAV, TEAM1, LINK, SIGMA, QUEUE, CMD, CMD_SPEED, CMD_HEADING,
+(X, Y, HEADING, SPEED, NAV, TEAM1, LINK, SIGMA, QUEUE, CMD, CMD_SPEED, CMD_STEER,
  REASON, SILENT) = range(14)   # columns of one recorded control cycle
 
 
@@ -187,7 +187,7 @@ class F3_RoutePlanning(unittest.TestCase):
         self.assertLess(plan_route(grid, START, ALPHA).plan_ms / 1000.0, config.PLAN_LIMIT_S)
 
     def test_nav012_stopping_distance_fits_inside_the_boundary_margin(self):
-        """Analysis: at cruise speed and Team 4's placeholder deceleration, the vehicle
+        """Analysis: at Team 4's 2.0 m/s max speed and ~1.0 m/s2 braking, the vehicle
         stops in less than the 10 m boundary margin."""
         stopping = config.CRUISE_MPS ** 2 / (2 * config.TEAM4_MAX_DECEL)
         self.assertLess(stopping, config.BOUNDARY_MARGIN_M)
@@ -215,7 +215,9 @@ class F5_MonitorProgress(unittest.TestCase):
         warnings = [m for m in frames_of_type(h, "NAV_STATUS")
                     if m["envelope"]["payload"].get("event") == "BOUNDARY_WARNING"]
         self.assertEqual(len(warnings), 1)
-        self.assertLess(warnings[0]["envelope"]["payload"]["boundary_m"], config.BOUNDARY_MARGIN_M)
+        # The code warns when the distance is < 10 m; the report rounds to 0.1 m, so 9.96 reads 10.0.
+        self.assertLessEqual(warnings[0]["envelope"]["payload"]["boundary_m"],
+                             config.BOUNDARY_MARGIN_M)
         self.assertEqual(warnings[0]["result"], "ACCEPTED")
         self.assertFalse(events(ran("nominal"), "BOUNDARY_WARNING"))
 
@@ -454,6 +456,29 @@ class InterfaceContract(unittest.TestCase):
         with contextlib.redirect_stdout(io.StringIO()):
             result = unittest.TextTestRunner(stream=io.StringIO()).run(suite)
         self.assertEqual((result.testsRun, len(result.failures), len(result.errors)), (38, 0, 0))
+
+
+    def test_if_t4_stop_is_confirmed_only_by_team4s_power_health_rule(self):
+        """Team 4: stopped = speed 0.0 and both motor brakes engaged, or EMERGENCY_STOP mode."""
+        from team2_nav.interfaces import VehicleFeedback
+        self.assertTrue(VehicleFeedback(0.0, (True, True), "NORMAL").stopped)
+        self.assertFalse(VehicleFeedback(0.0, (True, False), "NORMAL").stopped)
+        self.assertFalse(VehicleFeedback(0.05, (True, True), "NORMAL").stopped)
+        self.assertTrue(VehicleFeedback(0.4, (False, False), "EMERGENCY_STOP").stopped)
+
+    def test_if_t4_drive_command_respects_team4_speed_and_turn_limits(self):
+        """Every drive command is speed <= 2.0 m/s and steering rate <= 45 deg/s, in rad/s."""
+        for key, _, _ in SCENARIOS:
+            moving = [f for f in ran(key).frames if f[CMD] == 1]
+            self.assertLessEqual(max(f[CMD_SPEED] for f in moving), 2.0, key)
+            self.assertLessEqual(max(abs(f[CMD_STEER]) for f in moving),
+                                 math.radians(45.0) + 1e-9, key)
+
+    def test_if_t4_mode3_caps_speed_at_one_metre_per_second(self):
+        """In Team 4's Mode 3 (degraded) the speed limit drops to 1.0 m/s."""
+        from team2_nav.interfaces import VehicleFeedback
+        self.assertEqual(VehicleFeedback(1.5, (False, False), "MODE_3").speed_limit_mps, 1.0)
+        self.assertEqual(VehicleFeedback(1.5, (False, False), "NORMAL").speed_limit_mps, 2.0)
 
 
 class OperationalScenarios(unittest.TestCase):
