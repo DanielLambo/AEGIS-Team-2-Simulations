@@ -46,7 +46,6 @@ class NavTasking:
     destination: str
     dest_lat: float
     dest_lon: float
-    priority: str        # carried, not used: Team 1 has not defined it (NAV-010)
     area_id: str         # allowed operating area
 
 
