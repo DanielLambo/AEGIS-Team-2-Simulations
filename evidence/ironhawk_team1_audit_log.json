@@ -1,0 +1,4302 @@
+[
+  {
+    "sequence": 1,
+    "timestamp": "2026-11-30T08:47:23.479319+00:00",
+    "mission_id": "IRONHAWK-01",
+    "event_type": "STATE_CHANGED",
+    "details": {
+      "state": "VALIDATING"
+    }
+  },
+  {
+    "sequence": 2,
+    "timestamp": "2026-11-30T08:47:23.479347+00:00",
+    "mission_id": "IRONHAWK-01",
+    "event_type": "STATE_CHANGED",
+    "details": {
+      "state": "READY"
+    }
+  },
+  {
+    "sequence": 3,
+    "timestamp": "2026-11-30T08:47:23.479582+00:00",
+    "mission_id": "IRONHAWK-01",
+    "event_type": "STATE_CHANGED",
+    "details": {
+      "state": "EXECUTING"
+    }
+  },
+  {
+    "sequence": 4,
+    "timestamp": "2026-11-30T08:47:23.544028+00:00",
+    "mission_id": "IRONHAWK-01",
+    "event_type": "SUBSYSTEM_MESSAGE",
+    "details": {
+      "source": "TEAM2",
+      "message_type": "REROUTE_ESTIMATE",
+      "message_id": "T2-IRONHAWK-01-0001",
+      "payload": {
+        "estimated_distance_miles": 0.319,
+        "basis": "remaining travel on the planned route"
+      }
+    }
+  },
+  {
+    "sequence": 5,
+    "timestamp": "2026-11-30T08:47:23.544052+00:00",
+    "mission_id": "IRONHAWK-01",
+    "event_type": "SUBSYSTEM_MESSAGE",
+    "details": {
+      "source": "TEAM2",
+      "message_type": "NAV_STATUS",
+      "message_id": "T2-IRONHAWK-01-0002",
+      "payload": {
+        "status": "NAVIGATING",
+        "lat": 34.7848,
+        "lon": -86.571344,
+        "progress_pct": 0.0,
+        "remaining_miles": 0.0,
+        "link": "GOOD"
+      }
+    }
+  },
+  {
+    "sequence": 6,
+    "timestamp": "2026-11-30T08:47:23.544688+00:00",
+    "mission_id": "IRONHAWK-01",
+    "event_type": "SUBSYSTEM_MESSAGE",
+    "details": {
+      "source": "TEAM2",
+      "message_type": "NAV_STATUS",
+      "message_id": "T2-IRONHAWK-01-0003",
+      "payload": {
+        "status": "NAVIGATING",
+        "lat": 34.784803,
+        "lon": -86.571337,
+        "progress_pct": 0.1,
+        "remaining_miles": 0.319,
+        "link": "GOOD"
+      }
+    }
+  },
+  {
+    "sequence": 7,
+    "timestamp": "2026-11-30T08:47:23.544969+00:00",
+    "mission_id": "IRONHAWK-01",
+    "event_type": "SUBSYSTEM_MESSAGE",
+    "details": {
+      "source": "TEAM2",
+      "message_type": "NAV_STATUS",
+      "message_id": "T2-IRONHAWK-01-0004",
+      "payload": {
+        "status": "NAVIGATING",
+        "lat": 34.784814,
+        "lon": -86.571321,
+        "progress_pct": 0.5,
+        "remaining_miles": 0.318,
+        "link": "GOOD"
+      }
+    }
+  },
+  {
+    "sequence": 8,
+    "timestamp": "2026-11-30T08:47:23.545236+00:00",
+    "mission_id": "IRONHAWK-01",
+    "event_type": "SUBSYSTEM_MESSAGE",
+    "details": {
+      "source": "TEAM2",
+      "message_type": "NAV_STATUS",
+      "message_id": "T2-IRONHAWK-01-0005",
+      "payload": {
+        "status": "NAVIGATING",
+        "lat": 34.784832,
+        "lon": -86.571295,
+        "progress_pct": 1.1,
+        "remaining_miles": 0.316,
+        "link": "GOOD"
+      }
+    }
+  },
+  {
+    "sequence": 9,
+    "timestamp": "2026-11-30T08:47:23.545501+00:00",
+    "mission_id": "IRONHAWK-01",
+    "event_type": "SUBSYSTEM_MESSAGE",
+    "details": {
+      "source": "TEAM2",
+      "message_type": "NAV_STATUS",
+      "message_id": "T2-IRONHAWK-01-0006",
+      "payload": {
+        "status": "NAVIGATING",
+        "lat": 34.784854,
+        "lon": -86.571261,
+        "progress_pct": 1.8,
+        "remaining_miles": 0.314,
+        "link": "GOOD"
+      }
+    }
+  },
+  {
+    "sequence": 10,
+    "timestamp": "2026-11-30T08:47:23.545814+00:00",
+    "mission_id": "IRONHAWK-01",
+    "event_type": "SUBSYSTEM_MESSAGE",
+    "details": {
+      "source": "TEAM2",
+      "message_type": "NAV_STATUS",
+      "message_id": "T2-IRONHAWK-01-0007",
+      "payload": {
+        "status": "NAVIGATING",
+        "lat": 34.784877,
+        "lon": -86.571227,
+        "progress_pct": 2.6,
+        "remaining_miles": 0.311,
+        "link": "GOOD"
+      }
+    }
+  },
+  {
+    "sequence": 11,
+    "timestamp": "2026-11-30T08:47:23.546079+00:00",
+    "mission_id": "IRONHAWK-01",
+    "event_type": "SUBSYSTEM_MESSAGE",
+    "details": {
+      "source": "TEAM2",
+      "message_type": "NAV_STATUS",
+      "message_id": "T2-IRONHAWK-01-0008",
+      "payload": {
+        "status": "NAVIGATING",
+        "lat": 34.7849,
+        "lon": -86.571193,
+        "progress_pct": 3.4,
+        "remaining_miles": 0.309,
+        "link": "GOOD"
+      }
+    }
+  },
+  {
+    "sequence": 12,
+    "timestamp": "2026-11-30T08:47:23.546331+00:00",
+    "mission_id": "IRONHAWK-01",
+    "event_type": "SUBSYSTEM_MESSAGE",
+    "details": {
+      "source": "TEAM2",
+      "message_type": "NAV_STATUS",
+      "message_id": "T2-IRONHAWK-01-0009",
+      "payload": {
+        "status": "NAVIGATING",
+        "lat": 34.784922,
+        "lon": -86.571159,
+        "progress_pct": 4.2,
+        "remaining_miles": 0.306,
+        "link": "GOOD"
+      }
+    }
+  },
+  {
+    "sequence": 13,
+    "timestamp": "2026-11-30T08:47:23.546635+00:00",
+    "mission_id": "IRONHAWK-01",
+    "event_type": "SUBSYSTEM_MESSAGE",
+    "details": {
+      "source": "TEAM2",
+      "message_type": "NAV_STATUS",
+      "message_id": "T2-IRONHAWK-01-0010",
+      "payload": {
+        "status": "NAVIGATING",
+        "lat": 34.784945,
+        "lon": -86.571125,
+        "progress_pct": 5.0,
+        "remaining_miles": 0.304,
+        "link": "GOOD"
+      }
+    }
+  },
+  {
+    "sequence": 14,
+    "timestamp": "2026-11-30T08:47:23.546897+00:00",
+    "mission_id": "IRONHAWK-01",
+    "event_type": "SUBSYSTEM_MESSAGE",
+    "details": {
+      "source": "TEAM2",
+      "message_type": "NAV_STATUS",
+      "message_id": "T2-IRONHAWK-01-0011",
+      "payload": {
+        "status": "NAVIGATING",
+        "lat": 34.784967,
+        "lon": -86.571091,
+        "progress_pct": 5.7,
+        "remaining_miles": 0.301,
+        "link": "GOOD"
+      }
+    }
+  },
+  {
+    "sequence": 15,
+    "timestamp": "2026-11-30T08:47:23.547168+00:00",
+    "mission_id": "IRONHAWK-01",
+    "event_type": "SUBSYSTEM_MESSAGE",
+    "details": {
+      "source": "TEAM2",
+      "message_type": "NAV_STATUS",
+      "message_id": "T2-IRONHAWK-01-0012",
+      "payload": {
+        "status": "NAVIGATING",
+        "lat": 34.78499,
+        "lon": -86.571057,
+        "progress_pct": 6.5,
+        "remaining_miles": 0.299,
+        "link": "GOOD"
+      }
+    }
+  },
+  {
+    "sequence": 16,
+    "timestamp": "2026-11-30T08:47:23.547426+00:00",
+    "mission_id": "IRONHAWK-01",
+    "event_type": "SUBSYSTEM_MESSAGE",
+    "details": {
+      "source": "TEAM2",
+      "message_type": "NAV_STATUS",
+      "message_id": "T2-IRONHAWK-01-0013",
+      "payload": {
+        "status": "NAVIGATING",
+        "lat": 34.785012,
+        "lon": -86.571022,
+        "progress_pct": 7.3,
+        "remaining_miles": 0.296,
+        "link": "GOOD"
+      }
+    }
+  },
+  {
+    "sequence": 17,
+    "timestamp": "2026-11-30T08:47:23.547743+00:00",
+    "mission_id": "IRONHAWK-01",
+    "event_type": "SUBSYSTEM_MESSAGE",
+    "details": {
+      "source": "TEAM2",
+      "message_type": "NAV_STATUS",
+      "message_id": "T2-IRONHAWK-01-0014",
+      "payload": {
+        "status": "NAVIGATING",
+        "lat": 34.785035,
+        "lon": -86.570988,
+        "progress_pct": 8.1,
+        "remaining_miles": 0.294,
+        "link": "GOOD"
+      }
+    }
+  },
+  {
+    "sequence": 18,
+    "timestamp": "2026-11-30T08:47:23.548058+00:00",
+    "mission_id": "IRONHAWK-01",
+    "event_type": "SUBSYSTEM_MESSAGE",
+    "details": {
+      "source": "TEAM2",
+      "message_type": "NAV_STATUS",
+      "message_id": "T2-IRONHAWK-01-0015",
+      "payload": {
+        "status": "NAVIGATING",
+        "lat": 34.785058,
+        "lon": -86.570954,
+        "progress_pct": 8.8,
+        "remaining_miles": 0.291,
+        "link": "GOOD"
+      }
+    }
+  },
+  {
+    "sequence": 19,
+    "timestamp": "2026-11-30T08:47:23.548308+00:00",
+    "mission_id": "IRONHAWK-01",
+    "event_type": "SUBSYSTEM_MESSAGE",
+    "details": {
+      "source": "TEAM2",
+      "message_type": "NAV_STATUS",
+      "message_id": "T2-IRONHAWK-01-0016",
+      "payload": {
+        "status": "NAVIGATING",
+        "lat": 34.78508,
+        "lon": -86.57092,
+        "progress_pct": 9.6,
+        "remaining_miles": 0.289,
+        "link": "GOOD"
+      }
+    }
+  },
+  {
+    "sequence": 20,
+    "timestamp": "2026-11-30T08:47:23.548597+00:00",
+    "mission_id": "IRONHAWK-01",
+    "event_type": "SUBSYSTEM_MESSAGE",
+    "details": {
+      "source": "TEAM2",
+      "message_type": "NAV_STATUS",
+      "message_id": "T2-IRONHAWK-01-0017",
+      "payload": {
+        "status": "NAVIGATING",
+        "lat": 34.785103,
+        "lon": -86.570886,
+        "progress_pct": 10.4,
+        "remaining_miles": 0.286,
+        "link": "GOOD"
+      }
+    }
+  },
+  {
+    "sequence": 21,
+    "timestamp": "2026-11-30T08:47:23.548867+00:00",
+    "mission_id": "IRONHAWK-01",
+    "event_type": "SUBSYSTEM_MESSAGE",
+    "details": {
+      "source": "TEAM2",
+      "message_type": "NAV_STATUS",
+      "message_id": "T2-IRONHAWK-01-0018",
+      "payload": {
+        "status": "NAVIGATING",
+        "lat": 34.785125,
+        "lon": -86.570852,
+        "progress_pct": 11.2,
+        "remaining_miles": 0.284,
+        "link": "GOOD"
+      }
+    }
+  },
+  {
+    "sequence": 22,
+    "timestamp": "2026-11-30T08:47:23.549294+00:00",
+    "mission_id": "IRONHAWK-01",
+    "event_type": "SUBSYSTEM_MESSAGE",
+    "details": {
+      "source": "TEAM2",
+      "message_type": "NAV_STATUS",
+      "message_id": "T2-IRONHAWK-01-0019",
+      "payload": {
+        "status": "NAVIGATING",
+        "lat": 34.785148,
+        "lon": -86.570818,
+        "progress_pct": 12.0,
+        "remaining_miles": 0.281,
+        "link": "DEGRADED"
+      }
+    }
+  },
+  {
+    "sequence": 23,
+    "timestamp": "2026-11-30T08:47:23.549680+00:00",
+    "mission_id": "IRONHAWK-01",
+    "event_type": "SUBSYSTEM_MESSAGE",
+    "details": {
+      "source": "TEAM2",
+      "message_type": "NAV_STATUS",
+      "message_id": "T2-IRONHAWK-01-0020",
+      "payload": {
+        "status": "NAVIGATING",
+        "lat": 34.78517,
+        "lon": -86.570784,
+        "progress_pct": 12.7,
+        "remaining_miles": 0.279,
+        "link": "DEGRADED"
+      }
+    }
+  },
+  {
+    "sequence": 24,
+    "timestamp": "2026-11-30T08:47:23.550073+00:00",
+    "mission_id": "IRONHAWK-01",
+    "event_type": "SUBSYSTEM_MESSAGE",
+    "details": {
+      "source": "TEAM2",
+      "message_type": "NAV_STATUS",
+      "message_id": "T2-IRONHAWK-01-0022",
+      "payload": {
+        "status": "NAVIGATING",
+        "lat": 34.785216,
+        "lon": -86.570716,
+        "progress_pct": 14.3,
+        "remaining_miles": 0.274,
+        "link": "DEGRADED"
+      }
+    }
+  },
+  {
+    "sequence": 25,
+    "timestamp": "2026-11-30T08:47:23.550817+00:00",
+    "mission_id": "IRONHAWK-01",
+    "event_type": "SUBSYSTEM_MESSAGE",
+    "details": {
+      "source": "TEAM2",
+      "message_type": "NAV_STATUS",
+      "message_id": "T2-IRONHAWK-01-0023",
+      "payload": {
+        "status": "NAVIGATING",
+        "lat": 34.785238,
+        "lon": -86.570682,
+        "progress_pct": 15.1,
+        "remaining_miles": 0.271,
+        "link": "DEGRADED"
+      }
+    }
+  },
+  {
+    "sequence": 26,
+    "timestamp": "2026-11-30T08:47:23.551324+00:00",
+    "mission_id": "IRONHAWK-01",
+    "event_type": "SUBSYSTEM_MESSAGE",
+    "details": {
+      "source": "TEAM2",
+      "message_type": "NAV_STATUS",
+      "message_id": "T2-IRONHAWK-01-0025",
+      "payload": {
+        "status": "NAVIGATING",
+        "lat": 34.785283,
+        "lon": -86.570613,
+        "progress_pct": 16.6,
+        "remaining_miles": 0.266,
+        "link": "DEGRADED"
+      }
+    }
+  },
+  {
+    "sequence": 27,
+    "timestamp": "2026-11-30T08:47:23.552250+00:00",
+    "mission_id": "IRONHAWK-01",
+    "event_type": "STATE_CHANGED",
+    "details": {
+      "state": "HOLD"
+    }
+  },
+  {
+    "sequence": 28,
+    "timestamp": "2026-11-30T08:47:23.552257+00:00",
+    "mission_id": "IRONHAWK-01",
+    "event_type": "SUBSYSTEM_MESSAGE",
+    "details": {
+      "source": "TEAM3",
+      "message_type": "COMMS_STATUS",
+      "message_id": "8dc90c76-1d53-41b7-964a-f1eb3d25084c",
+      "payload": {
+        "connected": false
+      }
+    }
+  },
+  {
+    "sequence": 29,
+    "timestamp": "2026-11-30T08:47:23.553405+00:00",
+    "mission_id": "IRONHAWK-01",
+    "event_type": "SUBSYSTEM_MESSAGE",
+    "details": {
+      "source": "TEAM3",
+      "message_type": "COMMS_STATUS",
+      "message_id": "771a2c13-5c37-421d-a17e-41bb4251efff",
+      "payload": {
+        "connected": true
+      }
+    }
+  },
+  {
+    "sequence": 30,
+    "timestamp": "2026-11-30T08:47:23.553476+00:00",
+    "mission_id": "IRONHAWK-01",
+    "event_type": "SUBSYSTEM_MESSAGE",
+    "details": {
+      "source": "TEAM2",
+      "message_type": "NAV_STATUS",
+      "message_id": "T2-IRONHAWK-01-0028",
+      "payload": {
+        "status": "STOPPING",
+        "event": "STOP_REQUESTED",
+        "reason": "LINK_LOST"
+      }
+    }
+  },
+  {
+    "sequence": 31,
+    "timestamp": "2026-11-30T08:47:23.553497+00:00",
+    "mission_id": "IRONHAWK-01",
+    "event_type": "SUBSYSTEM_MESSAGE",
+    "details": {
+      "source": "TEAM2",
+      "message_type": "NAV_STATUS",
+      "message_id": "T2-IRONHAWK-01-0032",
+      "payload": {
+        "status": "STOPPED",
+        "event": "STOP_CONFIRMED",
+        "reason": "LINK_LOST"
+      }
+    }
+  },
+  {
+    "sequence": 32,
+    "timestamp": "2026-11-30T08:47:23.553510+00:00",
+    "mission_id": "IRONHAWK-01",
+    "event_type": "SUBSYSTEM_MESSAGE",
+    "details": {
+      "source": "TEAM2",
+      "message_type": "NAV_STATUS",
+      "message_id": "T2-IRONHAWK-01-0041",
+      "payload": {
+        "status": "STOPPED",
+        "lat": 34.785379,
+        "lon": -86.570469,
+        "progress_pct": 18.9,
+        "remaining_miles": 0.259,
+        "link": "LOST"
+      }
+    }
+  },
+  {
+    "sequence": 33,
+    "timestamp": "2026-11-30T08:47:23.553523+00:00",
+    "mission_id": "IRONHAWK-01",
+    "event_type": "SUBSYSTEM_MESSAGE",
+    "details": {
+      "source": "TEAM2",
+      "message_type": "NAV_STATUS",
+      "message_id": "T2-IRONHAWK-01-0042",
+      "payload": {
+        "status": "STOPPED",
+        "event": "LINK_RESTORED",
+        "link_lost_s": 14.2
+      }
+    }
+  },
+  {
+    "sequence": 34,
+    "timestamp": "2026-11-30T08:47:23.553676+00:00",
+    "mission_id": "IRONHAWK-01",
+    "event_type": "SUBSYSTEM_MESSAGE",
+    "details": {
+      "source": "TEAM2",
+      "message_type": "NAV_STATUS",
+      "message_id": "T2-IRONHAWK-01-0043",
+      "payload": {
+        "status": "STOPPED",
+        "lat": 34.785379,
+        "lon": -86.570469,
+        "progress_pct": 18.9,
+        "remaining_miles": 0.259,
+        "link": "GOOD"
+      }
+    }
+  },
+  {
+    "sequence": 35,
+    "timestamp": "2026-11-30T08:47:23.553700+00:00",
+    "mission_id": "IRONHAWK-01",
+    "event_type": "STATE_CHANGED",
+    "details": {
+      "state": "EXECUTING"
+    }
+  },
+  {
+    "sequence": 36,
+    "timestamp": "2026-11-30T08:47:23.597386+00:00",
+    "mission_id": "IRONHAWK-01",
+    "event_type": "SUBSYSTEM_MESSAGE",
+    "details": {
+      "source": "TEAM2",
+      "message_type": "REROUTE_ESTIMATE",
+      "message_id": "T2-IRONHAWK-01-0044",
+      "payload": {
+        "estimated_distance_miles": 0.255,
+        "basis": "remaining travel on the planned route"
+      }
+    }
+  },
+  {
+    "sequence": 37,
+    "timestamp": "2026-11-30T08:47:23.597917+00:00",
+    "mission_id": "IRONHAWK-01",
+    "event_type": "SUBSYSTEM_MESSAGE",
+    "details": {
+      "source": "TEAM2",
+      "message_type": "NAV_STATUS",
+      "message_id": "T2-IRONHAWK-01-0045",
+      "payload": {
+        "status": "NAVIGATING",
+        "lat": 34.785382,
+        "lon": -86.570465,
+        "progress_pct": 0.1,
+        "remaining_miles": 0.255,
+        "link": "GOOD"
+      }
+    }
+  },
+  {
+    "sequence": 38,
+    "timestamp": "2026-11-30T08:47:23.598196+00:00",
+    "mission_id": "IRONHAWK-01",
+    "event_type": "SUBSYSTEM_MESSAGE",
+    "details": {
+      "source": "TEAM2",
+      "message_type": "NAV_STATUS",
+      "message_id": "T2-IRONHAWK-01-0046",
+      "payload": {
+        "status": "NAVIGATING",
+        "lat": 34.785391,
+        "lon": -86.570451,
+        "progress_pct": 0.5,
+        "remaining_miles": 0.254,
+        "link": "GOOD"
+      }
+    }
+  },
+  {
+    "sequence": 39,
+    "timestamp": "2026-11-30T08:47:23.598517+00:00",
+    "mission_id": "IRONHAWK-01",
+    "event_type": "SUBSYSTEM_MESSAGE",
+    "details": {
+      "source": "TEAM2",
+      "message_type": "NAV_STATUS",
+      "message_id": "T2-IRONHAWK-01-0047",
+      "payload": {
+        "status": "NAVIGATING",
+        "lat": 34.785407,
+        "lon": -86.570426,
+        "progress_pct": 1.2,
+        "remaining_miles": 0.252,
+        "link": "GOOD"
+      }
+    }
+  },
+  {
+    "sequence": 40,
+    "timestamp": "2026-11-30T08:47:23.598822+00:00",
+    "mission_id": "IRONHAWK-01",
+    "event_type": "SUBSYSTEM_MESSAGE",
+    "details": {
+      "source": "TEAM2",
+      "message_type": "NAV_STATUS",
+      "message_id": "T2-IRONHAWK-01-0048",
+      "payload": {
+        "status": "NAVIGATING",
+        "lat": 34.785429,
+        "lon": -86.570393,
+        "progress_pct": 2.2,
+        "remaining_miles": 0.249,
+        "link": "GOOD"
+      }
+    }
+  },
+  {
+    "sequence": 41,
+    "timestamp": "2026-11-30T08:47:23.599116+00:00",
+    "mission_id": "IRONHAWK-01",
+    "event_type": "SUBSYSTEM_MESSAGE",
+    "details": {
+      "source": "TEAM2",
+      "message_type": "NAV_STATUS",
+      "message_id": "T2-IRONHAWK-01-0049",
+      "payload": {
+        "status": "NAVIGATING",
+        "lat": 34.785452,
+        "lon": -86.570359,
+        "progress_pct": 3.2,
+        "remaining_miles": 0.247,
+        "link": "GOOD"
+      }
+    }
+  },
+  {
+    "sequence": 42,
+    "timestamp": "2026-11-30T08:47:23.599374+00:00",
+    "mission_id": "IRONHAWK-01",
+    "event_type": "SUBSYSTEM_MESSAGE",
+    "details": {
+      "source": "TEAM2",
+      "message_type": "NAV_STATUS",
+      "message_id": "T2-IRONHAWK-01-0050",
+      "payload": {
+        "status": "NAVIGATING",
+        "lat": 34.785474,
+        "lon": -86.570325,
+        "progress_pct": 4.1,
+        "remaining_miles": 0.244,
+        "link": "GOOD"
+      }
+    }
+  },
+  {
+    "sequence": 43,
+    "timestamp": "2026-11-30T08:47:23.599674+00:00",
+    "mission_id": "IRONHAWK-01",
+    "event_type": "SUBSYSTEM_MESSAGE",
+    "details": {
+      "source": "TEAM2",
+      "message_type": "NAV_STATUS",
+      "message_id": "T2-IRONHAWK-01-0051",
+      "payload": {
+        "status": "NAVIGATING",
+        "lat": 34.785497,
+        "lon": -86.570291,
+        "progress_pct": 5.1,
+        "remaining_miles": 0.242,
+        "link": "GOOD"
+      }
+    }
+  },
+  {
+    "sequence": 44,
+    "timestamp": "2026-11-30T08:47:23.599979+00:00",
+    "mission_id": "IRONHAWK-01",
+    "event_type": "SUBSYSTEM_MESSAGE",
+    "details": {
+      "source": "TEAM2",
+      "message_type": "NAV_STATUS",
+      "message_id": "T2-IRONHAWK-01-0052",
+      "payload": {
+        "status": "NAVIGATING",
+        "lat": 34.785519,
+        "lon": -86.570257,
+        "progress_pct": 6.1,
+        "remaining_miles": 0.239,
+        "link": "GOOD"
+      }
+    }
+  },
+  {
+    "sequence": 45,
+    "timestamp": "2026-11-30T08:47:23.600249+00:00",
+    "mission_id": "IRONHAWK-01",
+    "event_type": "SUBSYSTEM_MESSAGE",
+    "details": {
+      "source": "TEAM2",
+      "message_type": "NAV_STATUS",
+      "message_id": "T2-IRONHAWK-01-0053",
+      "payload": {
+        "status": "NAVIGATING",
+        "lat": 34.785542,
+        "lon": -86.570223,
+        "progress_pct": 7.1,
+        "remaining_miles": 0.237,
+        "link": "GOOD"
+      }
+    }
+  },
+  {
+    "sequence": 46,
+    "timestamp": "2026-11-30T08:47:23.600513+00:00",
+    "mission_id": "IRONHAWK-01",
+    "event_type": "SUBSYSTEM_MESSAGE",
+    "details": {
+      "source": "TEAM2",
+      "message_type": "NAV_STATUS",
+      "message_id": "T2-IRONHAWK-01-0054",
+      "payload": {
+        "status": "NAVIGATING",
+        "lat": 34.785565,
+        "lon": -86.570189,
+        "progress_pct": 8.0,
+        "remaining_miles": 0.234,
+        "link": "GOOD"
+      }
+    }
+  },
+  {
+    "sequence": 47,
+    "timestamp": "2026-11-30T08:47:23.600818+00:00",
+    "mission_id": "IRONHAWK-01",
+    "event_type": "SUBSYSTEM_MESSAGE",
+    "details": {
+      "source": "TEAM2",
+      "message_type": "NAV_STATUS",
+      "message_id": "T2-IRONHAWK-01-0055",
+      "payload": {
+        "status": "NAVIGATING",
+        "lat": 34.785587,
+        "lon": -86.570154,
+        "progress_pct": 9.0,
+        "remaining_miles": 0.232,
+        "link": "GOOD"
+      }
+    }
+  },
+  {
+    "sequence": 48,
+    "timestamp": "2026-11-30T08:47:23.601092+00:00",
+    "mission_id": "IRONHAWK-01",
+    "event_type": "SUBSYSTEM_MESSAGE",
+    "details": {
+      "source": "TEAM2",
+      "message_type": "NAV_STATUS",
+      "message_id": "T2-IRONHAWK-01-0056",
+      "payload": {
+        "status": "NAVIGATING",
+        "lat": 34.78561,
+        "lon": -86.57012,
+        "progress_pct": 10.0,
+        "remaining_miles": 0.229,
+        "link": "GOOD"
+      }
+    }
+  },
+  {
+    "sequence": 49,
+    "timestamp": "2026-11-30T08:47:23.601356+00:00",
+    "mission_id": "IRONHAWK-01",
+    "event_type": "SUBSYSTEM_MESSAGE",
+    "details": {
+      "source": "TEAM2",
+      "message_type": "NAV_STATUS",
+      "message_id": "T2-IRONHAWK-01-0057",
+      "payload": {
+        "status": "NAVIGATING",
+        "lat": 34.785632,
+        "lon": -86.570086,
+        "progress_pct": 11.0,
+        "remaining_miles": 0.227,
+        "link": "GOOD"
+      }
+    }
+  },
+  {
+    "sequence": 50,
+    "timestamp": "2026-11-30T08:47:23.601682+00:00",
+    "mission_id": "IRONHAWK-01",
+    "event_type": "SUBSYSTEM_MESSAGE",
+    "details": {
+      "source": "TEAM2",
+      "message_type": "NAV_STATUS",
+      "message_id": "T2-IRONHAWK-01-0058",
+      "payload": {
+        "status": "NAVIGATING",
+        "lat": 34.785655,
+        "lon": -86.570052,
+        "progress_pct": 11.9,
+        "remaining_miles": 0.224,
+        "link": "GOOD"
+      }
+    }
+  },
+  {
+    "sequence": 51,
+    "timestamp": "2026-11-30T08:47:23.601967+00:00",
+    "mission_id": "IRONHAWK-01",
+    "event_type": "SUBSYSTEM_MESSAGE",
+    "details": {
+      "source": "TEAM2",
+      "message_type": "NAV_STATUS",
+      "message_id": "T2-IRONHAWK-01-0059",
+      "payload": {
+        "status": "NAVIGATING",
+        "lat": 34.785674,
+        "lon": -86.570015,
+        "progress_pct": 12.9,
+        "remaining_miles": 0.222,
+        "link": "GOOD"
+      }
+    }
+  },
+  {
+    "sequence": 52,
+    "timestamp": "2026-11-30T08:47:23.602244+00:00",
+    "mission_id": "IRONHAWK-01",
+    "event_type": "SUBSYSTEM_MESSAGE",
+    "details": {
+      "source": "TEAM2",
+      "message_type": "NAV_STATUS",
+      "message_id": "T2-IRONHAWK-01-0060",
+      "payload": {
+        "status": "NAVIGATING",
+        "lat": 34.785685,
+        "lon": -86.569974,
+        "progress_pct": 14.0,
+        "remaining_miles": 0.219,
+        "link": "GOOD"
+      }
+    }
+  },
+  {
+    "sequence": 53,
+    "timestamp": "2026-11-30T08:47:23.602601+00:00",
+    "mission_id": "IRONHAWK-01",
+    "event_type": "SUBSYSTEM_MESSAGE",
+    "details": {
+      "source": "TEAM2",
+      "message_type": "NAV_STATUS",
+      "message_id": "T2-IRONHAWK-01-0061",
+      "payload": {
+        "status": "NAVIGATING",
+        "lat": 34.785692,
+        "lon": -86.569931,
+        "progress_pct": 15.0,
+        "remaining_miles": 0.217,
+        "link": "GOOD"
+      }
+    }
+  },
+  {
+    "sequence": 54,
+    "timestamp": "2026-11-30T08:47:23.602890+00:00",
+    "mission_id": "IRONHAWK-01",
+    "event_type": "SUBSYSTEM_MESSAGE",
+    "details": {
+      "source": "TEAM2",
+      "message_type": "NAV_STATUS",
+      "message_id": "T2-IRONHAWK-01-0062",
+      "payload": {
+        "status": "NAVIGATING",
+        "lat": 34.785697,
+        "lon": -86.569888,
+        "progress_pct": 16.0,
+        "remaining_miles": 0.214,
+        "link": "GOOD"
+      }
+    }
+  },
+  {
+    "sequence": 55,
+    "timestamp": "2026-11-30T08:47:23.603212+00:00",
+    "mission_id": "IRONHAWK-01",
+    "event_type": "SUBSYSTEM_MESSAGE",
+    "details": {
+      "source": "TEAM2",
+      "message_type": "NAV_STATUS",
+      "message_id": "T2-IRONHAWK-01-0063",
+      "payload": {
+        "status": "NAVIGATING",
+        "lat": 34.785701,
+        "lon": -86.569844,
+        "progress_pct": 16.9,
+        "remaining_miles": 0.212,
+        "link": "GOOD"
+      }
+    }
+  },
+  {
+    "sequence": 56,
+    "timestamp": "2026-11-30T08:47:23.603498+00:00",
+    "mission_id": "IRONHAWK-01",
+    "event_type": "SUBSYSTEM_MESSAGE",
+    "details": {
+      "source": "TEAM2",
+      "message_type": "NAV_STATUS",
+      "message_id": "T2-IRONHAWK-01-0064",
+      "payload": {
+        "status": "NAVIGATING",
+        "lat": 34.785705,
+        "lon": -86.569801,
+        "progress_pct": 17.9,
+        "remaining_miles": 0.209,
+        "link": "GOOD"
+      }
+    }
+  },
+  {
+    "sequence": 57,
+    "timestamp": "2026-11-30T08:47:23.603916+00:00",
+    "mission_id": "IRONHAWK-01",
+    "event_type": "SUBSYSTEM_MESSAGE",
+    "details": {
+      "source": "TEAM2",
+      "message_type": "NAV_STATUS",
+      "message_id": "T2-IRONHAWK-01-0065",
+      "payload": {
+        "status": "NAVIGATING",
+        "lat": 34.785709,
+        "lon": -86.569757,
+        "progress_pct": 18.9,
+        "remaining_miles": 0.207,
+        "link": "GOOD"
+      }
+    }
+  },
+  {
+    "sequence": 58,
+    "timestamp": "2026-11-30T08:47:23.604208+00:00",
+    "mission_id": "IRONHAWK-01",
+    "event_type": "SUBSYSTEM_MESSAGE",
+    "details": {
+      "source": "TEAM2",
+      "message_type": "NAV_STATUS",
+      "message_id": "T2-IRONHAWK-01-0066",
+      "payload": {
+        "status": "NAVIGATING",
+        "lat": 34.785712,
+        "lon": -86.569714,
+        "progress_pct": 19.9,
+        "remaining_miles": 0.204,
+        "link": "GOOD"
+      }
+    }
+  },
+  {
+    "sequence": 59,
+    "timestamp": "2026-11-30T08:47:23.604491+00:00",
+    "mission_id": "IRONHAWK-01",
+    "event_type": "SUBSYSTEM_MESSAGE",
+    "details": {
+      "source": "TEAM2",
+      "message_type": "NAV_STATUS",
+      "message_id": "T2-IRONHAWK-01-0067",
+      "payload": {
+        "status": "NAVIGATING",
+        "lat": 34.785715,
+        "lon": -86.56967,
+        "progress_pct": 20.8,
+        "remaining_miles": 0.202,
+        "link": "GOOD"
+      }
+    }
+  },
+  {
+    "sequence": 60,
+    "timestamp": "2026-11-30T08:47:23.604808+00:00",
+    "mission_id": "IRONHAWK-01",
+    "event_type": "SUBSYSTEM_MESSAGE",
+    "details": {
+      "source": "TEAM2",
+      "message_type": "NAV_STATUS",
+      "message_id": "T2-IRONHAWK-01-0068",
+      "payload": {
+        "status": "NAVIGATING",
+        "lat": 34.785719,
+        "lon": -86.569627,
+        "progress_pct": 21.8,
+        "remaining_miles": 0.199,
+        "link": "GOOD"
+      }
+    }
+  },
+  {
+    "sequence": 61,
+    "timestamp": "2026-11-30T08:47:23.605095+00:00",
+    "mission_id": "IRONHAWK-01",
+    "event_type": "SUBSYSTEM_MESSAGE",
+    "details": {
+      "source": "TEAM2",
+      "message_type": "NAV_STATUS",
+      "message_id": "T2-IRONHAWK-01-0069",
+      "payload": {
+        "status": "NAVIGATING",
+        "lat": 34.785722,
+        "lon": -86.569583,
+        "progress_pct": 22.8,
+        "remaining_miles": 0.197,
+        "link": "GOOD"
+      }
+    }
+  },
+  {
+    "sequence": 62,
+    "timestamp": "2026-11-30T08:47:23.605370+00:00",
+    "mission_id": "IRONHAWK-01",
+    "event_type": "SUBSYSTEM_MESSAGE",
+    "details": {
+      "source": "TEAM2",
+      "message_type": "NAV_STATUS",
+      "message_id": "T2-IRONHAWK-01-0070",
+      "payload": {
+        "status": "NAVIGATING",
+        "lat": 34.785725,
+        "lon": -86.569539,
+        "progress_pct": 23.8,
+        "remaining_miles": 0.194,
+        "link": "GOOD"
+      }
+    }
+  },
+  {
+    "sequence": 63,
+    "timestamp": "2026-11-30T08:47:23.605678+00:00",
+    "mission_id": "IRONHAWK-01",
+    "event_type": "SUBSYSTEM_MESSAGE",
+    "details": {
+      "source": "TEAM2",
+      "message_type": "NAV_STATUS",
+      "message_id": "T2-IRONHAWK-01-0071",
+      "payload": {
+        "status": "NAVIGATING",
+        "lat": 34.785729,
+        "lon": -86.569496,
+        "progress_pct": 24.7,
+        "remaining_miles": 0.192,
+        "link": "GOOD"
+      }
+    }
+  },
+  {
+    "sequence": 64,
+    "timestamp": "2026-11-30T08:47:23.606070+00:00",
+    "mission_id": "IRONHAWK-01",
+    "event_type": "SUBSYSTEM_MESSAGE",
+    "details": {
+      "source": "TEAM2",
+      "message_type": "NAV_STATUS",
+      "message_id": "T2-IRONHAWK-01-0072",
+      "payload": {
+        "status": "NAVIGATING",
+        "lat": 34.785732,
+        "lon": -86.569452,
+        "progress_pct": 25.7,
+        "remaining_miles": 0.189,
+        "link": "GOOD"
+      }
+    }
+  },
+  {
+    "sequence": 65,
+    "timestamp": "2026-11-30T08:47:23.606802+00:00",
+    "mission_id": "IRONHAWK-01",
+    "event_type": "SUBSYSTEM_MESSAGE",
+    "details": {
+      "source": "TEAM2",
+      "message_type": "NAV_STATUS",
+      "message_id": "T2-IRONHAWK-01-0073",
+      "payload": {
+        "status": "NAVIGATING",
+        "lat": 34.785735,
+        "lon": -86.569409,
+        "progress_pct": 26.7,
+        "remaining_miles": 0.187,
+        "link": "GOOD"
+      }
+    }
+  },
+  {
+    "sequence": 66,
+    "timestamp": "2026-11-30T08:47:23.607488+00:00",
+    "mission_id": "IRONHAWK-01",
+    "event_type": "SUBSYSTEM_MESSAGE",
+    "details": {
+      "source": "TEAM2",
+      "message_type": "NAV_STATUS",
+      "message_id": "T2-IRONHAWK-01-0074",
+      "payload": {
+        "status": "REPLANNING",
+        "event": "ROUTE_BLOCKED",
+        "reason": "obstacle on the route ahead"
+      }
+    }
+  },
+  {
+    "sequence": 67,
+    "timestamp": "2026-11-30T08:47:23.607601+00:00",
+    "mission_id": "IRONHAWK-01",
+    "event_type": "SUBSYSTEM_MESSAGE",
+    "details": {
+      "source": "TEAM2",
+      "message_type": "NAV_STATUS",
+      "message_id": "T2-IRONHAWK-01-0075",
+      "payload": {
+        "status": "REPLANNING",
+        "lat": 34.785739,
+        "lon": -86.569367,
+        "progress_pct": 27.3,
+        "remaining_miles": 0.185,
+        "link": "GOOD"
+      }
+    }
+  },
+  {
+    "sequence": 68,
+    "timestamp": "2026-11-30T08:47:23.607709+00:00",
+    "mission_id": "IRONHAWK-01",
+    "event_type": "SUBSYSTEM_MESSAGE",
+    "details": {
+      "source": "TEAM2",
+      "message_type": "NAV_STATUS",
+      "message_id": "T2-IRONHAWK-01-0076",
+      "payload": {
+        "status": "REPLANNING",
+        "lat": 34.785741,
+        "lon": -86.56934,
+        "progress_pct": 27.3,
+        "remaining_miles": 0.185,
+        "link": "GOOD"
+      }
+    }
+  },
+  {
+    "sequence": 69,
+    "timestamp": "2026-11-30T08:47:23.607805+00:00",
+    "mission_id": "IRONHAWK-01",
+    "event_type": "SUBSYSTEM_MESSAGE",
+    "details": {
+      "source": "TEAM2",
+      "message_type": "NAV_STATUS",
+      "message_id": "T2-IRONHAWK-01-0077",
+      "payload": {
+        "status": "REPLANNING",
+        "lat": 34.785741,
+        "lon": -86.569329,
+        "progress_pct": 27.3,
+        "remaining_miles": 0.185,
+        "link": "GOOD"
+      }
+    }
+  },
+  {
+    "sequence": 70,
+    "timestamp": "2026-11-30T08:47:23.661414+00:00",
+    "mission_id": "IRONHAWK-01",
+    "event_type": "STATE_CHANGED",
+    "details": {
+      "state": "REPLANNING"
+    }
+  },
+  {
+    "sequence": 71,
+    "timestamp": "2026-11-30T08:47:23.661431+00:00",
+    "mission_id": "IRONHAWK-01",
+    "event_type": "SUBSYSTEM_MESSAGE",
+    "details": {
+      "source": "TEAM2",
+      "message_type": "ROUTE_BLOCKED",
+      "message_id": "T2-IRONHAWK-01-0078",
+      "payload": {
+        "reason": "obstacle",
+        "estimated_distance_miles": 0.327,
+        "basis": "remaining travel on the detour"
+      }
+    }
+  },
+  {
+    "sequence": 72,
+    "timestamp": "2026-11-30T08:47:23.661676+00:00",
+    "mission_id": "IRONHAWK-01",
+    "event_type": "SUBSYSTEM_MESSAGE",
+    "details": {
+      "source": "TEAM2",
+      "message_type": "NAV_STATUS",
+      "message_id": "T2-IRONHAWK-01-0079",
+      "payload": {
+        "status": "REPLANNING",
+        "lat": 34.785742,
+        "lon": -86.569329,
+        "progress_pct": 27.3,
+        "remaining_miles": 0.185,
+        "link": "GOOD"
+      }
+    }
+  },
+  {
+    "sequence": 73,
+    "timestamp": "2026-11-30T08:47:23.661791+00:00",
+    "mission_id": "IRONHAWK-01",
+    "event_type": "SUBSYSTEM_MESSAGE",
+    "details": {
+      "source": "TEAM2",
+      "message_type": "NAV_STATUS",
+      "message_id": "T2-IRONHAWK-01-0080",
+      "payload": {
+        "status": "REPLANNING",
+        "lat": 34.785742,
+        "lon": -86.569329,
+        "progress_pct": 27.3,
+        "remaining_miles": 0.185,
+        "link": "GOOD"
+      }
+    }
+  },
+  {
+    "sequence": 74,
+    "timestamp": "2026-11-30T08:47:23.661906+00:00",
+    "mission_id": "IRONHAWK-01",
+    "event_type": "SUBSYSTEM_MESSAGE",
+    "details": {
+      "source": "TEAM2",
+      "message_type": "NAV_STATUS",
+      "message_id": "T2-IRONHAWK-01-0081",
+      "payload": {
+        "status": "REPLANNING",
+        "lat": 34.785742,
+        "lon": -86.569329,
+        "progress_pct": 27.3,
+        "remaining_miles": 0.185,
+        "link": "GOOD"
+      }
+    }
+  },
+  {
+    "sequence": 75,
+    "timestamp": "2026-11-30T08:47:23.661985+00:00",
+    "mission_id": "IRONHAWK-01",
+    "event_type": "SUBSYSTEM_MESSAGE",
+    "details": {
+      "source": "TEAM4",
+      "message_type": "POWER_STATUS",
+      "message_id": "6cf8f4a4-007d-47a0-97cc-52edac06f3ec",
+      "payload": {
+        "remaining_range_miles": 16.0
+      }
+    }
+  },
+  {
+    "sequence": 76,
+    "timestamp": "2026-11-30T08:47:23.662061+00:00",
+    "mission_id": "IRONHAWK-01",
+    "event_type": "SUBSYSTEM_MESSAGE",
+    "details": {
+      "source": "TEAM2",
+      "message_type": "NAV_STATUS",
+      "message_id": "T2-IRONHAWK-01-0082",
+      "payload": {
+        "status": "REPLANNING",
+        "lat": 34.785742,
+        "lon": -86.569329,
+        "progress_pct": 27.3,
+        "remaining_miles": 0.185,
+        "link": "GOOD"
+      }
+    }
+  },
+  {
+    "sequence": 77,
+    "timestamp": "2026-11-30T08:47:23.662171+00:00",
+    "mission_id": "IRONHAWK-01",
+    "event_type": "SUBSYSTEM_MESSAGE",
+    "details": {
+      "source": "TEAM2",
+      "message_type": "NAV_STATUS",
+      "message_id": "T2-IRONHAWK-01-0083",
+      "payload": {
+        "status": "REPLANNING",
+        "lat": 34.785742,
+        "lon": -86.569329,
+        "progress_pct": 27.3,
+        "remaining_miles": 0.185,
+        "link": "GOOD"
+      }
+    }
+  },
+  {
+    "sequence": 78,
+    "timestamp": "2026-11-30T08:47:23.662215+00:00",
+    "mission_id": "IRONHAWK-01",
+    "event_type": "STATE_CHANGED",
+    "details": {
+      "state": "EXECUTING"
+    }
+  },
+  {
+    "sequence": 79,
+    "timestamp": "2026-11-30T08:47:23.663133+00:00",
+    "mission_id": "IRONHAWK-01",
+    "event_type": "SUBSYSTEM_MESSAGE",
+    "details": {
+      "source": "TEAM2",
+      "message_type": "NAV_STATUS",
+      "message_id": "T2-IRONHAWK-01-0084",
+      "payload": {
+        "status": "NAVIGATING",
+        "lat": 34.785741,
+        "lon": -86.569327,
+        "progress_pct": 0.0,
+        "remaining_miles": 0.327,
+        "link": "GOOD"
+      }
+    }
+  },
+  {
+    "sequence": 80,
+    "timestamp": "2026-11-30T08:47:23.663436+00:00",
+    "mission_id": "IRONHAWK-01",
+    "event_type": "SUBSYSTEM_MESSAGE",
+    "details": {
+      "source": "TEAM2",
+      "message_type": "NAV_STATUS",
+      "message_id": "T2-IRONHAWK-01-0085",
+      "payload": {
+        "status": "NAVIGATING",
+        "lat": 34.785734,
+        "lon": -86.569318,
+        "progress_pct": 0.2,
+        "remaining_miles": 0.326,
+        "link": "GOOD"
+      }
+    }
+  },
+  {
+    "sequence": 81,
+    "timestamp": "2026-11-30T08:47:23.663770+00:00",
+    "mission_id": "IRONHAWK-01",
+    "event_type": "SUBSYSTEM_MESSAGE",
+    "details": {
+      "source": "TEAM2",
+      "message_type": "NAV_STATUS",
+      "message_id": "T2-IRONHAWK-01-0086",
+      "payload": {
+        "status": "NAVIGATING",
+        "lat": 34.785713,
+        "lon": -86.569316,
+        "progress_pct": 0.7,
+        "remaining_miles": 0.325,
+        "link": "GOOD"
+      }
+    }
+  },
+  {
+    "sequence": 82,
+    "timestamp": "2026-11-30T08:47:23.664091+00:00",
+    "mission_id": "IRONHAWK-01",
+    "event_type": "SUBSYSTEM_MESSAGE",
+    "details": {
+      "source": "TEAM2",
+      "message_type": "NAV_STATUS",
+      "message_id": "T2-IRONHAWK-01-0087",
+      "payload": {
+        "status": "NAVIGATING",
+        "lat": 34.785681,
+        "lon": -86.569318,
+        "progress_pct": 1.3,
+        "remaining_miles": 0.323,
+        "link": "GOOD"
+      }
+    }
+  },
+  {
+    "sequence": 83,
+    "timestamp": "2026-11-30T08:47:23.664365+00:00",
+    "mission_id": "IRONHAWK-01",
+    "event_type": "SUBSYSTEM_MESSAGE",
+    "details": {
+      "source": "TEAM2",
+      "message_type": "NAV_STATUS",
+      "message_id": "T2-IRONHAWK-01-0088",
+      "payload": {
+        "status": "NAVIGATING",
+        "lat": 34.785645,
+        "lon": -86.569318,
+        "progress_pct": 2.1,
+        "remaining_miles": 0.32,
+        "link": "GOOD"
+      }
+    }
+  },
+  {
+    "sequence": 84,
+    "timestamp": "2026-11-30T08:47:23.664668+00:00",
+    "mission_id": "IRONHAWK-01",
+    "event_type": "SUBSYSTEM_MESSAGE",
+    "details": {
+      "source": "TEAM2",
+      "message_type": "NAV_STATUS",
+      "message_id": "T2-IRONHAWK-01-0089",
+      "payload": {
+        "status": "NAVIGATING",
+        "lat": 34.785609,
+        "lon": -86.569316,
+        "progress_pct": 2.9,
+        "remaining_miles": 0.318,
+        "link": "GOOD"
+      }
+    }
+  },
+  {
+    "sequence": 85,
+    "timestamp": "2026-11-30T08:47:23.664939+00:00",
+    "mission_id": "IRONHAWK-01",
+    "event_type": "SUBSYSTEM_MESSAGE",
+    "details": {
+      "source": "TEAM2",
+      "message_type": "NAV_STATUS",
+      "message_id": "T2-IRONHAWK-01-0090",
+      "payload": {
+        "status": "NAVIGATING",
+        "lat": 34.785573,
+        "lon": -86.569314,
+        "progress_pct": 3.6,
+        "remaining_miles": 0.315,
+        "link": "GOOD"
+      }
+    }
+  },
+  {
+    "sequence": 86,
+    "timestamp": "2026-11-30T08:47:23.665204+00:00",
+    "mission_id": "IRONHAWK-01",
+    "event_type": "SUBSYSTEM_MESSAGE",
+    "details": {
+      "source": "TEAM2",
+      "message_type": "NAV_STATUS",
+      "message_id": "T2-IRONHAWK-01-0091",
+      "payload": {
+        "status": "NAVIGATING",
+        "lat": 34.785537,
+        "lon": -86.569311,
+        "progress_pct": 4.4,
+        "remaining_miles": 0.313,
+        "link": "GOOD"
+      }
+    }
+  },
+  {
+    "sequence": 87,
+    "timestamp": "2026-11-30T08:47:23.665506+00:00",
+    "mission_id": "IRONHAWK-01",
+    "event_type": "SUBSYSTEM_MESSAGE",
+    "details": {
+      "source": "TEAM2",
+      "message_type": "NAV_STATUS",
+      "message_id": "T2-IRONHAWK-01-0092",
+      "payload": {
+        "status": "NAVIGATING",
+        "lat": 34.785501,
+        "lon": -86.569308,
+        "progress_pct": 5.1,
+        "remaining_miles": 0.31,
+        "link": "GOOD"
+      }
+    }
+  },
+  {
+    "sequence": 88,
+    "timestamp": "2026-11-30T08:47:23.665831+00:00",
+    "mission_id": "IRONHAWK-01",
+    "event_type": "SUBSYSTEM_MESSAGE",
+    "details": {
+      "source": "TEAM2",
+      "message_type": "NAV_STATUS",
+      "message_id": "T2-IRONHAWK-01-0093",
+      "payload": {
+        "status": "NAVIGATING",
+        "lat": 34.785465,
+        "lon": -86.569305,
+        "progress_pct": 5.9,
+        "remaining_miles": 0.308,
+        "link": "GOOD"
+      }
+    }
+  },
+  {
+    "sequence": 89,
+    "timestamp": "2026-11-30T08:47:23.666115+00:00",
+    "mission_id": "IRONHAWK-01",
+    "event_type": "SUBSYSTEM_MESSAGE",
+    "details": {
+      "source": "TEAM2",
+      "message_type": "NAV_STATUS",
+      "message_id": "T2-IRONHAWK-01-0094",
+      "payload": {
+        "status": "NAVIGATING",
+        "lat": 34.785429,
+        "lon": -86.569302,
+        "progress_pct": 6.7,
+        "remaining_miles": 0.305,
+        "link": "GOOD"
+      }
+    }
+  },
+  {
+    "sequence": 90,
+    "timestamp": "2026-11-30T08:47:23.666392+00:00",
+    "mission_id": "IRONHAWK-01",
+    "event_type": "SUBSYSTEM_MESSAGE",
+    "details": {
+      "source": "TEAM2",
+      "message_type": "NAV_STATUS",
+      "message_id": "T2-IRONHAWK-01-0095",
+      "payload": {
+        "status": "NAVIGATING",
+        "lat": 34.785394,
+        "lon": -86.569296,
+        "progress_pct": 7.4,
+        "remaining_miles": 0.303,
+        "link": "GOOD"
+      }
+    }
+  },
+  {
+    "sequence": 91,
+    "timestamp": "2026-11-30T08:47:23.666704+00:00",
+    "mission_id": "IRONHAWK-01",
+    "event_type": "SUBSYSTEM_MESSAGE",
+    "details": {
+      "source": "TEAM2",
+      "message_type": "NAV_STATUS",
+      "message_id": "T2-IRONHAWK-01-0096",
+      "payload": {
+        "status": "NAVIGATING",
+        "lat": 34.785358,
+        "lon": -86.569288,
+        "progress_pct": 8.2,
+        "remaining_miles": 0.3,
+        "link": "GOOD"
+      }
+    }
+  },
+  {
+    "sequence": 92,
+    "timestamp": "2026-11-30T08:47:23.667030+00:00",
+    "mission_id": "IRONHAWK-01",
+    "event_type": "SUBSYSTEM_MESSAGE",
+    "details": {
+      "source": "TEAM2",
+      "message_type": "NAV_STATUS",
+      "message_id": "T2-IRONHAWK-01-0097",
+      "payload": {
+        "status": "NAVIGATING",
+        "lat": 34.785323,
+        "lon": -86.569278,
+        "progress_pct": 8.9,
+        "remaining_miles": 0.298,
+        "link": "GOOD"
+      }
+    }
+  },
+  {
+    "sequence": 93,
+    "timestamp": "2026-11-30T08:47:23.667304+00:00",
+    "mission_id": "IRONHAWK-01",
+    "event_type": "SUBSYSTEM_MESSAGE",
+    "details": {
+      "source": "TEAM2",
+      "message_type": "NAV_STATUS",
+      "message_id": "T2-IRONHAWK-01-0098",
+      "payload": {
+        "status": "NAVIGATING",
+        "lat": 34.785288,
+        "lon": -86.569268,
+        "progress_pct": 9.7,
+        "remaining_miles": 0.295,
+        "link": "GOOD"
+      }
+    }
+  },
+  {
+    "sequence": 94,
+    "timestamp": "2026-11-30T08:47:23.667628+00:00",
+    "mission_id": "IRONHAWK-01",
+    "event_type": "SUBSYSTEM_MESSAGE",
+    "details": {
+      "source": "TEAM2",
+      "message_type": "NAV_STATUS",
+      "message_id": "T2-IRONHAWK-01-0099",
+      "payload": {
+        "status": "NAVIGATING",
+        "lat": 34.785253,
+        "lon": -86.569257,
+        "progress_pct": 10.5,
+        "remaining_miles": 0.293,
+        "link": "GOOD"
+      }
+    }
+  },
+  {
+    "sequence": 95,
+    "timestamp": "2026-11-30T08:47:23.667949+00:00",
+    "mission_id": "IRONHAWK-01",
+    "event_type": "SUBSYSTEM_MESSAGE",
+    "details": {
+      "source": "TEAM2",
+      "message_type": "NAV_STATUS",
+      "message_id": "T2-IRONHAWK-01-0100",
+      "payload": {
+        "status": "NAVIGATING",
+        "lat": 34.785218,
+        "lon": -86.569246,
+        "progress_pct": 11.2,
+        "remaining_miles": 0.29,
+        "link": "GOOD"
+      }
+    }
+  },
+  {
+    "sequence": 96,
+    "timestamp": "2026-11-30T08:47:23.668294+00:00",
+    "mission_id": "IRONHAWK-01",
+    "event_type": "SUBSYSTEM_MESSAGE",
+    "details": {
+      "source": "TEAM2",
+      "message_type": "NAV_STATUS",
+      "message_id": "T2-IRONHAWK-01-0101",
+      "payload": {
+        "status": "NAVIGATING",
+        "lat": 34.785184,
+        "lon": -86.569235,
+        "progress_pct": 12.0,
+        "remaining_miles": 0.288,
+        "link": "GOOD"
+      }
+    }
+  },
+  {
+    "sequence": 97,
+    "timestamp": "2026-11-30T08:47:23.668623+00:00",
+    "mission_id": "IRONHAWK-01",
+    "event_type": "SUBSYSTEM_MESSAGE",
+    "details": {
+      "source": "TEAM2",
+      "message_type": "NAV_STATUS",
+      "message_id": "T2-IRONHAWK-01-0102",
+      "payload": {
+        "status": "NAVIGATING",
+        "lat": 34.785149,
+        "lon": -86.569224,
+        "progress_pct": 12.7,
+        "remaining_miles": 0.285,
+        "link": "GOOD"
+      }
+    }
+  },
+  {
+    "sequence": 98,
+    "timestamp": "2026-11-30T08:47:23.668903+00:00",
+    "mission_id": "IRONHAWK-01",
+    "event_type": "SUBSYSTEM_MESSAGE",
+    "details": {
+      "source": "TEAM2",
+      "message_type": "NAV_STATUS",
+      "message_id": "T2-IRONHAWK-01-0103",
+      "payload": {
+        "status": "NAVIGATING",
+        "lat": 34.785114,
+        "lon": -86.569213,
+        "progress_pct": 13.5,
+        "remaining_miles": 0.283,
+        "link": "GOOD"
+      }
+    }
+  },
+  {
+    "sequence": 99,
+    "timestamp": "2026-11-30T08:47:23.669191+00:00",
+    "mission_id": "IRONHAWK-01",
+    "event_type": "SUBSYSTEM_MESSAGE",
+    "details": {
+      "source": "TEAM2",
+      "message_type": "NAV_STATUS",
+      "message_id": "T2-IRONHAWK-01-0104",
+      "payload": {
+        "status": "NAVIGATING",
+        "lat": 34.785079,
+        "lon": -86.569202,
+        "progress_pct": 14.3,
+        "remaining_miles": 0.28,
+        "link": "GOOD"
+      }
+    }
+  },
+  {
+    "sequence": 100,
+    "timestamp": "2026-11-30T08:47:23.669466+00:00",
+    "mission_id": "IRONHAWK-01",
+    "event_type": "SUBSYSTEM_MESSAGE",
+    "details": {
+      "source": "TEAM2",
+      "message_type": "NAV_STATUS",
+      "message_id": "T2-IRONHAWK-01-0105",
+      "payload": {
+        "status": "NAVIGATING",
+        "lat": 34.785044,
+        "lon": -86.569191,
+        "progress_pct": 15.0,
+        "remaining_miles": 0.278,
+        "link": "GOOD"
+      }
+    }
+  },
+  {
+    "sequence": 101,
+    "timestamp": "2026-11-30T08:47:23.669773+00:00",
+    "mission_id": "IRONHAWK-01",
+    "event_type": "SUBSYSTEM_MESSAGE",
+    "details": {
+      "source": "TEAM2",
+      "message_type": "NAV_STATUS",
+      "message_id": "T2-IRONHAWK-01-0106",
+      "payload": {
+        "status": "NAVIGATING",
+        "lat": 34.785009,
+        "lon": -86.569181,
+        "progress_pct": 15.8,
+        "remaining_miles": 0.275,
+        "link": "GOOD"
+      }
+    }
+  },
+  {
+    "sequence": 102,
+    "timestamp": "2026-11-30T08:47:23.670053+00:00",
+    "mission_id": "IRONHAWK-01",
+    "event_type": "SUBSYSTEM_MESSAGE",
+    "details": {
+      "source": "TEAM2",
+      "message_type": "NAV_STATUS",
+      "message_id": "T2-IRONHAWK-01-0107",
+      "payload": {
+        "status": "NAVIGATING",
+        "lat": 34.784974,
+        "lon": -86.56917,
+        "progress_pct": 16.5,
+        "remaining_miles": 0.273,
+        "link": "GOOD"
+      }
+    }
+  },
+  {
+    "sequence": 103,
+    "timestamp": "2026-11-30T08:47:23.670324+00:00",
+    "mission_id": "IRONHAWK-01",
+    "event_type": "SUBSYSTEM_MESSAGE",
+    "details": {
+      "source": "TEAM2",
+      "message_type": "NAV_STATUS",
+      "message_id": "T2-IRONHAWK-01-0108",
+      "payload": {
+        "status": "NAVIGATING",
+        "lat": 34.78494,
+        "lon": -86.569159,
+        "progress_pct": 17.3,
+        "remaining_miles": 0.27,
+        "link": "GOOD"
+      }
+    }
+  },
+  {
+    "sequence": 104,
+    "timestamp": "2026-11-30T08:47:23.670633+00:00",
+    "mission_id": "IRONHAWK-01",
+    "event_type": "SUBSYSTEM_MESSAGE",
+    "details": {
+      "source": "TEAM2",
+      "message_type": "NAV_STATUS",
+      "message_id": "T2-IRONHAWK-01-0109",
+      "payload": {
+        "status": "NAVIGATING",
+        "lat": 34.784905,
+        "lon": -86.569148,
+        "progress_pct": 18.1,
+        "remaining_miles": 0.268,
+        "link": "GOOD"
+      }
+    }
+  },
+  {
+    "sequence": 105,
+    "timestamp": "2026-11-30T08:47:23.670922+00:00",
+    "mission_id": "IRONHAWK-01",
+    "event_type": "SUBSYSTEM_MESSAGE",
+    "details": {
+      "source": "TEAM2",
+      "message_type": "NAV_STATUS",
+      "message_id": "T2-IRONHAWK-01-0110",
+      "payload": {
+        "status": "NAVIGATING",
+        "lat": 34.78487,
+        "lon": -86.569137,
+        "progress_pct": 18.8,
+        "remaining_miles": 0.265,
+        "link": "GOOD"
+      }
+    }
+  },
+  {
+    "sequence": 106,
+    "timestamp": "2026-11-30T08:47:23.671201+00:00",
+    "mission_id": "IRONHAWK-01",
+    "event_type": "SUBSYSTEM_MESSAGE",
+    "details": {
+      "source": "TEAM2",
+      "message_type": "NAV_STATUS",
+      "message_id": "T2-IRONHAWK-01-0111",
+      "payload": {
+        "status": "NAVIGATING",
+        "lat": 34.784835,
+        "lon": -86.569126,
+        "progress_pct": 19.6,
+        "remaining_miles": 0.263,
+        "link": "GOOD"
+      }
+    }
+  },
+  {
+    "sequence": 107,
+    "timestamp": "2026-11-30T08:47:23.671512+00:00",
+    "mission_id": "IRONHAWK-01",
+    "event_type": "SUBSYSTEM_MESSAGE",
+    "details": {
+      "source": "TEAM2",
+      "message_type": "NAV_STATUS",
+      "message_id": "T2-IRONHAWK-01-0112",
+      "payload": {
+        "status": "NAVIGATING",
+        "lat": 34.7848,
+        "lon": -86.569115,
+        "progress_pct": 20.3,
+        "remaining_miles": 0.26,
+        "link": "GOOD"
+      }
+    }
+  },
+  {
+    "sequence": 108,
+    "timestamp": "2026-11-30T08:47:23.671859+00:00",
+    "mission_id": "IRONHAWK-01",
+    "event_type": "SUBSYSTEM_MESSAGE",
+    "details": {
+      "source": "TEAM2",
+      "message_type": "NAV_STATUS",
+      "message_id": "T2-IRONHAWK-01-0113",
+      "payload": {
+        "status": "NAVIGATING",
+        "lat": 34.784765,
+        "lon": -86.569104,
+        "progress_pct": 21.1,
+        "remaining_miles": 0.258,
+        "link": "GOOD"
+      }
+    }
+  },
+  {
+    "sequence": 109,
+    "timestamp": "2026-11-30T08:47:23.672151+00:00",
+    "mission_id": "IRONHAWK-01",
+    "event_type": "SUBSYSTEM_MESSAGE",
+    "details": {
+      "source": "TEAM2",
+      "message_type": "NAV_STATUS",
+      "message_id": "T2-IRONHAWK-01-0114",
+      "payload": {
+        "status": "NAVIGATING",
+        "lat": 34.78473,
+        "lon": -86.569093,
+        "progress_pct": 21.9,
+        "remaining_miles": 0.255,
+        "link": "GOOD"
+      }
+    }
+  },
+  {
+    "sequence": 110,
+    "timestamp": "2026-11-30T08:47:23.672429+00:00",
+    "mission_id": "IRONHAWK-01",
+    "event_type": "SUBSYSTEM_MESSAGE",
+    "details": {
+      "source": "TEAM2",
+      "message_type": "NAV_STATUS",
+      "message_id": "T2-IRONHAWK-01-0115",
+      "payload": {
+        "status": "NAVIGATING",
+        "lat": 34.784696,
+        "lon": -86.569082,
+        "progress_pct": 22.6,
+        "remaining_miles": 0.253,
+        "link": "GOOD"
+      }
+    }
+  },
+  {
+    "sequence": 111,
+    "timestamp": "2026-11-30T08:47:23.672748+00:00",
+    "mission_id": "IRONHAWK-01",
+    "event_type": "SUBSYSTEM_MESSAGE",
+    "details": {
+      "source": "TEAM2",
+      "message_type": "NAV_STATUS",
+      "message_id": "T2-IRONHAWK-01-0116",
+      "payload": {
+        "status": "NAVIGATING",
+        "lat": 34.784661,
+        "lon": -86.569071,
+        "progress_pct": 23.4,
+        "remaining_miles": 0.25,
+        "link": "GOOD"
+      }
+    }
+  },
+  {
+    "sequence": 112,
+    "timestamp": "2026-11-30T08:47:23.673033+00:00",
+    "mission_id": "IRONHAWK-01",
+    "event_type": "SUBSYSTEM_MESSAGE",
+    "details": {
+      "source": "TEAM2",
+      "message_type": "NAV_STATUS",
+      "message_id": "T2-IRONHAWK-01-0117",
+      "payload": {
+        "status": "NAVIGATING",
+        "lat": 34.784626,
+        "lon": -86.56906,
+        "progress_pct": 24.1,
+        "remaining_miles": 0.248,
+        "link": "GOOD"
+      }
+    }
+  },
+  {
+    "sequence": 113,
+    "timestamp": "2026-11-30T08:47:23.673310+00:00",
+    "mission_id": "IRONHAWK-01",
+    "event_type": "SUBSYSTEM_MESSAGE",
+    "details": {
+      "source": "TEAM2",
+      "message_type": "NAV_STATUS",
+      "message_id": "T2-IRONHAWK-01-0118",
+      "payload": {
+        "status": "NAVIGATING",
+        "lat": 34.784591,
+        "lon": -86.569049,
+        "progress_pct": 24.9,
+        "remaining_miles": 0.245,
+        "link": "GOOD"
+      }
+    }
+  },
+  {
+    "sequence": 114,
+    "timestamp": "2026-11-30T08:47:23.673613+00:00",
+    "mission_id": "IRONHAWK-01",
+    "event_type": "SUBSYSTEM_MESSAGE",
+    "details": {
+      "source": "TEAM2",
+      "message_type": "NAV_STATUS",
+      "message_id": "T2-IRONHAWK-01-0119",
+      "payload": {
+        "status": "NAVIGATING",
+        "lat": 34.784556,
+        "lon": -86.569038,
+        "progress_pct": 25.7,
+        "remaining_miles": 0.243,
+        "link": "GOOD"
+      }
+    }
+  },
+  {
+    "sequence": 115,
+    "timestamp": "2026-11-30T08:47:23.673895+00:00",
+    "mission_id": "IRONHAWK-01",
+    "event_type": "SUBSYSTEM_MESSAGE",
+    "details": {
+      "source": "TEAM2",
+      "message_type": "NAV_STATUS",
+      "message_id": "T2-IRONHAWK-01-0120",
+      "payload": {
+        "status": "NAVIGATING",
+        "lat": 34.784521,
+        "lon": -86.569027,
+        "progress_pct": 26.4,
+        "remaining_miles": 0.241,
+        "link": "GOOD"
+      }
+    }
+  },
+  {
+    "sequence": 116,
+    "timestamp": "2026-11-30T08:47:23.674165+00:00",
+    "mission_id": "IRONHAWK-01",
+    "event_type": "SUBSYSTEM_MESSAGE",
+    "details": {
+      "source": "TEAM2",
+      "message_type": "NAV_STATUS",
+      "message_id": "T2-IRONHAWK-01-0121",
+      "payload": {
+        "status": "NAVIGATING",
+        "lat": 34.784487,
+        "lon": -86.569016,
+        "progress_pct": 27.2,
+        "remaining_miles": 0.238,
+        "link": "GOOD"
+      }
+    }
+  },
+  {
+    "sequence": 117,
+    "timestamp": "2026-11-30T08:47:23.674433+00:00",
+    "mission_id": "IRONHAWK-01",
+    "event_type": "SUBSYSTEM_MESSAGE",
+    "details": {
+      "source": "TEAM2",
+      "message_type": "NAV_STATUS",
+      "message_id": "T2-IRONHAWK-01-0122",
+      "payload": {
+        "status": "NAVIGATING",
+        "lat": 34.784452,
+        "lon": -86.569005,
+        "progress_pct": 27.9,
+        "remaining_miles": 0.236,
+        "link": "GOOD"
+      }
+    }
+  },
+  {
+    "sequence": 118,
+    "timestamp": "2026-11-30T08:47:23.674738+00:00",
+    "mission_id": "IRONHAWK-01",
+    "event_type": "SUBSYSTEM_MESSAGE",
+    "details": {
+      "source": "TEAM2",
+      "message_type": "NAV_STATUS",
+      "message_id": "T2-IRONHAWK-01-0123",
+      "payload": {
+        "status": "NAVIGATING",
+        "lat": 34.784417,
+        "lon": -86.568994,
+        "progress_pct": 28.7,
+        "remaining_miles": 0.233,
+        "link": "GOOD"
+      }
+    }
+  },
+  {
+    "sequence": 119,
+    "timestamp": "2026-11-30T08:47:23.675055+00:00",
+    "mission_id": "IRONHAWK-01",
+    "event_type": "SUBSYSTEM_MESSAGE",
+    "details": {
+      "source": "TEAM2",
+      "message_type": "NAV_STATUS",
+      "message_id": "T2-IRONHAWK-01-0124",
+      "payload": {
+        "status": "NAVIGATING",
+        "lat": 34.784382,
+        "lon": -86.568984,
+        "progress_pct": 29.5,
+        "remaining_miles": 0.231,
+        "link": "GOOD"
+      }
+    }
+  },
+  {
+    "sequence": 120,
+    "timestamp": "2026-11-30T08:47:23.675335+00:00",
+    "mission_id": "IRONHAWK-01",
+    "event_type": "SUBSYSTEM_MESSAGE",
+    "details": {
+      "source": "TEAM2",
+      "message_type": "NAV_STATUS",
+      "message_id": "T2-IRONHAWK-01-0125",
+      "payload": {
+        "status": "NAVIGATING",
+        "lat": 34.784347,
+        "lon": -86.568973,
+        "progress_pct": 30.2,
+        "remaining_miles": 0.228,
+        "link": "GOOD"
+      }
+    }
+  },
+  {
+    "sequence": 121,
+    "timestamp": "2026-11-30T08:47:23.675648+00:00",
+    "mission_id": "IRONHAWK-01",
+    "event_type": "SUBSYSTEM_MESSAGE",
+    "details": {
+      "source": "TEAM2",
+      "message_type": "NAV_STATUS",
+      "message_id": "T2-IRONHAWK-01-0126",
+      "payload": {
+        "status": "NAVIGATING",
+        "lat": 34.784312,
+        "lon": -86.568962,
+        "progress_pct": 31.0,
+        "remaining_miles": 0.226,
+        "link": "GOOD"
+      }
+    }
+  },
+  {
+    "sequence": 122,
+    "timestamp": "2026-11-30T08:47:23.675963+00:00",
+    "mission_id": "IRONHAWK-01",
+    "event_type": "SUBSYSTEM_MESSAGE",
+    "details": {
+      "source": "TEAM2",
+      "message_type": "NAV_STATUS",
+      "message_id": "T2-IRONHAWK-01-0127",
+      "payload": {
+        "status": "NAVIGATING",
+        "lat": 34.784277,
+        "lon": -86.568951,
+        "progress_pct": 31.7,
+        "remaining_miles": 0.223,
+        "link": "GOOD"
+      }
+    }
+  },
+  {
+    "sequence": 123,
+    "timestamp": "2026-11-30T08:47:23.676238+00:00",
+    "mission_id": "IRONHAWK-01",
+    "event_type": "SUBSYSTEM_MESSAGE",
+    "details": {
+      "source": "TEAM2",
+      "message_type": "NAV_STATUS",
+      "message_id": "T2-IRONHAWK-01-0128",
+      "payload": {
+        "status": "NAVIGATING",
+        "lat": 34.784243,
+        "lon": -86.56894,
+        "progress_pct": 32.5,
+        "remaining_miles": 0.221,
+        "link": "GOOD"
+      }
+    }
+  },
+  {
+    "sequence": 124,
+    "timestamp": "2026-11-30T08:47:23.676505+00:00",
+    "mission_id": "IRONHAWK-01",
+    "event_type": "SUBSYSTEM_MESSAGE",
+    "details": {
+      "source": "TEAM2",
+      "message_type": "NAV_STATUS",
+      "message_id": "T2-IRONHAWK-01-0129",
+      "payload": {
+        "status": "NAVIGATING",
+        "lat": 34.784208,
+        "lon": -86.568929,
+        "progress_pct": 33.3,
+        "remaining_miles": 0.218,
+        "link": "GOOD"
+      }
+    }
+  },
+  {
+    "sequence": 125,
+    "timestamp": "2026-11-30T08:47:23.676805+00:00",
+    "mission_id": "IRONHAWK-01",
+    "event_type": "SUBSYSTEM_MESSAGE",
+    "details": {
+      "source": "TEAM2",
+      "message_type": "NAV_STATUS",
+      "message_id": "T2-IRONHAWK-01-0130",
+      "payload": {
+        "status": "NAVIGATING",
+        "lat": 34.784173,
+        "lon": -86.568918,
+        "progress_pct": 34.0,
+        "remaining_miles": 0.216,
+        "link": "GOOD"
+      }
+    }
+  },
+  {
+    "sequence": 126,
+    "timestamp": "2026-11-30T08:47:23.677090+00:00",
+    "mission_id": "IRONHAWK-01",
+    "event_type": "SUBSYSTEM_MESSAGE",
+    "details": {
+      "source": "TEAM2",
+      "message_type": "NAV_STATUS",
+      "message_id": "T2-IRONHAWK-01-0131",
+      "payload": {
+        "status": "NAVIGATING",
+        "lat": 34.784138,
+        "lon": -86.568907,
+        "progress_pct": 34.8,
+        "remaining_miles": 0.213,
+        "link": "GOOD"
+      }
+    }
+  },
+  {
+    "sequence": 127,
+    "timestamp": "2026-11-30T08:47:23.677365+00:00",
+    "mission_id": "IRONHAWK-01",
+    "event_type": "SUBSYSTEM_MESSAGE",
+    "details": {
+      "source": "TEAM2",
+      "message_type": "NAV_STATUS",
+      "message_id": "T2-IRONHAWK-01-0132",
+      "payload": {
+        "status": "NAVIGATING",
+        "lat": 34.784103,
+        "lon": -86.568896,
+        "progress_pct": 35.5,
+        "remaining_miles": 0.211,
+        "link": "GOOD"
+      }
+    }
+  },
+  {
+    "sequence": 128,
+    "timestamp": "2026-11-30T08:47:23.677668+00:00",
+    "mission_id": "IRONHAWK-01",
+    "event_type": "SUBSYSTEM_MESSAGE",
+    "details": {
+      "source": "TEAM2",
+      "message_type": "NAV_STATUS",
+      "message_id": "T2-IRONHAWK-01-0133",
+      "payload": {
+        "status": "NAVIGATING",
+        "lat": 34.784068,
+        "lon": -86.568885,
+        "progress_pct": 36.3,
+        "remaining_miles": 0.208,
+        "link": "GOOD"
+      }
+    }
+  },
+  {
+    "sequence": 129,
+    "timestamp": "2026-11-30T08:47:23.677943+00:00",
+    "mission_id": "IRONHAWK-01",
+    "event_type": "SUBSYSTEM_MESSAGE",
+    "details": {
+      "source": "TEAM2",
+      "message_type": "NAV_STATUS",
+      "message_id": "T2-IRONHAWK-01-0134",
+      "payload": {
+        "status": "NAVIGATING",
+        "lat": 34.784034,
+        "lon": -86.568874,
+        "progress_pct": 37.1,
+        "remaining_miles": 0.206,
+        "link": "GOOD"
+      }
+    }
+  },
+  {
+    "sequence": 130,
+    "timestamp": "2026-11-30T08:47:23.678240+00:00",
+    "mission_id": "IRONHAWK-01",
+    "event_type": "SUBSYSTEM_MESSAGE",
+    "details": {
+      "source": "TEAM2",
+      "message_type": "NAV_STATUS",
+      "message_id": "T2-IRONHAWK-01-0135",
+      "payload": {
+        "status": "NAVIGATING",
+        "lat": 34.783999,
+        "lon": -86.568863,
+        "progress_pct": 37.8,
+        "remaining_miles": 0.203,
+        "link": "GOOD"
+      }
+    }
+  },
+  {
+    "sequence": 131,
+    "timestamp": "2026-11-30T08:47:23.678517+00:00",
+    "mission_id": "IRONHAWK-01",
+    "event_type": "SUBSYSTEM_MESSAGE",
+    "details": {
+      "source": "TEAM2",
+      "message_type": "NAV_STATUS",
+      "message_id": "T2-IRONHAWK-01-0136",
+      "payload": {
+        "status": "NAVIGATING",
+        "lat": 34.783964,
+        "lon": -86.568852,
+        "progress_pct": 38.6,
+        "remaining_miles": 0.201,
+        "link": "GOOD"
+      }
+    }
+  },
+  {
+    "sequence": 132,
+    "timestamp": "2026-11-30T08:47:23.678813+00:00",
+    "mission_id": "IRONHAWK-01",
+    "event_type": "SUBSYSTEM_MESSAGE",
+    "details": {
+      "source": "TEAM2",
+      "message_type": "NAV_STATUS",
+      "message_id": "T2-IRONHAWK-01-0137",
+      "payload": {
+        "status": "NAVIGATING",
+        "lat": 34.783929,
+        "lon": -86.568841,
+        "progress_pct": 39.3,
+        "remaining_miles": 0.198,
+        "link": "GOOD"
+      }
+    }
+  },
+  {
+    "sequence": 133,
+    "timestamp": "2026-11-30T08:47:23.679184+00:00",
+    "mission_id": "IRONHAWK-01",
+    "event_type": "SUBSYSTEM_MESSAGE",
+    "details": {
+      "source": "TEAM2",
+      "message_type": "NAV_STATUS",
+      "message_id": "T2-IRONHAWK-01-0138",
+      "payload": {
+        "status": "NAVIGATING",
+        "lat": 34.783894,
+        "lon": -86.56883,
+        "progress_pct": 40.1,
+        "remaining_miles": 0.196,
+        "link": "GOOD"
+      }
+    }
+  },
+  {
+    "sequence": 134,
+    "timestamp": "2026-11-30T08:47:23.679477+00:00",
+    "mission_id": "IRONHAWK-01",
+    "event_type": "SUBSYSTEM_MESSAGE",
+    "details": {
+      "source": "TEAM2",
+      "message_type": "NAV_STATUS",
+      "message_id": "T2-IRONHAWK-01-0139",
+      "payload": {
+        "status": "NAVIGATING",
+        "lat": 34.783859,
+        "lon": -86.568819,
+        "progress_pct": 40.9,
+        "remaining_miles": 0.193,
+        "link": "GOOD"
+      }
+    }
+  },
+  {
+    "sequence": 135,
+    "timestamp": "2026-11-30T08:47:23.679804+00:00",
+    "mission_id": "IRONHAWK-01",
+    "event_type": "SUBSYSTEM_MESSAGE",
+    "details": {
+      "source": "TEAM2",
+      "message_type": "NAV_STATUS",
+      "message_id": "T2-IRONHAWK-01-0140",
+      "payload": {
+        "status": "NAVIGATING",
+        "lat": 34.783825,
+        "lon": -86.568808,
+        "progress_pct": 41.6,
+        "remaining_miles": 0.191,
+        "link": "GOOD"
+      }
+    }
+  },
+  {
+    "sequence": 136,
+    "timestamp": "2026-11-30T08:47:23.680137+00:00",
+    "mission_id": "IRONHAWK-01",
+    "event_type": "SUBSYSTEM_MESSAGE",
+    "details": {
+      "source": "TEAM2",
+      "message_type": "NAV_STATUS",
+      "message_id": "T2-IRONHAWK-01-0141",
+      "payload": {
+        "status": "NAVIGATING",
+        "lat": 34.783798,
+        "lon": -86.568779,
+        "progress_pct": 42.8,
+        "remaining_miles": 0.187,
+        "link": "GOOD"
+      }
+    }
+  },
+  {
+    "sequence": 137,
+    "timestamp": "2026-11-30T08:47:23.680423+00:00",
+    "mission_id": "IRONHAWK-01",
+    "event_type": "SUBSYSTEM_MESSAGE",
+    "details": {
+      "source": "TEAM2",
+      "message_type": "NAV_STATUS",
+      "message_id": "T2-IRONHAWK-01-0142",
+      "payload": {
+        "status": "NAVIGATING",
+        "lat": 34.78379,
+        "lon": -86.568738,
+        "progress_pct": 43.5,
+        "remaining_miles": 0.185,
+        "link": "GOOD"
+      }
+    }
+  },
+  {
+    "sequence": 138,
+    "timestamp": "2026-11-30T08:47:23.680747+00:00",
+    "mission_id": "IRONHAWK-01",
+    "event_type": "SUBSYSTEM_MESSAGE",
+    "details": {
+      "source": "TEAM2",
+      "message_type": "NAV_STATUS",
+      "message_id": "T2-IRONHAWK-01-0143",
+      "payload": {
+        "status": "NAVIGATING",
+        "lat": 34.783786,
+        "lon": -86.568695,
+        "progress_pct": 44.3,
+        "remaining_miles": 0.182,
+        "link": "GOOD"
+      }
+    }
+  },
+  {
+    "sequence": 139,
+    "timestamp": "2026-11-30T08:47:23.681048+00:00",
+    "mission_id": "IRONHAWK-01",
+    "event_type": "SUBSYSTEM_MESSAGE",
+    "details": {
+      "source": "TEAM2",
+      "message_type": "NAV_STATUS",
+      "message_id": "T2-IRONHAWK-01-0144",
+      "payload": {
+        "status": "NAVIGATING",
+        "lat": 34.783784,
+        "lon": -86.568651,
+        "progress_pct": 45.1,
+        "remaining_miles": 0.18,
+        "link": "GOOD"
+      }
+    }
+  },
+  {
+    "sequence": 140,
+    "timestamp": "2026-11-30T08:47:23.681328+00:00",
+    "mission_id": "IRONHAWK-01",
+    "event_type": "SUBSYSTEM_MESSAGE",
+    "details": {
+      "source": "TEAM2",
+      "message_type": "NAV_STATUS",
+      "message_id": "T2-IRONHAWK-01-0145",
+      "payload": {
+        "status": "NAVIGATING",
+        "lat": 34.783784,
+        "lon": -86.568607,
+        "progress_pct": 45.8,
+        "remaining_miles": 0.177,
+        "link": "GOOD"
+      }
+    }
+  },
+  {
+    "sequence": 141,
+    "timestamp": "2026-11-30T08:47:23.681631+00:00",
+    "mission_id": "IRONHAWK-01",
+    "event_type": "SUBSYSTEM_MESSAGE",
+    "details": {
+      "source": "TEAM2",
+      "message_type": "NAV_STATUS",
+      "message_id": "T2-IRONHAWK-01-0146",
+      "payload": {
+        "status": "NAVIGATING",
+        "lat": 34.783783,
+        "lon": -86.568563,
+        "progress_pct": 46.6,
+        "remaining_miles": 0.175,
+        "link": "GOOD"
+      }
+    }
+  },
+  {
+    "sequence": 142,
+    "timestamp": "2026-11-30T08:47:23.681930+00:00",
+    "mission_id": "IRONHAWK-01",
+    "event_type": "SUBSYSTEM_MESSAGE",
+    "details": {
+      "source": "TEAM2",
+      "message_type": "NAV_STATUS",
+      "message_id": "T2-IRONHAWK-01-0147",
+      "payload": {
+        "status": "NAVIGATING",
+        "lat": 34.783783,
+        "lon": -86.56852,
+        "progress_pct": 47.3,
+        "remaining_miles": 0.172,
+        "link": "GOOD"
+      }
+    }
+  },
+  {
+    "sequence": 143,
+    "timestamp": "2026-11-30T08:47:23.682220+00:00",
+    "mission_id": "IRONHAWK-01",
+    "event_type": "SUBSYSTEM_MESSAGE",
+    "details": {
+      "source": "TEAM2",
+      "message_type": "NAV_STATUS",
+      "message_id": "T2-IRONHAWK-01-0148",
+      "payload": {
+        "status": "NAVIGATING",
+        "lat": 34.783783,
+        "lon": -86.568476,
+        "progress_pct": 48.1,
+        "remaining_miles": 0.17,
+        "link": "GOOD"
+      }
+    }
+  },
+  {
+    "sequence": 144,
+    "timestamp": "2026-11-30T08:47:23.682502+00:00",
+    "mission_id": "IRONHAWK-01",
+    "event_type": "SUBSYSTEM_MESSAGE",
+    "details": {
+      "source": "TEAM2",
+      "message_type": "NAV_STATUS",
+      "message_id": "T2-IRONHAWK-01-0149",
+      "payload": {
+        "status": "NAVIGATING",
+        "lat": 34.783783,
+        "lon": -86.568432,
+        "progress_pct": 48.9,
+        "remaining_miles": 0.167,
+        "link": "GOOD"
+      }
+    }
+  },
+  {
+    "sequence": 145,
+    "timestamp": "2026-11-30T08:47:23.682808+00:00",
+    "mission_id": "IRONHAWK-01",
+    "event_type": "SUBSYSTEM_MESSAGE",
+    "details": {
+      "source": "TEAM2",
+      "message_type": "NAV_STATUS",
+      "message_id": "T2-IRONHAWK-01-0150",
+      "payload": {
+        "status": "NAVIGATING",
+        "lat": 34.783783,
+        "lon": -86.568388,
+        "progress_pct": 49.6,
+        "remaining_miles": 0.165,
+        "link": "GOOD"
+      }
+    }
+  },
+  {
+    "sequence": 146,
+    "timestamp": "2026-11-30T08:47:23.683100+00:00",
+    "mission_id": "IRONHAWK-01",
+    "event_type": "SUBSYSTEM_MESSAGE",
+    "details": {
+      "source": "TEAM2",
+      "message_type": "NAV_STATUS",
+      "message_id": "T2-IRONHAWK-01-0151",
+      "payload": {
+        "status": "NAVIGATING",
+        "lat": 34.783783,
+        "lon": -86.568345,
+        "progress_pct": 50.4,
+        "remaining_miles": 0.162,
+        "link": "GOOD"
+      }
+    }
+  },
+  {
+    "sequence": 147,
+    "timestamp": "2026-11-30T08:47:23.683129+00:00",
+    "mission_id": "IRONHAWK-01",
+    "event_type": "STATE_CHANGED",
+    "details": {
+      "state": "CANCELLED"
+    }
+  },
+  {
+    "sequence": 148,
+    "timestamp": "2026-11-30T08:47:23.684034+00:00",
+    "mission_id": null,
+    "event_type": "STATE_CHANGED",
+    "details": {
+      "state": "IDLE"
+    }
+  },
+  {
+    "sequence": 149,
+    "timestamp": "2026-11-30T08:47:23.684053+00:00",
+    "mission_id": "IRONHAWK-02",
+    "event_type": "STATE_CHANGED",
+    "details": {
+      "state": "VALIDATING"
+    }
+  },
+  {
+    "sequence": 150,
+    "timestamp": "2026-11-30T08:47:23.684059+00:00",
+    "mission_id": "IRONHAWK-02",
+    "event_type": "STATE_CHANGED",
+    "details": {
+      "state": "READY"
+    }
+  },
+  {
+    "sequence": 151,
+    "timestamp": "2026-11-30T08:47:23.684217+00:00",
+    "mission_id": "IRONHAWK-02",
+    "event_type": "STATE_CHANGED",
+    "details": {
+      "state": "EXECUTING"
+    }
+  },
+  {
+    "sequence": 152,
+    "timestamp": "2026-11-30T08:47:23.694899+00:00",
+    "mission_id": "IRONHAWK-02",
+    "event_type": "SUBSYSTEM_MESSAGE",
+    "details": {
+      "source": "TEAM2",
+      "message_type": "REROUTE_ESTIMATE",
+      "message_id": "T2-IRONHAWK-02-0157",
+      "payload": {
+        "estimated_distance_miles": 0.148,
+        "basis": "remaining travel on the planned route"
+      }
+    }
+  },
+  {
+    "sequence": 153,
+    "timestamp": "2026-11-30T08:47:23.694990+00:00",
+    "mission_id": "IRONHAWK-02",
+    "event_type": "SUBSYSTEM_MESSAGE",
+    "details": {
+      "source": "TEAM2",
+      "message_type": "NAV_STATUS",
+      "message_id": "T2-IRONHAWK-02-0158",
+      "payload": {
+        "status": "NAVIGATING",
+        "lat": 34.783783,
+        "lon": -86.568282,
+        "progress_pct": 0.0,
+        "remaining_miles": 0.0,
+        "link": "GOOD"
+      }
+    }
+  },
+  {
+    "sequence": 154,
+    "timestamp": "2026-11-30T08:47:23.695405+00:00",
+    "mission_id": "IRONHAWK-02",
+    "event_type": "SUBSYSTEM_MESSAGE",
+    "details": {
+      "source": "TEAM2",
+      "message_type": "NAV_STATUS",
+      "message_id": "T2-IRONHAWK-02-0159",
+      "payload": {
+        "status": "NAVIGATING",
+        "lat": 34.783784,
+        "lon": -86.568274,
+        "progress_pct": 0.2,
+        "remaining_miles": 0.148,
+        "link": "GOOD"
+      }
+    }
+  },
+  {
+    "sequence": 155,
+    "timestamp": "2026-11-30T08:47:23.695730+00:00",
+    "mission_id": "IRONHAWK-02",
+    "event_type": "SUBSYSTEM_MESSAGE",
+    "details": {
+      "source": "TEAM2",
+      "message_type": "NAV_STATUS",
+      "message_id": "T2-IRONHAWK-02-0160",
+      "payload": {
+        "status": "NAVIGATING",
+        "lat": 34.783786,
+        "lon": -86.568253,
+        "progress_pct": 1.1,
+        "remaining_miles": 0.146,
+        "link": "GOOD"
+      }
+    }
+  },
+  {
+    "sequence": 156,
+    "timestamp": "2026-11-30T08:47:23.696062+00:00",
+    "mission_id": "IRONHAWK-02",
+    "event_type": "SUBSYSTEM_MESSAGE",
+    "details": {
+      "source": "TEAM2",
+      "message_type": "NAV_STATUS",
+      "message_id": "T2-IRONHAWK-02-0161",
+      "payload": {
+        "status": "NAVIGATING",
+        "lat": 34.783791,
+        "lon": -86.56822,
+        "progress_pct": 2.5,
+        "remaining_miles": 0.144,
+        "link": "GOOD"
+      }
+    }
+  },
+  {
+    "sequence": 157,
+    "timestamp": "2026-11-30T08:47:23.696860+00:00",
+    "mission_id": "IRONHAWK-02",
+    "event_type": "SUBSYSTEM_MESSAGE",
+    "details": {
+      "source": "TEAM2",
+      "message_type": "NAV_STATUS",
+      "message_id": "T2-IRONHAWK-02-0162",
+      "payload": {
+        "status": "NAVIGATING",
+        "lat": 34.783796,
+        "lon": -86.568177,
+        "progress_pct": 4.0,
+        "remaining_miles": 0.142,
+        "link": "GOOD"
+      }
+    }
+  },
+  {
+    "sequence": 158,
+    "timestamp": "2026-11-30T08:47:23.697152+00:00",
+    "mission_id": "IRONHAWK-02",
+    "event_type": "SUBSYSTEM_MESSAGE",
+    "details": {
+      "source": "TEAM2",
+      "message_type": "NAV_STATUS",
+      "message_id": "T2-IRONHAWK-02-0163",
+      "payload": {
+        "status": "NAVIGATING",
+        "lat": 34.783801,
+        "lon": -86.568133,
+        "progress_pct": 5.7,
+        "remaining_miles": 0.139,
+        "link": "GOOD"
+      }
+    }
+  },
+  {
+    "sequence": 159,
+    "timestamp": "2026-11-30T08:47:23.697418+00:00",
+    "mission_id": "IRONHAWK-02",
+    "event_type": "SUBSYSTEM_MESSAGE",
+    "details": {
+      "source": "TEAM2",
+      "message_type": "NAV_STATUS",
+      "message_id": "T2-IRONHAWK-02-0164",
+      "payload": {
+        "status": "NAVIGATING",
+        "lat": 34.783807,
+        "lon": -86.56809,
+        "progress_pct": 7.4,
+        "remaining_miles": 0.137,
+        "link": "GOOD"
+      }
+    }
+  },
+  {
+    "sequence": 160,
+    "timestamp": "2026-11-30T08:47:23.697720+00:00",
+    "mission_id": "IRONHAWK-02",
+    "event_type": "SUBSYSTEM_MESSAGE",
+    "details": {
+      "source": "TEAM2",
+      "message_type": "NAV_STATUS",
+      "message_id": "T2-IRONHAWK-02-0165",
+      "payload": {
+        "status": "NAVIGATING",
+        "lat": 34.783812,
+        "lon": -86.568047,
+        "progress_pct": 9.0,
+        "remaining_miles": 0.134,
+        "link": "GOOD"
+      }
+    }
+  },
+  {
+    "sequence": 161,
+    "timestamp": "2026-11-30T08:47:23.698000+00:00",
+    "mission_id": "IRONHAWK-02",
+    "event_type": "SUBSYSTEM_MESSAGE",
+    "details": {
+      "source": "TEAM2",
+      "message_type": "NAV_STATUS",
+      "message_id": "T2-IRONHAWK-02-0166",
+      "payload": {
+        "status": "NAVIGATING",
+        "lat": 34.783818,
+        "lon": -86.568004,
+        "progress_pct": 10.7,
+        "remaining_miles": 0.132,
+        "link": "GOOD"
+      }
+    }
+  },
+  {
+    "sequence": 162,
+    "timestamp": "2026-11-30T08:47:23.698261+00:00",
+    "mission_id": "IRONHAWK-02",
+    "event_type": "SUBSYSTEM_MESSAGE",
+    "details": {
+      "source": "TEAM2",
+      "message_type": "NAV_STATUS",
+      "message_id": "T2-IRONHAWK-02-0167",
+      "payload": {
+        "status": "NAVIGATING",
+        "lat": 34.783823,
+        "lon": -86.56796,
+        "progress_pct": 12.4,
+        "remaining_miles": 0.13,
+        "link": "GOOD"
+      }
+    }
+  },
+  {
+    "sequence": 163,
+    "timestamp": "2026-11-30T08:47:23.698524+00:00",
+    "mission_id": "IRONHAWK-02",
+    "event_type": "SUBSYSTEM_MESSAGE",
+    "details": {
+      "source": "TEAM2",
+      "message_type": "NAV_STATUS",
+      "message_id": "T2-IRONHAWK-02-0168",
+      "payload": {
+        "status": "NAVIGATING",
+        "lat": 34.783829,
+        "lon": -86.567917,
+        "progress_pct": 14.1,
+        "remaining_miles": 0.127,
+        "link": "GOOD"
+      }
+    }
+  },
+  {
+    "sequence": 164,
+    "timestamp": "2026-11-30T08:47:23.698819+00:00",
+    "mission_id": "IRONHAWK-02",
+    "event_type": "SUBSYSTEM_MESSAGE",
+    "details": {
+      "source": "TEAM2",
+      "message_type": "NAV_STATUS",
+      "message_id": "T2-IRONHAWK-02-0169",
+      "payload": {
+        "status": "NAVIGATING",
+        "lat": 34.783834,
+        "lon": -86.567874,
+        "progress_pct": 15.8,
+        "remaining_miles": 0.125,
+        "link": "GOOD"
+      }
+    }
+  },
+  {
+    "sequence": 165,
+    "timestamp": "2026-11-30T08:47:23.699200+00:00",
+    "mission_id": "IRONHAWK-02",
+    "event_type": "SUBSYSTEM_MESSAGE",
+    "details": {
+      "source": "TEAM2",
+      "message_type": "NAV_STATUS",
+      "message_id": "T2-IRONHAWK-02-0170",
+      "payload": {
+        "status": "NAVIGATING",
+        "lat": 34.783839,
+        "lon": -86.567831,
+        "progress_pct": 17.4,
+        "remaining_miles": 0.122,
+        "link": "GOOD"
+      }
+    }
+  },
+  {
+    "sequence": 166,
+    "timestamp": "2026-11-30T08:47:23.699478+00:00",
+    "mission_id": "IRONHAWK-02",
+    "event_type": "SUBSYSTEM_MESSAGE",
+    "details": {
+      "source": "TEAM2",
+      "message_type": "NAV_STATUS",
+      "message_id": "T2-IRONHAWK-02-0171",
+      "payload": {
+        "status": "NAVIGATING",
+        "lat": 34.783845,
+        "lon": -86.567787,
+        "progress_pct": 19.1,
+        "remaining_miles": 0.12,
+        "link": "GOOD"
+      }
+    }
+  },
+  {
+    "sequence": 167,
+    "timestamp": "2026-11-30T08:47:23.699800+00:00",
+    "mission_id": "IRONHAWK-02",
+    "event_type": "SUBSYSTEM_MESSAGE",
+    "details": {
+      "source": "TEAM2",
+      "message_type": "NAV_STATUS",
+      "message_id": "T2-IRONHAWK-02-0172",
+      "payload": {
+        "status": "NAVIGATING",
+        "lat": 34.78385,
+        "lon": -86.567744,
+        "progress_pct": 20.8,
+        "remaining_miles": 0.117,
+        "link": "GOOD"
+      }
+    }
+  },
+  {
+    "sequence": 168,
+    "timestamp": "2026-11-30T08:47:23.700131+00:00",
+    "mission_id": "IRONHAWK-02",
+    "event_type": "SUBSYSTEM_MESSAGE",
+    "details": {
+      "source": "TEAM2",
+      "message_type": "NAV_STATUS",
+      "message_id": "T2-IRONHAWK-02-0173",
+      "payload": {
+        "status": "NAVIGATING",
+        "lat": 34.783856,
+        "lon": -86.567701,
+        "progress_pct": 22.5,
+        "remaining_miles": 0.115,
+        "link": "GOOD"
+      }
+    }
+  },
+  {
+    "sequence": 169,
+    "timestamp": "2026-11-30T08:47:23.700399+00:00",
+    "mission_id": "IRONHAWK-02",
+    "event_type": "SUBSYSTEM_MESSAGE",
+    "details": {
+      "source": "TEAM2",
+      "message_type": "NAV_STATUS",
+      "message_id": "T2-IRONHAWK-02-0174",
+      "payload": {
+        "status": "NAVIGATING",
+        "lat": 34.783861,
+        "lon": -86.567658,
+        "progress_pct": 24.2,
+        "remaining_miles": 0.112,
+        "link": "GOOD"
+      }
+    }
+  },
+  {
+    "sequence": 170,
+    "timestamp": "2026-11-30T08:47:23.700703+00:00",
+    "mission_id": "IRONHAWK-02",
+    "event_type": "SUBSYSTEM_MESSAGE",
+    "details": {
+      "source": "TEAM2",
+      "message_type": "NAV_STATUS",
+      "message_id": "T2-IRONHAWK-02-0175",
+      "payload": {
+        "status": "NAVIGATING",
+        "lat": 34.783867,
+        "lon": -86.567614,
+        "progress_pct": 25.8,
+        "remaining_miles": 0.11,
+        "link": "GOOD"
+      }
+    }
+  },
+  {
+    "sequence": 171,
+    "timestamp": "2026-11-30T08:47:23.701067+00:00",
+    "mission_id": "IRONHAWK-02",
+    "event_type": "SUBSYSTEM_MESSAGE",
+    "details": {
+      "source": "TEAM2",
+      "message_type": "NAV_STATUS",
+      "message_id": "T2-IRONHAWK-02-0176",
+      "payload": {
+        "status": "NAVIGATING",
+        "lat": 34.783872,
+        "lon": -86.567571,
+        "progress_pct": 27.5,
+        "remaining_miles": 0.107,
+        "link": "GOOD"
+      }
+    }
+  },
+  {
+    "sequence": 172,
+    "timestamp": "2026-11-30T08:47:23.701338+00:00",
+    "mission_id": "IRONHAWK-02",
+    "event_type": "SUBSYSTEM_MESSAGE",
+    "details": {
+      "source": "TEAM2",
+      "message_type": "NAV_STATUS",
+      "message_id": "T2-IRONHAWK-02-0177",
+      "payload": {
+        "status": "NAVIGATING",
+        "lat": 34.783877,
+        "lon": -86.567528,
+        "progress_pct": 29.2,
+        "remaining_miles": 0.105,
+        "link": "GOOD"
+      }
+    }
+  },
+  {
+    "sequence": 173,
+    "timestamp": "2026-11-30T08:47:23.701645+00:00",
+    "mission_id": "IRONHAWK-02",
+    "event_type": "SUBSYSTEM_MESSAGE",
+    "details": {
+      "source": "TEAM2",
+      "message_type": "NAV_STATUS",
+      "message_id": "T2-IRONHAWK-02-0178",
+      "payload": {
+        "status": "NAVIGATING",
+        "lat": 34.783883,
+        "lon": -86.567485,
+        "progress_pct": 30.9,
+        "remaining_miles": 0.102,
+        "link": "GOOD"
+      }
+    }
+  },
+  {
+    "sequence": 174,
+    "timestamp": "2026-11-30T08:47:23.701925+00:00",
+    "mission_id": "IRONHAWK-02",
+    "event_type": "SUBSYSTEM_MESSAGE",
+    "details": {
+      "source": "TEAM2",
+      "message_type": "NAV_STATUS",
+      "message_id": "T2-IRONHAWK-02-0179",
+      "payload": {
+        "status": "NAVIGATING",
+        "lat": 34.783888,
+        "lon": -86.567441,
+        "progress_pct": 32.6,
+        "remaining_miles": 0.1,
+        "link": "GOOD"
+      }
+    }
+  },
+  {
+    "sequence": 175,
+    "timestamp": "2026-11-30T08:47:23.702195+00:00",
+    "mission_id": "IRONHAWK-02",
+    "event_type": "SUBSYSTEM_MESSAGE",
+    "details": {
+      "source": "TEAM2",
+      "message_type": "NAV_STATUS",
+      "message_id": "T2-IRONHAWK-02-0180",
+      "payload": {
+        "status": "NAVIGATING",
+        "lat": 34.783894,
+        "lon": -86.567398,
+        "progress_pct": 34.3,
+        "remaining_miles": 0.097,
+        "link": "GOOD"
+      }
+    }
+  },
+  {
+    "sequence": 176,
+    "timestamp": "2026-11-30T08:47:23.702463+00:00",
+    "mission_id": "IRONHAWK-02",
+    "event_type": "SUBSYSTEM_MESSAGE",
+    "details": {
+      "source": "TEAM2",
+      "message_type": "NAV_STATUS",
+      "message_id": "T2-IRONHAWK-02-0181",
+      "payload": {
+        "status": "NAVIGATING",
+        "lat": 34.783899,
+        "lon": -86.567355,
+        "progress_pct": 35.9,
+        "remaining_miles": 0.095,
+        "link": "GOOD"
+      }
+    }
+  },
+  {
+    "sequence": 177,
+    "timestamp": "2026-11-30T08:47:23.702769+00:00",
+    "mission_id": "IRONHAWK-02",
+    "event_type": "SUBSYSTEM_MESSAGE",
+    "details": {
+      "source": "TEAM2",
+      "message_type": "NAV_STATUS",
+      "message_id": "T2-IRONHAWK-02-0182",
+      "payload": {
+        "status": "NAVIGATING",
+        "lat": 34.783904,
+        "lon": -86.567312,
+        "progress_pct": 37.6,
+        "remaining_miles": 0.092,
+        "link": "GOOD"
+      }
+    }
+  },
+  {
+    "sequence": 178,
+    "timestamp": "2026-11-30T08:47:23.703045+00:00",
+    "mission_id": "IRONHAWK-02",
+    "event_type": "SUBSYSTEM_MESSAGE",
+    "details": {
+      "source": "TEAM2",
+      "message_type": "NAV_STATUS",
+      "message_id": "T2-IRONHAWK-02-0183",
+      "payload": {
+        "status": "NAVIGATING",
+        "lat": 34.78391,
+        "lon": -86.567268,
+        "progress_pct": 39.3,
+        "remaining_miles": 0.09,
+        "link": "GOOD"
+      }
+    }
+  },
+  {
+    "sequence": 179,
+    "timestamp": "2026-11-30T08:47:23.703315+00:00",
+    "mission_id": "IRONHAWK-02",
+    "event_type": "SUBSYSTEM_MESSAGE",
+    "details": {
+      "source": "TEAM2",
+      "message_type": "NAV_STATUS",
+      "message_id": "T2-IRONHAWK-02-0184",
+      "payload": {
+        "status": "NAVIGATING",
+        "lat": 34.783915,
+        "lon": -86.567225,
+        "progress_pct": 41.0,
+        "remaining_miles": 0.087,
+        "link": "GOOD"
+      }
+    }
+  },
+  {
+    "sequence": 180,
+    "timestamp": "2026-11-30T08:47:23.703576+00:00",
+    "mission_id": "IRONHAWK-02",
+    "event_type": "STATE_CHANGED",
+    "details": {
+      "state": "FAULT"
+    }
+  },
+  {
+    "sequence": 181,
+    "timestamp": "2026-11-30T08:47:23.703581+00:00",
+    "mission_id": "IRONHAWK-02",
+    "event_type": "SUBSYSTEM_MESSAGE",
+    "details": {
+      "source": "TEAM4",
+      "message_type": "FAULT_REPORT",
+      "message_id": "ecc57f9b-a7c0-4c28-b7ef-694a1931c83f",
+      "payload": {
+        "fault_code": "MOTOR_OVERHEAT",
+        "severity": "CRITICAL"
+      }
+    }
+  },
+  {
+    "sequence": 182,
+    "timestamp": "2026-11-30T08:47:23.703696+00:00",
+    "mission_id": "IRONHAWK-02",
+    "event_type": "SUBSYSTEM_MESSAGE",
+    "details": {
+      "source": "TEAM2",
+      "message_type": "NAV_STATUS",
+      "message_id": "T2-IRONHAWK-02-0185",
+      "payload": {
+        "status": "STOPPING",
+        "event": "STOP_REQUESTED",
+        "reason": "TEAM1_HOLD"
+      }
+    }
+  },
+  {
+    "sequence": 183,
+    "timestamp": "2026-11-30T08:47:23.703725+00:00",
+    "mission_id": "IRONHAWK-02",
+    "event_type": "SUBSYSTEM_MESSAGE",
+    "details": {
+      "source": "TEAM2",
+      "message_type": "NAV_STATUS",
+      "message_id": "T2-IRONHAWK-02-0186",
+      "payload": {
+        "status": "STOPPING",
+        "lat": 34.78392,
+        "lon": -86.567182,
+        "progress_pct": 42.4,
+        "remaining_miles": 0.085,
+        "link": "GOOD"
+      }
+    }
+  },
+  {
+    "sequence": 184,
+    "timestamp": "2026-11-30T08:47:23.703870+00:00",
+    "mission_id": "IRONHAWK-02",
+    "event_type": "SUBSYSTEM_MESSAGE",
+    "details": {
+      "source": "TEAM2",
+      "message_type": "NAV_STATUS",
+      "message_id": "T2-IRONHAWK-02-0187",
+      "payload": {
+        "status": "STOPPING",
+        "lat": 34.783924,
+        "lon": -86.567148,
+        "progress_pct": 42.4,
+        "remaining_miles": 0.085,
+        "link": "GOOD"
+      }
+    }
+  },
+  {
+    "sequence": 185,
+    "timestamp": "2026-11-30T08:47:23.703985+00:00",
+    "mission_id": "IRONHAWK-02",
+    "event_type": "SUBSYSTEM_MESSAGE",
+    "details": {
+      "source": "TEAM2",
+      "message_type": "NAV_STATUS",
+      "message_id": "T2-IRONHAWK-02-0188",
+      "payload": {
+        "status": "STOPPING",
+        "lat": 34.783925,
+        "lon": -86.567131,
+        "progress_pct": 42.4,
+        "remaining_miles": 0.085,
+        "link": "GOOD"
+      }
+    }
+  },
+  {
+    "sequence": 186,
+    "timestamp": "2026-11-30T08:47:23.704089+00:00",
+    "mission_id": "IRONHAWK-02",
+    "event_type": "SUBSYSTEM_MESSAGE",
+    "details": {
+      "source": "TEAM2",
+      "message_type": "NAV_STATUS",
+      "message_id": "T2-IRONHAWK-02-0189",
+      "payload": {
+        "status": "STOPPED",
+        "event": "STOP_CONFIRMED",
+        "reason": "TEAM1_HOLD"
+      }
+    }
+  },
+  {
+    "sequence": 187,
+    "timestamp": "2026-11-30T08:47:23.704163+00:00",
+    "mission_id": "IRONHAWK-02",
+    "event_type": "SUBSYSTEM_MESSAGE",
+    "details": {
+      "source": "TEAM2",
+      "message_type": "NAV_STATUS",
+      "message_id": "T2-IRONHAWK-02-0190",
+      "payload": {
+        "status": "STOPPED",
+        "lat": 34.783925,
+        "lon": -86.567128,
+        "progress_pct": 42.4,
+        "remaining_miles": 0.085,
+        "link": "GOOD"
+      }
+    }
+  },
+  {
+    "sequence": 188,
+    "timestamp": "2026-11-30T08:47:23.704270+00:00",
+    "mission_id": "IRONHAWK-02",
+    "event_type": "SUBSYSTEM_MESSAGE",
+    "details": {
+      "source": "TEAM2",
+      "message_type": "NAV_STATUS",
+      "message_id": "T2-IRONHAWK-02-0191",
+      "payload": {
+        "status": "STOPPED",
+        "lat": 34.783925,
+        "lon": -86.567128,
+        "progress_pct": 42.4,
+        "remaining_miles": 0.085,
+        "link": "GOOD"
+      }
+    }
+  },
+  {
+    "sequence": 189,
+    "timestamp": "2026-11-30T08:47:23.704377+00:00",
+    "mission_id": "IRONHAWK-02",
+    "event_type": "SUBSYSTEM_MESSAGE",
+    "details": {
+      "source": "TEAM2",
+      "message_type": "NAV_STATUS",
+      "message_id": "T2-IRONHAWK-02-0192",
+      "payload": {
+        "status": "STOPPED",
+        "lat": 34.783925,
+        "lon": -86.567128,
+        "progress_pct": 42.4,
+        "remaining_miles": 0.085,
+        "link": "GOOD"
+      }
+    }
+  },
+  {
+    "sequence": 190,
+    "timestamp": "2026-11-30T08:47:23.704483+00:00",
+    "mission_id": "IRONHAWK-02",
+    "event_type": "SUBSYSTEM_MESSAGE",
+    "details": {
+      "source": "TEAM2",
+      "message_type": "NAV_STATUS",
+      "message_id": "T2-IRONHAWK-02-0193",
+      "payload": {
+        "status": "STOPPED",
+        "lat": 34.783925,
+        "lon": -86.567128,
+        "progress_pct": 42.4,
+        "remaining_miles": 0.085,
+        "link": "GOOD"
+      }
+    }
+  },
+  {
+    "sequence": 191,
+    "timestamp": "2026-11-30T08:47:23.704627+00:00",
+    "mission_id": "IRONHAWK-02",
+    "event_type": "SUBSYSTEM_MESSAGE",
+    "details": {
+      "source": "TEAM2",
+      "message_type": "NAV_STATUS",
+      "message_id": "T2-IRONHAWK-02-0194",
+      "payload": {
+        "status": "STOPPED",
+        "lat": 34.783925,
+        "lon": -86.567128,
+        "progress_pct": 42.4,
+        "remaining_miles": 0.085,
+        "link": "GOOD"
+      }
+    }
+  },
+  {
+    "sequence": 192,
+    "timestamp": "2026-11-30T08:47:23.704735+00:00",
+    "mission_id": "IRONHAWK-02",
+    "event_type": "SUBSYSTEM_MESSAGE",
+    "details": {
+      "source": "TEAM2",
+      "message_type": "NAV_STATUS",
+      "message_id": "T2-IRONHAWK-02-0195",
+      "payload": {
+        "status": "STOPPED",
+        "lat": 34.783925,
+        "lon": -86.567128,
+        "progress_pct": 42.4,
+        "remaining_miles": 0.085,
+        "link": "GOOD"
+      }
+    }
+  },
+  {
+    "sequence": 193,
+    "timestamp": "2026-11-30T08:47:23.704827+00:00",
+    "mission_id": "IRONHAWK-02",
+    "event_type": "SUBSYSTEM_MESSAGE",
+    "details": {
+      "source": "TEAM4",
+      "message_type": "FAULT_CLEARED",
+      "message_id": "3bac5b28-3cca-4f92-a447-862da3d995d0",
+      "payload": {
+        "fault_code": "MOTOR_OVERHEAT"
+      }
+    }
+  },
+  {
+    "sequence": 194,
+    "timestamp": "2026-11-30T08:47:23.704836+00:00",
+    "mission_id": "IRONHAWK-02",
+    "event_type": "RECOVERY_AUTHORIZED",
+    "details": {
+      "action": "HOLD"
+    }
+  },
+  {
+    "sequence": 195,
+    "timestamp": "2026-11-30T08:47:23.704839+00:00",
+    "mission_id": "IRONHAWK-02",
+    "event_type": "STATE_CHANGED",
+    "details": {
+      "state": "HOLD"
+    }
+  },
+  {
+    "sequence": 196,
+    "timestamp": "2026-11-30T08:47:23.704907+00:00",
+    "mission_id": "IRONHAWK-02",
+    "event_type": "SUBSYSTEM_MESSAGE",
+    "details": {
+      "source": "TEAM2",
+      "message_type": "NAV_STATUS",
+      "message_id": "T2-IRONHAWK-02-0196",
+      "payload": {
+        "status": "STOPPED",
+        "lat": 34.783925,
+        "lon": -86.567128,
+        "progress_pct": 42.4,
+        "remaining_miles": 0.085,
+        "link": "GOOD"
+      }
+    }
+  },
+  {
+    "sequence": 197,
+    "timestamp": "2026-11-30T08:47:23.705014+00:00",
+    "mission_id": "IRONHAWK-02",
+    "event_type": "SUBSYSTEM_MESSAGE",
+    "details": {
+      "source": "TEAM2",
+      "message_type": "NAV_STATUS",
+      "message_id": "T2-IRONHAWK-02-0197",
+      "payload": {
+        "status": "STOPPED",
+        "lat": 34.783925,
+        "lon": -86.567128,
+        "progress_pct": 42.4,
+        "remaining_miles": 0.085,
+        "link": "GOOD"
+      }
+    }
+  },
+  {
+    "sequence": 198,
+    "timestamp": "2026-11-30T08:47:23.705084+00:00",
+    "mission_id": "IRONHAWK-02",
+    "event_type": "STATE_CHANGED",
+    "details": {
+      "state": "EXECUTING"
+    }
+  },
+  {
+    "sequence": 199,
+    "timestamp": "2026-11-30T08:47:23.706767+00:00",
+    "mission_id": "IRONHAWK-02",
+    "event_type": "SUBSYSTEM_MESSAGE",
+    "details": {
+      "source": "TEAM2",
+      "message_type": "REROUTE_ESTIMATE",
+      "message_id": "T2-IRONHAWK-02-0198",
+      "payload": {
+        "estimated_distance_miles": 0.082,
+        "basis": "remaining travel on the planned route"
+      }
+    }
+  },
+  {
+    "sequence": 200,
+    "timestamp": "2026-11-30T08:47:23.706805+00:00",
+    "mission_id": "IRONHAWK-02",
+    "event_type": "SUBSYSTEM_MESSAGE",
+    "details": {
+      "source": "TEAM2",
+      "message_type": "NAV_STATUS",
+      "message_id": "T2-IRONHAWK-02-0199",
+      "payload": {
+        "status": "NAVIGATING",
+        "lat": 34.783925,
+        "lon": -86.567128,
+        "progress_pct": 0.0,
+        "remaining_miles": 0.0,
+        "link": "GOOD"
+      }
+    }
+  },
+  {
+    "sequence": 201,
+    "timestamp": "2026-11-30T08:47:23.707162+00:00",
+    "mission_id": "IRONHAWK-02",
+    "event_type": "SUBSYSTEM_MESSAGE",
+    "details": {
+      "source": "TEAM2",
+      "message_type": "NAV_STATUS",
+      "message_id": "T2-IRONHAWK-02-0200",
+      "payload": {
+        "status": "NAVIGATING",
+        "lat": 34.783924,
+        "lon": -86.56712,
+        "progress_pct": 0.4,
+        "remaining_miles": 0.081,
+        "link": "GOOD"
+      }
+    }
+  },
+  {
+    "sequence": 202,
+    "timestamp": "2026-11-30T08:47:23.707435+00:00",
+    "mission_id": "IRONHAWK-02",
+    "event_type": "SUBSYSTEM_MESSAGE",
+    "details": {
+      "source": "TEAM2",
+      "message_type": "NAV_STATUS",
+      "message_id": "T2-IRONHAWK-02-0201",
+      "payload": {
+        "status": "NAVIGATING",
+        "lat": 34.783922,
+        "lon": -86.5671,
+        "progress_pct": 1.9,
+        "remaining_miles": 0.08,
+        "link": "GOOD"
+      }
+    }
+  },
+  {
+    "sequence": 203,
+    "timestamp": "2026-11-30T08:47:23.707746+00:00",
+    "mission_id": "IRONHAWK-02",
+    "event_type": "SUBSYSTEM_MESSAGE",
+    "details": {
+      "source": "TEAM2",
+      "message_type": "NAV_STATUS",
+      "message_id": "T2-IRONHAWK-02-0202",
+      "payload": {
+        "status": "NAVIGATING",
+        "lat": 34.783917,
+        "lon": -86.567066,
+        "progress_pct": 4.6,
+        "remaining_miles": 0.078,
+        "link": "GOOD"
+      }
+    }
+  },
+  {
+    "sequence": 204,
+    "timestamp": "2026-11-30T08:47:23.708076+00:00",
+    "mission_id": "IRONHAWK-02",
+    "event_type": "SUBSYSTEM_MESSAGE",
+    "details": {
+      "source": "TEAM2",
+      "message_type": "NAV_STATUS",
+      "message_id": "T2-IRONHAWK-02-0203",
+      "payload": {
+        "status": "NAVIGATING",
+        "lat": 34.783912,
+        "lon": -86.567023,
+        "progress_pct": 7.2,
+        "remaining_miles": 0.076,
+        "link": "GOOD"
+      }
+    }
+  },
+  {
+    "sequence": 205,
+    "timestamp": "2026-11-30T08:47:23.708339+00:00",
+    "mission_id": "IRONHAWK-02",
+    "event_type": "SUBSYSTEM_MESSAGE",
+    "details": {
+      "source": "TEAM2",
+      "message_type": "NAV_STATUS",
+      "message_id": "T2-IRONHAWK-02-0204",
+      "payload": {
+        "status": "NAVIGATING",
+        "lat": 34.783906,
+        "lon": -86.56698,
+        "progress_pct": 10.3,
+        "remaining_miles": 0.073,
+        "link": "GOOD"
+      }
+    }
+  },
+  {
+    "sequence": 206,
+    "timestamp": "2026-11-30T08:47:23.708630+00:00",
+    "mission_id": "IRONHAWK-02",
+    "event_type": "SUBSYSTEM_MESSAGE",
+    "details": {
+      "source": "TEAM2",
+      "message_type": "NAV_STATUS",
+      "message_id": "T2-IRONHAWK-02-0205",
+      "payload": {
+        "status": "NAVIGATING",
+        "lat": 34.7839,
+        "lon": -86.566937,
+        "progress_pct": 13.3,
+        "remaining_miles": 0.071,
+        "link": "GOOD"
+      }
+    }
+  },
+  {
+    "sequence": 207,
+    "timestamp": "2026-11-30T08:47:23.708901+00:00",
+    "mission_id": "IRONHAWK-02",
+    "event_type": "SUBSYSTEM_MESSAGE",
+    "details": {
+      "source": "TEAM2",
+      "message_type": "NAV_STATUS",
+      "message_id": "T2-IRONHAWK-02-0206",
+      "payload": {
+        "status": "NAVIGATING",
+        "lat": 34.783894,
+        "lon": -86.566893,
+        "progress_pct": 16.4,
+        "remaining_miles": 0.068,
+        "link": "GOOD"
+      }
+    }
+  },
+  {
+    "sequence": 208,
+    "timestamp": "2026-11-30T08:47:23.709174+00:00",
+    "mission_id": "IRONHAWK-02",
+    "event_type": "SUBSYSTEM_MESSAGE",
+    "details": {
+      "source": "TEAM2",
+      "message_type": "NAV_STATUS",
+      "message_id": "T2-IRONHAWK-02-0207",
+      "payload": {
+        "status": "NAVIGATING",
+        "lat": 34.783889,
+        "lon": -86.56685,
+        "progress_pct": 19.4,
+        "remaining_miles": 0.066,
+        "link": "GOOD"
+      }
+    }
+  },
+  {
+    "sequence": 209,
+    "timestamp": "2026-11-30T08:47:23.709440+00:00",
+    "mission_id": "IRONHAWK-02",
+    "event_type": "SUBSYSTEM_MESSAGE",
+    "details": {
+      "source": "TEAM2",
+      "message_type": "NAV_STATUS",
+      "message_id": "T2-IRONHAWK-02-0208",
+      "payload": {
+        "status": "NAVIGATING",
+        "lat": 34.783883,
+        "lon": -86.566807,
+        "progress_pct": 22.5,
+        "remaining_miles": 0.063,
+        "link": "GOOD"
+      }
+    }
+  },
+  {
+    "sequence": 210,
+    "timestamp": "2026-11-30T08:47:23.709734+00:00",
+    "mission_id": "IRONHAWK-02",
+    "event_type": "SUBSYSTEM_MESSAGE",
+    "details": {
+      "source": "TEAM2",
+      "message_type": "NAV_STATUS",
+      "message_id": "T2-IRONHAWK-02-0209",
+      "payload": {
+        "status": "NAVIGATING",
+        "lat": 34.783877,
+        "lon": -86.566764,
+        "progress_pct": 25.5,
+        "remaining_miles": 0.061,
+        "link": "GOOD"
+      }
+    }
+  },
+  {
+    "sequence": 211,
+    "timestamp": "2026-11-30T08:47:23.710005+00:00",
+    "mission_id": "IRONHAWK-02",
+    "event_type": "SUBSYSTEM_MESSAGE",
+    "details": {
+      "source": "TEAM2",
+      "message_type": "NAV_STATUS",
+      "message_id": "T2-IRONHAWK-02-0210",
+      "payload": {
+        "status": "NAVIGATING",
+        "lat": 34.783872,
+        "lon": -86.566721,
+        "progress_pct": 28.6,
+        "remaining_miles": 0.058,
+        "link": "GOOD"
+      }
+    }
+  },
+  {
+    "sequence": 212,
+    "timestamp": "2026-11-30T08:47:23.710265+00:00",
+    "mission_id": "IRONHAWK-02",
+    "event_type": "SUBSYSTEM_MESSAGE",
+    "details": {
+      "source": "TEAM2",
+      "message_type": "NAV_STATUS",
+      "message_id": "T2-IRONHAWK-02-0211",
+      "payload": {
+        "status": "NAVIGATING",
+        "lat": 34.783866,
+        "lon": -86.566678,
+        "progress_pct": 31.6,
+        "remaining_miles": 0.056,
+        "link": "GOOD"
+      }
+    }
+  },
+  {
+    "sequence": 213,
+    "timestamp": "2026-11-30T08:47:23.710523+00:00",
+    "mission_id": "IRONHAWK-02",
+    "event_type": "SUBSYSTEM_MESSAGE",
+    "details": {
+      "source": "TEAM2",
+      "message_type": "NAV_STATUS",
+      "message_id": "T2-IRONHAWK-02-0212",
+      "payload": {
+        "status": "NAVIGATING",
+        "lat": 34.78386,
+        "lon": -86.566634,
+        "progress_pct": 34.7,
+        "remaining_miles": 0.053,
+        "link": "GOOD"
+      }
+    }
+  },
+  {
+    "sequence": 214,
+    "timestamp": "2026-11-30T08:47:23.710819+00:00",
+    "mission_id": "IRONHAWK-02",
+    "event_type": "SUBSYSTEM_MESSAGE",
+    "details": {
+      "source": "TEAM2",
+      "message_type": "NAV_STATUS",
+      "message_id": "T2-IRONHAWK-02-0213",
+      "payload": {
+        "status": "NAVIGATING",
+        "lat": 34.783854,
+        "lon": -86.566591,
+        "progress_pct": 37.7,
+        "remaining_miles": 0.051,
+        "link": "GOOD"
+      }
+    }
+  },
+  {
+    "sequence": 215,
+    "timestamp": "2026-11-30T08:47:23.711094+00:00",
+    "mission_id": "IRONHAWK-02",
+    "event_type": "SUBSYSTEM_MESSAGE",
+    "details": {
+      "source": "TEAM2",
+      "message_type": "NAV_STATUS",
+      "message_id": "T2-IRONHAWK-02-0214",
+      "payload": {
+        "status": "NAVIGATING",
+        "lat": 34.783849,
+        "lon": -86.566548,
+        "progress_pct": 40.8,
+        "remaining_miles": 0.048,
+        "link": "GOOD"
+      }
+    }
+  },
+  {
+    "sequence": 216,
+    "timestamp": "2026-11-30T08:47:23.711358+00:00",
+    "mission_id": "IRONHAWK-02",
+    "event_type": "SUBSYSTEM_MESSAGE",
+    "details": {
+      "source": "TEAM2",
+      "message_type": "NAV_STATUS",
+      "message_id": "T2-IRONHAWK-02-0215",
+      "payload": {
+        "status": "NAVIGATING",
+        "lat": 34.783843,
+        "lon": -86.566505,
+        "progress_pct": 43.8,
+        "remaining_miles": 0.046,
+        "link": "GOOD"
+      }
+    }
+  },
+  {
+    "sequence": 217,
+    "timestamp": "2026-11-30T08:47:23.712052+00:00",
+    "mission_id": "IRONHAWK-02",
+    "event_type": "SUBSYSTEM_MESSAGE",
+    "details": {
+      "source": "TEAM2",
+      "message_type": "NAV_STATUS",
+      "message_id": "T2-IRONHAWK-02-0216",
+      "payload": {
+        "status": "NAVIGATING",
+        "lat": 34.783837,
+        "lon": -86.566462,
+        "progress_pct": 46.9,
+        "remaining_miles": 0.043,
+        "link": "GOOD"
+      }
+    }
+  },
+  {
+    "sequence": 218,
+    "timestamp": "2026-11-30T08:47:23.712566+00:00",
+    "mission_id": "IRONHAWK-02",
+    "event_type": "SUBSYSTEM_MESSAGE",
+    "details": {
+      "source": "TEAM2",
+      "message_type": "NAV_STATUS",
+      "message_id": "T2-IRONHAWK-02-0217",
+      "payload": {
+        "status": "NAVIGATING",
+        "lat": 34.783832,
+        "lon": -86.566418,
+        "progress_pct": 49.9,
+        "remaining_miles": 0.041,
+        "link": "GOOD"
+      }
+    }
+  },
+  {
+    "sequence": 219,
+    "timestamp": "2026-11-30T08:47:23.712895+00:00",
+    "mission_id": "IRONHAWK-02",
+    "event_type": "SUBSYSTEM_MESSAGE",
+    "details": {
+      "source": "TEAM2",
+      "message_type": "NAV_STATUS",
+      "message_id": "T2-IRONHAWK-02-0218",
+      "payload": {
+        "status": "NAVIGATING",
+        "lat": 34.783826,
+        "lon": -86.566375,
+        "progress_pct": 53.0,
+        "remaining_miles": 0.038,
+        "link": "GOOD"
+      }
+    }
+  },
+  {
+    "sequence": 220,
+    "timestamp": "2026-11-30T08:47:23.713175+00:00",
+    "mission_id": "IRONHAWK-02",
+    "event_type": "SUBSYSTEM_MESSAGE",
+    "details": {
+      "source": "TEAM2",
+      "message_type": "NAV_STATUS",
+      "message_id": "T2-IRONHAWK-02-0219",
+      "payload": {
+        "status": "NAVIGATING",
+        "lat": 34.78382,
+        "lon": -86.566332,
+        "progress_pct": 56.0,
+        "remaining_miles": 0.036,
+        "link": "GOOD"
+      }
+    }
+  },
+  {
+    "sequence": 221,
+    "timestamp": "2026-11-30T08:47:23.713445+00:00",
+    "mission_id": "IRONHAWK-02",
+    "event_type": "SUBSYSTEM_MESSAGE",
+    "details": {
+      "source": "TEAM2",
+      "message_type": "NAV_STATUS",
+      "message_id": "T2-IRONHAWK-02-0220",
+      "payload": {
+        "status": "NAVIGATING",
+        "lat": 34.783814,
+        "lon": -86.566289,
+        "progress_pct": 59.1,
+        "remaining_miles": 0.033,
+        "link": "GOOD"
+      }
+    }
+  },
+  {
+    "sequence": 222,
+    "timestamp": "2026-11-30T08:47:23.713860+00:00",
+    "mission_id": "IRONHAWK-02",
+    "event_type": "SUBSYSTEM_MESSAGE",
+    "details": {
+      "source": "TEAM2",
+      "message_type": "NAV_STATUS",
+      "message_id": "T2-IRONHAWK-02-0221",
+      "payload": {
+        "status": "NAVIGATING",
+        "lat": 34.783809,
+        "lon": -86.566246,
+        "progress_pct": 62.1,
+        "remaining_miles": 0.031,
+        "link": "GOOD"
+      }
+    }
+  },
+  {
+    "sequence": 223,
+    "timestamp": "2026-11-30T08:47:23.714143+00:00",
+    "mission_id": "IRONHAWK-02",
+    "event_type": "SUBSYSTEM_MESSAGE",
+    "details": {
+      "source": "TEAM2",
+      "message_type": "NAV_STATUS",
+      "message_id": "T2-IRONHAWK-02-0222",
+      "payload": {
+        "status": "NAVIGATING",
+        "lat": 34.783803,
+        "lon": -86.566202,
+        "progress_pct": 65.2,
+        "remaining_miles": 0.028,
+        "link": "GOOD"
+      }
+    }
+  },
+  {
+    "sequence": 224,
+    "timestamp": "2026-11-30T08:47:23.714413+00:00",
+    "mission_id": "IRONHAWK-02",
+    "event_type": "SUBSYSTEM_MESSAGE",
+    "details": {
+      "source": "TEAM2",
+      "message_type": "NAV_STATUS",
+      "message_id": "T2-IRONHAWK-02-0223",
+      "payload": {
+        "status": "NAVIGATING",
+        "lat": 34.783797,
+        "lon": -86.566159,
+        "progress_pct": 68.2,
+        "remaining_miles": 0.026,
+        "link": "GOOD"
+      }
+    }
+  },
+  {
+    "sequence": 225,
+    "timestamp": "2026-11-30T08:47:23.714733+00:00",
+    "mission_id": "IRONHAWK-02",
+    "event_type": "SUBSYSTEM_MESSAGE",
+    "details": {
+      "source": "TEAM2",
+      "message_type": "NAV_STATUS",
+      "message_id": "T2-IRONHAWK-02-0224",
+      "payload": {
+        "status": "NAVIGATING",
+        "lat": 34.783792,
+        "lon": -86.566116,
+        "progress_pct": 71.2,
+        "remaining_miles": 0.023,
+        "link": "GOOD"
+      }
+    }
+  },
+  {
+    "sequence": 226,
+    "timestamp": "2026-11-30T08:47:23.715019+00:00",
+    "mission_id": "IRONHAWK-02",
+    "event_type": "SUBSYSTEM_MESSAGE",
+    "details": {
+      "source": "TEAM2",
+      "message_type": "NAV_STATUS",
+      "message_id": "T2-IRONHAWK-02-0225",
+      "payload": {
+        "status": "NAVIGATING",
+        "lat": 34.783786,
+        "lon": -86.566073,
+        "progress_pct": 74.3,
+        "remaining_miles": 0.021,
+        "link": "GOOD"
+      }
+    }
+  },
+  {
+    "sequence": 227,
+    "timestamp": "2026-11-30T08:47:23.715287+00:00",
+    "mission_id": "IRONHAWK-02",
+    "event_type": "SUBSYSTEM_MESSAGE",
+    "details": {
+      "source": "TEAM2",
+      "message_type": "NAV_STATUS",
+      "message_id": "T2-IRONHAWK-02-0226",
+      "payload": {
+        "status": "NAVIGATING",
+        "lat": 34.78378,
+        "lon": -86.56603,
+        "progress_pct": 77.3,
+        "remaining_miles": 0.018,
+        "link": "GOOD"
+      }
+    }
+  },
+  {
+    "sequence": 228,
+    "timestamp": "2026-11-30T08:47:23.715586+00:00",
+    "mission_id": "IRONHAWK-02",
+    "event_type": "SUBSYSTEM_MESSAGE",
+    "details": {
+      "source": "TEAM2",
+      "message_type": "NAV_STATUS",
+      "message_id": "T2-IRONHAWK-02-0227",
+      "payload": {
+        "status": "NAVIGATING",
+        "lat": 34.783774,
+        "lon": -86.565986,
+        "progress_pct": 80.4,
+        "remaining_miles": 0.016,
+        "link": "GOOD"
+      }
+    }
+  },
+  {
+    "sequence": 229,
+    "timestamp": "2026-11-30T08:47:23.715912+00:00",
+    "mission_id": "IRONHAWK-02",
+    "event_type": "SUBSYSTEM_MESSAGE",
+    "details": {
+      "source": "TEAM2",
+      "message_type": "NAV_STATUS",
+      "message_id": "T2-IRONHAWK-02-0228",
+      "payload": {
+        "status": "NAVIGATING",
+        "lat": 34.783769,
+        "lon": -86.565943,
+        "progress_pct": 83.4,
+        "remaining_miles": 0.014,
+        "link": "GOOD"
+      }
+    }
+  },
+  {
+    "sequence": 230,
+    "timestamp": "2026-11-30T08:47:23.716191+00:00",
+    "mission_id": "IRONHAWK-02",
+    "event_type": "SUBSYSTEM_MESSAGE",
+    "details": {
+      "source": "TEAM2",
+      "message_type": "NAV_STATUS",
+      "message_id": "T2-IRONHAWK-02-0229",
+      "payload": {
+        "status": "NAVIGATING",
+        "lat": 34.783763,
+        "lon": -86.5659,
+        "progress_pct": 86.5,
+        "remaining_miles": 0.011,
+        "link": "GOOD"
+      }
+    }
+  },
+  {
+    "sequence": 231,
+    "timestamp": "2026-11-30T08:47:23.716462+00:00",
+    "mission_id": "IRONHAWK-02",
+    "event_type": "SUBSYSTEM_MESSAGE",
+    "details": {
+      "source": "TEAM2",
+      "message_type": "NAV_STATUS",
+      "message_id": "T2-IRONHAWK-02-0230",
+      "payload": {
+        "status": "NAVIGATING",
+        "lat": 34.783757,
+        "lon": -86.565857,
+        "progress_pct": 89.5,
+        "remaining_miles": 0.009,
+        "link": "GOOD"
+      }
+    }
+  },
+  {
+    "sequence": 232,
+    "timestamp": "2026-11-30T08:47:23.716749+00:00",
+    "mission_id": "IRONHAWK-02",
+    "event_type": "SUBSYSTEM_MESSAGE",
+    "details": {
+      "source": "TEAM2",
+      "message_type": "NAV_STATUS",
+      "message_id": "T2-IRONHAWK-02-0231",
+      "payload": {
+        "status": "NAVIGATING",
+        "lat": 34.783752,
+        "lon": -86.565814,
+        "progress_pct": 92.6,
+        "remaining_miles": 0.006,
+        "link": "GOOD"
+      }
+    }
+  },
+  {
+    "sequence": 233,
+    "timestamp": "2026-11-30T08:47:23.716984+00:00",
+    "mission_id": "IRONHAWK-02",
+    "event_type": "SUBSYSTEM_MESSAGE",
+    "details": {
+      "source": "TEAM2",
+      "message_type": "NAV_STATUS",
+      "message_id": "T2-IRONHAWK-02-0232",
+      "payload": {
+        "status": "NAVIGATING",
+        "lat": 34.783746,
+        "lon": -86.565775,
+        "progress_pct": 95.6,
+        "remaining_miles": 0.004,
+        "link": "GOOD"
+      }
+    }
+  },
+  {
+    "sequence": 234,
+    "timestamp": "2026-11-30T08:47:23.717130+00:00",
+    "mission_id": "IRONHAWK-02",
+    "event_type": "SUBSYSTEM_MESSAGE",
+    "details": {
+      "source": "TEAM2",
+      "message_type": "NAV_STATUS",
+      "message_id": "T2-IRONHAWK-02-0233",
+      "payload": {
+        "status": "NAVIGATING",
+        "event": "BOUNDARY_WARNING",
+        "boundary_m": 9.7
+      }
+    }
+  },
+  {
+    "sequence": 235,
+    "timestamp": "2026-11-30T08:47:23.717231+00:00",
+    "mission_id": "IRONHAWK-02",
+    "event_type": "SUBSYSTEM_MESSAGE",
+    "details": {
+      "source": "TEAM2",
+      "message_type": "NAV_STATUS",
+      "message_id": "T2-IRONHAWK-02-0234",
+      "payload": {
+        "status": "ARRIVED",
+        "lat": 34.783743,
+        "lon": -86.565747,
+        "progress_pct": 96.4,
+        "remaining_miles": 0.003,
+        "link": "GOOD"
+      }
+    }
+  },
+  {
+    "sequence": 236,
+    "timestamp": "2026-11-30T08:47:23.717342+00:00",
+    "mission_id": "IRONHAWK-02",
+    "event_type": "SUBSYSTEM_MESSAGE",
+    "details": {
+      "source": "TEAM2",
+      "message_type": "NAV_STATUS",
+      "message_id": "T2-IRONHAWK-02-0235",
+      "payload": {
+        "status": "ARRIVED",
+        "lat": 34.783741,
+        "lon": -86.565735,
+        "progress_pct": 96.4,
+        "remaining_miles": 0.003,
+        "link": "GOOD"
+      }
+    }
+  },
+  {
+    "sequence": 237,
+    "timestamp": "2026-11-30T08:47:23.717445+00:00",
+    "mission_id": "IRONHAWK-02",
+    "event_type": "SUBSYSTEM_MESSAGE",
+    "details": {
+      "source": "TEAM2",
+      "message_type": "ARRIVAL",
+      "message_id": "T2-IRONHAWK-02-0236",
+      "payload": {
+        "arrived": true,
+        "lat": 34.783741,
+        "lon": -86.565734,
+        "miss_m": 2.2
+      }
+    }
+  },
+  {
+    "sequence": 238,
+    "timestamp": "2026-11-30T08:47:23.717649+00:00",
+    "mission_id": "IRONHAWK-02",
+    "event_type": "SUBSYSTEM_MESSAGE",
+    "details": {
+      "source": "TEAM5",
+      "message_type": "PAYLOAD_STATUS",
+      "message_id": "39685adc-d8b8-41a6-8551-c65144fdf2bb",
+      "payload": {
+        "delivered": true
+      }
+    }
+  },
+  {
+    "sequence": 239,
+    "timestamp": "2026-11-30T08:47:23.717659+00:00",
+    "mission_id": "IRONHAWK-02",
+    "event_type": "STATE_CHANGED",
+    "details": {
+      "state": "COMPLETED"
+    }
+  }
+]

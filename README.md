@@ -1,0 +1,67 @@
+# Project AEGIS · Team 2 · Navigation & Autonomy
+
+Decision and routing system for the AEGIS vehicle, running in simulation against
+Team 1's real `MissionManager`. Team 1's project is in `team1/`, unmodified.
+Teams 3, 4 and 5 are Team 2 stand-ins (`integration/stubs.py`).
+
+## Run it
+
+```bash
+python -m unittest discover -s tests -v   # 40 verification tests
+python trade_study.py                     # Sprint 3 trade studies
+python build_demo.py                      # run all 7 scenarios, write evidence + the demo page
+```
+
+To see the demo without running anything, open `AEGIS_Navigation_Demo.html` in this folder in any browser.
+`build_demo.py` regenerates it as `demo/AEGIS_Navigation_Demo_offline.html`. Python 3.10+, no packages to install.
+
+## What is where
+
+| Path | What it is |
+|---|---|
+| `team2_nav/mission_input.py` | Mission-input handler. F1 receive mission, F2 check authorization. Reads Team 1's `Mission` and `MissionState`. |
+| `team2_nav/planner.py` | Route planner. F3. A* on a 2 m occupancy grid, line-of-sight smoothing. |
+| `team2_nav/follower.py` | Route follower. F4 guide, F5 monitor, F6 arrival. |
+| `team2_nav/behavior.py` | Behavior controller. 7 states, 12 transitions, NAV-021 to NAV-026. |
+| `team2_nav/status.py` | Status reporting. Builds Team 1's `SubsystemMessage`, queues frames for Team 3. |
+| `team2_nav/config.py` | Every threshold and design value, with its source. |
+| `team2_nav/interfaces.py` | States, transitions and the data on IF-T1, IF-T3, IF-T4. |
+| `team2_nav/requirements.py` | NAV-001 to NAV-026 as data. |
+| `team2_nav/trace.py` | `@block(...)` tags each function with function, requirements, interface and sprint. |
+| `integration/` | Harness (Navigation + Team 1's manager + stand-ins) and the scenario scripts. |
+| `tests/test_navigation.py` | One test per acceptance criterion, plus interface-contract and scenario tests. |
+| `evidence/` | Test results, trade study, scenario runs, and Team 1's own audit log of IRON HAWK. |
+
+## Interfaces
+
+- **In from Team 1 (IF-T1):** their `Mission(mission_id, destination, payload_weight_lb)` and their
+  `MissionState`. Authorization means Team 1 is `EXECUTING`. Each Team 1 state change becomes one
+  command: start, hold, resume, reroute approved, cancel.
+- **Out to Team 3 (IF-T3):** one JSON frame per message, under 400 bytes, in `StatusReporter.outbox`.
+  Each frame is a Team 1 `SubsystemMessage` that already passed Team 1's `validate()`.
+  While the link is down, event frames are kept and only the newest routine status is kept.
+- **Team 4 (IF-T4):** `MoveCommand(speed_mps, heading_deg)` or `StopRequest(reason)` out,
+  `VehicleFeedback(speed_mps, stopped)` in. Format and limits are placeholders.
+
+## Link-loss rule (agreed with Team 3, 29 Nov 2026)
+
+3 s with no contact is a lost link. Navigation makes a controlled safe stop. When the link
+returns it reports the loss and resumes automatically. This replaces the Sprint 2 draft of NAV-025
+(10 s, keep driving, stop after 60 s).
+
+## Known defects and gaps
+
+| ID | Finding |
+|---|---|
+| DEF-01 | Team 1 stays in HOLD after the link returns and needs `resume()`; the Team 3 agreement says resume is automatic. The harness issues the `resume()` as a workaround. |
+| DEF-02 | Once CANCELLED, Team 1 refuses every Team 2 message, so STOPPING and STOPPED reports after a cancel are rejected. |
+| DEF-03 | Team 1 refuses subsystem messages before `start()`, so a mission rejection sent while READY is lost. Navigation repeats it when the mission is started. |
+| GAP-01 | Team 1's `Mission` has no priority, coordinates or allowed area. A site table resolves the destination name. |
+| GAP-02 | Team 1 has no message addressed to Team 2. Mission update (NAV-024) is verified at unit level only. |
+| GAP-03 | No Team 1 message types for no valid route, mission rejection or boundary warning. Mapped to `FAULT_REPORT` codes and a `NAV_STATUS` event field. |
+
+## Honest limits
+
+Simulation only. The site map is synthetic, anchored at a Huntsville, Alabama datum. Team 4 speeds,
+deceleration and turn rate are placeholders. Nothing here is integrated-system validation with
+Teams 3, 4 or 5.

@@ -1,0 +1,1362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AEGIS Navigation Simulation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&family=Roboto+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* Layout: big map on the left; headline, package flow and code on the right. White dashboard by choice, with three dark surfaces that each mean something: the map (the ground), navy (traffic between teams), graphite (code). */
+  --bg:#ffffff; --panel:#f5f8fc; --panel-2:#e8eef7; --line:#d2dbe9;
+  --ink:#0f1f3a; --muted:#46587a; --faint:#7587a5; --brand:#005bad;
+  --nav:#9a6400;   /* Team 2 on a light surface; bright gold inside the dark surfaces */
+  --t1:#1c5fc0;    /* Team 1: missions and authorization in */
+  --t3:#0a7a68;    /* Team 3: frames out */
+  --t4:#6b3fc4;    /* Team 4 and other teams */
+  --ok:#17794a; --warn:#b25a00; --bad:#c23b2e;
+  --body:"Public Sans","Helvetica Neue",Helvetica,Arial,sans-serif;
+  --display:var(--body);
+  --mono:"Roboto Mono",ui-monospace,Menlo,Consolas,monospace;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:14px/1.5 var(--body);-webkit-font-smoothing:antialiased}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--nav);outline-offset:2px}
+h1,h2,h3,p{margin:0}
+.mono{font-family:var(--mono)}
+.muted{color:var(--muted)}
+.wrap{max-width:1680px;margin:0 auto;padding:0 20px}
+
+/* ---- header ---- */
+.top{display:flex;align-items:center;gap:20px;flex-wrap:wrap;padding:10px 0 8px}
+.brand{display:flex;align-items:baseline;gap:12px;margin-right:auto}
+.brand b{font:700 26px/1 var(--display);letter-spacing:.14em;color:var(--nav)}
+.brand h1{font:600 22px/1.1 var(--display);letter-spacing:.04em;text-transform:uppercase}
+.brand span{color:var(--muted);font-size:13px}
+.tabs{display:flex;gap:4px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:4px}
+.tabs button{border:0;background:none;padding:7px 14px;border-radius:7px;font:600 15px/1 var(--display);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.tabs button[aria-selected="true"]{background:var(--panel-2);color:var(--ink);box-shadow:inset 0 -2px 0 var(--nav)}
+.tabs button:hover{color:var(--ink)}
+
+/* ---- scenario chips ---- */
+.scenarios{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
+.scenarios button{display:flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:5px 14px 5px 6px;color:var(--muted);font-size:13px}
+.scenarios button i{font:600 13px/20px var(--display);width:20px;height:20px;border-radius:50%;background:var(--panel-2);color:var(--muted);text-align:center;font-style:normal}
+.scenarios button[aria-selected="true"]{border-color:var(--nav);color:var(--ink);background:color-mix(in srgb,var(--nav) 12%,var(--panel))}
+.scenarios button[aria-selected="true"] i{background:var(--nav);color:#1b1503}
+.scenarios button:hover{color:var(--ink)}
+
+.pill{display:inline-flex;align-items:center;gap:6px;font:600 13px/1 var(--display);letter-spacing:.08em;text-transform:uppercase;padding:5px 9px;border-radius:6px;background:var(--panel-2);color:var(--ink);border:1px solid var(--line);white-space:nowrap}
+.pill::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+
+/* ---- console ---- */
+.console{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:14px;align-items:stretch}
+.left{display:flex;flex-direction:column;gap:10px;min-width:0}
+.mapwrap{position:relative;aspect-ratio:3/2;background:#061226;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+#map{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hud{position:absolute;left:10px;top:10px;display:flex;gap:10px;align-items:center;background:rgba(4,20,46,.9);border:1px solid var(--line);border-radius:9px;padding:5px 12px 5px 5px;font:500 12.5px/1.4 var(--mono);color:var(--muted);pointer-events:none;max-width:calc(100% - 20px)}
+.hud b{color:var(--ink);font-weight:500}
+.hud .pill{background:transparent}
+.algo-chip{position:absolute;right:10px;bottom:10px;background:rgba(4,20,46,.9);border:1px solid color-mix(in srgb,var(--nav) 45%,var(--line));border-radius:9px;padding:5px 11px;font:500 12px/1.4 var(--mono);color:var(--nav)}
+#caption{display:flex;flex-direction:column;justify-content:center;gap:3px;min-height:66px;background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--actor,var(--nav));border-radius:10px;padding:9px 16px;font:500 15.5px/1.4 var(--body);color:var(--ink)}
+#caption small{font:600 12px/1 var(--display);letter-spacing:.12em;text-transform:uppercase;color:var(--actor,var(--nav));margin-right:10px}
+#t4{font:400 12px/1.4 var(--mono);color:var(--faint);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#t4 b{font-weight:400;color:var(--muted)}
+.transport{display:flex;gap:8px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:7px 10px;flex-wrap:wrap}
+.transport button{border:1px solid var(--line);background:var(--panel-2);border-radius:7px;height:34px;min-width:36px;padding:0 10px;font:600 14px/1 var(--display);letter-spacing:.06em;text-transform:uppercase}
+.transport button:hover{border-color:var(--muted)}
+#play{background:var(--nav);color:#1b1503;border-color:var(--nav);min-width:92px}
+.transport label{display:flex;gap:6px;align-items:center;font-size:12.5px;color:var(--muted);white-space:nowrap}
+.transport select{background:var(--panel-2);border:1px solid var(--line);border-radius:7px;height:34px;padding:0 6px}
+.transport{gap:10px}
+.scrub{position:relative;flex:1 1 130px;height:34px;display:flex;align-items:center;min-width:120px}
+.scrub input{width:100%;margin:0;accent-color:var(--nav);position:relative;z-index:1;background:transparent}
+.marks{position:absolute;left:8px;right:8px;top:2px;height:8px;pointer-events:none}
+.marks i{position:absolute;top:0;width:2px;height:8px;border-radius:1px;background:var(--c);opacity:.85}
+
+.right{display:flex;flex-direction:column;gap:10px;min-width:0}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;min-width:0}
+.card-h{display:flex;gap:10px;align-items:center;padding:10px 14px 0;font:600 15px/1.2 var(--display);letter-spacing:.08em;text-transform:uppercase;color:var(--ink)}
+.card-h i{flex:none;width:22px;height:22px;border-radius:50%;background:var(--c);color:#0d131f;font:700 14px/22px var(--display);font-style:normal;text-align:center;letter-spacing:0}
+.card-h b{font-weight:600}
+.card-h>span{margin-left:auto}
+#code-file{font:400 12px/1.3 var(--mono);color:var(--faint);letter-spacing:0;text-transform:none}
+.io{padding:7px 14px 11px;font:400 12.5px/1.55 var(--mono);color:var(--ink);overflow-wrap:anywhere}
+.io .who{color:var(--c);font-weight:500}
+.io .res{color:var(--muted)}
+.card.in{--c:var(--t1);border-left:3px solid var(--t1)}
+.card.out{--c:var(--t3);border-left:3px solid var(--t3)}
+#out-line{font-family:var(--body);font-size:13.5px;color:var(--muted);padding-bottom:6px}
+#out-line b{color:var(--ink);font-weight:600}
+details.frame{border-top:1px solid var(--line)}
+details.frame summary{cursor:pointer;padding:6px 14px;font:600 12px/1.3 var(--display);letter-spacing:.1em;text-transform:uppercase;color:var(--faint)}
+details.frame summary:hover{color:var(--ink)}
+#out-json{white-space:pre-wrap;color:var(--muted);padding-top:0}
+#out-json .k{color:var(--t3)} #out-json .s{color:var(--ink)}
+
+.code-card{--c:var(--nav);flex:1 1 320px;min-height:320px;display:flex;flex-direction:column;border-left:3px solid var(--nav);position:relative;transition:box-shadow .5s,border-color .5s}
+.code-card.fire{box-shadow:0 0 0 1px var(--nav),0 0 34px color-mix(in srgb,var(--nav) 38%,transparent);border-color:var(--nav)}
+.code-head{padding:8px 14px 10px;border-bottom:1px solid var(--line)}
+.code-head h2{font:600 16px/1.3 var(--mono);color:var(--nav);overflow-wrap:anywhere}
+.fchips{display:flex;gap:3px;margin-left:auto}
+.fchips i{font:600 12px/1 var(--display);font-style:normal;letter-spacing:.06em;padding:4px 6px;border-radius:5px;color:var(--faint);border:1px solid var(--line)}
+.fchips i.on{color:#1b1503;background:var(--nav);border-color:var(--nav)}
+.tags{display:flex;gap:5px;flex-wrap:wrap;margin-top:8px}
+.tag{font:600 12px/1 var(--display);letter-spacing:.07em;text-transform:uppercase;padding:4px 7px;border-radius:5px;border:1px solid var(--line);color:var(--muted);white-space:nowrap}
+.tag.file{text-transform:none;letter-spacing:0;font:400 12px/1 var(--mono)}
+.tag.req{color:var(--ink)} .tag.if{color:var(--t3);border-color:color-mix(in srgb,var(--t3) 45%,var(--line))}
+.tag.added{color:var(--ok);border-color:color-mix(in srgb,var(--ok) 45%,var(--line))}
+.tag.improved{color:var(--nav);border-color:color-mix(in srgb,var(--nav) 55%,var(--line));background:color-mix(in srgb,var(--nav) 10%,transparent)}
+.notes{margin-top:7px;font-size:13px;line-height:1.45;color:var(--muted)}
+.notes b{color:var(--nav);font:600 12px/1 var(--display);letter-spacing:.08em;text-transform:uppercase;margin-right:6px}
+.code{flex:1 1 0;min-height:0;overflow:auto;padding:8px 0;font:400 12.5px/1.6 var(--mono);tab-size:4}
+.ln{display:flex;padding-right:12px;border-left:3px solid transparent}
+.ln>span:first-child{flex:0 0 44px;text-align:right;padding-right:12px;color:var(--faint);user-select:none}
+.ln>code{flex:1;min-width:0;white-space:pre-wrap;overflow-wrap:anywhere;padding-left:4ch;text-indent:-4ch;font:inherit}
+.ln.hit{background:linear-gradient(90deg,color-mix(in srgb,var(--nav) 26%,transparent),color-mix(in srgb,var(--nav) 5%,transparent));border-left-color:var(--nav)}
+.fire .ln.hit code{text-shadow:0 0 12px color-mix(in srgb,var(--nav) 70%,transparent)}
+.ln.hit>span:first-child{color:var(--nav)}
+.tk-c{color:#6f7f9b;font-style:italic} .tk-s{color:#9fd8b1} .tk-k{color:#c79bff} .tk-n{color:#ffb38a}
+.tk-d{color:#6ea8ff} .tk-f{color:#f6c445} .tk-b{color:#7fd6e8}
+
+.intro{position:absolute;right:14px;top:50%;transform:translateY(-50%);width:min(380px,58%);max-height:calc(100% - 64px);overflow:auto;background:rgba(4,20,46,.96);border:1px solid color-mix(in srgb,var(--nav) 55%,var(--line));border-radius:12px;padding:14px 16px 14px;box-shadow:0 10px 40px rgba(0,0,0,.5)}
+.intro h3{font:600 12px/1.2 var(--display);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.intro .algo{font:700 26px/1.1 var(--display);letter-spacing:.03em;color:var(--nav);margin:2px 0 8px;text-wrap:balance}
+.intro ol{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:7px}
+.intro li{display:grid;grid-template-columns:62px minmax(0,1fr);gap:10px;font-size:13.5px;line-height:1.4;color:var(--ink)}
+.intro li b{font:600 12.5px/1.5 var(--display);letter-spacing:.1em;text-transform:uppercase;color:var(--ink)}
+.intro li strong{color:var(--ink);font-weight:600}
+.intro button{margin-top:12px;border:0;border-radius:7px;background:var(--nav);color:#1b1503;height:34px;padding:0 16px;font:600 14px/1 var(--display);letter-spacing:.08em;text-transform:uppercase}
+.intro p{margin-top:10px;font-size:12px;line-height:1.45;color:var(--muted)}
+
+/* ---- below the console ---- */
+.below{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:12px;margin:12px 0 28px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.panel h3{font:600 15px/1.2 var(--display);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+#logwrap summary{cursor:pointer;list-style:none} #logwrap summary::-webkit-details-marker{display:none}
+#logwrap summary h3{display:inline-block;margin:0} #logwrap summary::after{content:" show";color:var(--faint);font-size:12.5px} #logwrap[open] summary::after{content:" hide"} #logwrap[open] .log{margin-top:8px}
+.panel p{max-width:68ch}
+.panel ul{margin:8px 0 0;padding-left:18px;color:var(--muted)} .panel li{margin:2px 0}
+.facts{display:flex;gap:6px 18px;flex-wrap:wrap;margin-top:12px;font-size:12.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+.facts b{color:var(--ink);font-weight:500}
+.log{max-height:300px;overflow:auto;margin:0 -6px}
+.log button{display:grid;grid-template-columns:54px 82px 1fr;gap:8px;width:100%;text-align:left;border:0;background:none;padding:5px 6px;border-radius:6px;font-size:12.5px;align-items:baseline}
+.log button:hover{background:var(--panel-2)}
+.log button.now{background:color-mix(in srgb,var(--nav) 12%,transparent)}
+.log time{font:400 12px/1.4 var(--mono);color:var(--faint)}
+.log .who{font:600 12px/1.4 var(--display);letter-spacing:.08em;color:var(--c)}
+.log .what{color:var(--ink);overflow-wrap:anywhere}
+
+/* ---- sprints view ---- */
+.sprint{display:grid;grid-template-columns:86px minmax(0,1fr);gap:16px;padding:18px 0;border-top:1px solid var(--line)}
+.sprint:first-child{border-top:0}
+.sprint .num{font:700 34px/1 var(--display);color:var(--nav);letter-spacing:.04em}
+.sprint .num small{display:block;font:600 12px/1.3 var(--display);letter-spacing:.12em;color:var(--muted);text-transform:uppercase}
+.sprint h2{font:600 22px/1.2 var(--display);letter-spacing:.04em;text-transform:uppercase;text-wrap:balance}
+.sprint .out{color:var(--faint);font-size:12.5px;margin:2px 0 8px}
+.sprint .did{max-width:74ch;margin-bottom:10px}
+details.blk{background:var(--panel);border:1px solid var(--line);border-radius:10px;margin-top:6px}
+details.blk[open]{border-color:color-mix(in srgb,var(--nav) 50%,var(--line))}
+details.blk summary{list-style:none;display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:8px 12px;cursor:pointer}
+details.blk summary::-webkit-details-marker{display:none}
+details.blk summary::before{content:"+";font:600 16px/1 var(--mono);color:var(--faint);width:12px}
+details.blk[open] summary::before{content:"\2212"}
+details.blk summary h4{margin:0;font:500 13.5px/1.3 var(--mono);color:var(--ink)}
+details.blk summary .why{flex-basis:100%;padding-left:20px;font-size:12.5px;color:var(--muted)}
+details.blk .code{max-height:420px;border-top:1px solid var(--line)}
+.sub{font:600 13px/1.2 var(--display);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:14px 0 4px}
+
+/* ---- master view ---- */
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:6px 0 18px}
+.tile{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.tile b{display:block;font:600 30px/1 var(--display);color:var(--ink);font-variant-numeric:tabular-nums}
+.tile span{font-size:12.5px;color:var(--muted)}
+.subnav{display:flex;gap:6px;flex-wrap:wrap;position:sticky;top:0;background:var(--bg);padding:8px 0;z-index:2;border-bottom:1px solid var(--line)}
+.subnav button{border:1px solid var(--line);background:var(--panel);border-radius:7px;padding:5px 10px;font:600 13px/1 var(--display);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.subnav button:hover{color:var(--ink)}
+.sec{padding:22px 0 6px}
+.sec>h2{font:600 22px/1.2 var(--display);letter-spacing:.05em;text-transform:uppercase;margin-bottom:4px}
+.sec>p{color:var(--muted);max-width:78ch;margin-bottom:10px}
+.files{display:grid;grid-template-columns:230px minmax(0,1fr);gap:10px}
+.files nav{display:flex;flex-direction:column;gap:2px}
+.files nav button{text-align:left;border:0;background:none;padding:6px 8px;border-radius:6px;font:400 12.5px/1.3 var(--mono);color:var(--muted);display:flex;justify-content:space-between;gap:8px}
+.files nav button[aria-selected="true"]{background:var(--panel-2);color:var(--nav)}
+.files nav button:hover{color:var(--ink)}
+.files nav small{color:var(--faint)}
+.files .code{background:var(--panel);border:1px solid var(--line);border-radius:10px;max-height:640px}
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--panel)}
+table{border-collapse:collapse;width:100%;font-size:13px}
+th{font:600 12px/1.3 var(--display);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:7px 10px;border-bottom:1px solid color-mix(in srgb,var(--line) 60%,transparent);vertical-align:top}
+tr:last-child td{border-bottom:0}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+td .mono,td.mono{font:400 12px/1.5 var(--mono)}
+.st{font:600 12px/1 var(--display);letter-spacing:.08em;padding:3px 7px;border-radius:5px;white-space:nowrap}
+.st.pass{color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,transparent)}
+.st.fail{color:var(--bad);background:color-mix(in srgb,var(--bad) 14%,transparent)}
+.st.pick{color:#1b1503;background:var(--nav)}
+.st.open{color:var(--warn);background:color-mix(in srgb,var(--warn) 14%,transparent)}
+.was{color:var(--faint);text-decoration:line-through;text-decoration-color:color-mix(in srgb,var(--bad) 60%,transparent)}
+.foot{border-top:1px solid var(--line);padding:14px 0 26px;color:var(--faint);font-size:12.5px;max-width:none}
+.linkbtn{border:1px solid var(--nav);background:none;color:var(--nav);border-radius:7px;padding:6px 12px;font:600 14px/1 var(--display);letter-spacing:.08em;text-transform:uppercase;margin-top:10px}
+[hidden]{display:none!important}
+#loading{padding:60px 0;color:var(--muted)}
+
+/* ---- plain engineering-tool pass: one sans family, sentence case, flat tabs, square corners ---- */
+.brand h1,.tabs button,.scenarios button,.card-h,.tag,.pill,.panel h3,.sprint h2,.sec>h2,th,.subnav button,.sub,.intro h3,.intro li b,.transport button,#caption small,.log .who,.linkbtn,.intro button,details.frame summary,.st,.notes b,.sprint .num,.sprint .num small,.intro .algo,.tile b,.card-h i,.files nav button{letter-spacing:0;text-transform:none}
+.top{padding:0;gap:24px;align-items:stretch;border-bottom:1px solid var(--line);margin-bottom:12px}
+.brand{align-items:center;padding:12px 0}
+.brand b{font:700 12.5px/1 var(--body);letter-spacing:.08em;color:var(--ink);border:1.5px solid var(--ink);padding:4px 6px;border-radius:2px}
+.brand h1{font:600 17px/1.2 var(--body)}
+.brand span{font-size:12.5px}
+.tabs{background:none;border:0;border-radius:0;padding:0;gap:2px;align-items:stretch}
+.tabs button{font:500 14px/1 var(--body);padding:0 14px;min-height:44px;border-radius:0;border-bottom:3px solid transparent;margin-bottom:-1px}
+.tabs button[aria-selected="true"]{background:none;box-shadow:none;border-bottom-color:var(--t1);color:var(--ink)}
+.scenarios{gap:0;border:1px solid var(--line);border-radius:4px;overflow:hidden;width:fit-content;max-width:100%;margin-bottom:12px}
+.scenarios button{border:0;border-right:1px solid var(--line);border-radius:0;background:var(--panel);padding:8px 14px;font:500 13px/1.2 var(--body);gap:7px}
+.scenarios button:last-child{border-right:0}
+.scenarios button i{width:auto;height:auto;border-radius:0;background:none;color:var(--faint);font:500 12.5px/1.2 var(--mono)}
+.scenarios button[aria-selected="true"]{background:var(--ink);color:#0d131f}
+.scenarios button[aria-selected="true"] i{background:none;color:#4a5670}
+.card-h{font:600 14px/1.2 var(--body)}
+.card-h i{font:700 12px/22px var(--body)}
+.pill{font:600 11.5px/1 var(--body);padding:5px 8px;border-radius:3px}
+.tag{font:500 11.5px/1 var(--body);padding:4px 7px;border-radius:3px}
+.tag.file{font:400 11.5px/1 var(--mono)}
+.st{font:600 11.5px/1 var(--body);border-radius:3px}
+.panel h3{font:600 14px/1.2 var(--body);color:var(--ink)}
+.transport button{font:600 13px/1 var(--body);border-radius:4px}
+.transport select{border-radius:4px}
+#caption small{font:600 12px/1 var(--body)}
+.notes b{font:600 12px/1 var(--body)}
+.log .who{font:600 12px/1.4 var(--body)}
+.intro h3{font:600 12px/1.2 var(--body)}
+.intro .algo{font:700 22px/1.15 var(--body);margin:4px 0 10px}
+.intro li b{font:600 13px/1.4 var(--body)}
+.intro button,.linkbtn{font:600 13px/1 var(--body);border-radius:4px}
+details.frame summary{font:500 12px/1.3 var(--body)}
+.sprint .num{font:700 26px/1 var(--body)}
+.sprint .num small{font:500 12px/1.4 var(--body)}
+.sprint h2,.sec>h2{font:600 20px/1.25 var(--body)}
+.sub{font:600 13px/1.2 var(--body)}
+th{font:600 12px/1.3 var(--body)}
+.subnav button{font:500 12.5px/1 var(--body);border-radius:4px;padding:7px 10px}
+.tile b{font:600 26px/1.1 var(--body)}
+.card,.mapwrap,.panel,#caption,.transport,.intro,details.blk,.tile,.tablewrap,.files .code{border-radius:6px}
+.hud,.algo-chip{border-radius:4px}
+.code,.io,.hud,.algo-chip,#t4{font-family:var(--mono)}
+#out-line{font-family:var(--body)}
+
+/* ---- what is happening now: the one thing to read ---- */
+.now{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:18px;align-items:center;background:var(--panel);border:1px solid var(--line);border-left:6px solid var(--actor,var(--nav));border-radius:6px;padding:9px 20px;margin-bottom:10px;min-height:78px}
+.now .pill{font-size:14px;padding:10px 12px;min-width:138px;justify-content:center;background:transparent}
+.now-who{font:600 12.5px/1.2 var(--body);color:var(--actor,var(--nav));margin-bottom:3px}
+.now-head{font:600 23px/1.2 var(--body);color:var(--ink)}
+.now-sub{font-size:13.5px;line-height:1.4;color:var(--muted);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.now-sub .mono{font-size:12.5px}
+.now-step{font:500 12.5px/1.3 var(--body);color:var(--muted);text-align:right;white-space:nowrap}
+.now-step b{display:block;font:600 22px/1.1 var(--body);color:var(--ink);font-variant-numeric:tabular-nums}
+.legend{display:flex;gap:6px 18px;flex-wrap:wrap;font-size:12.5px;color:var(--muted);padding:0 2px}
+.legend span{display:inline-flex;align-items:center;gap:7px}
+.legend i{display:inline-block;width:22px;height:0;border-top:3px solid var(--nav)}
+.legend i.dash{border-top-style:dashed}
+.legend i.haz{height:10px;border:1.5px solid var(--bad);background:repeating-linear-gradient(135deg,transparent 0 3px,color-mix(in srgb,var(--bad) 70%,transparent) 3px 4.5px)}
+.legend i.area{border-top:2px dashed #b6c5de}
+.legend i.veh{width:16px;height:10px;border:0;border-radius:2px;background:#dfe6f0;box-shadow:inset 9px 0 0 var(--ok)}
+.plain{padding:8px 14px 0;font:600 16.5px/1.3 var(--body);color:var(--ink)}
+.plain span{color:var(--muted);font-weight:400}
+.card .io{color:var(--muted);font-size:12px;padding-top:4px}
+.card.out .plain{padding-bottom:10px}
+.t4bar{border-top:1px solid var(--line);padding:7px 14px;font:400 12px/1.4 var(--mono);color:var(--faint);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.t4bar b{font-weight:400;color:var(--muted)}
+#play,.intro button{background:var(--brand);border:1px solid #3c8fdc;color:#fff}
+#next{border-color:#3c8fdc;color:var(--ink)}
+.tabs button[aria-selected="true"]{border-bottom-color:#3c8fdc}
+.intro{width:min(440px,66%)}
+.intro-title{font:700 20px/1.2 var(--body);color:var(--ink)}
+.intro #intro-summary{margin:4px 0 12px;font-size:13.5px;line-height:1.45;color:var(--muted)}
+.intro .algo{font-size:19px;margin:3px 0 8px;color:var(--nav)}
+.intro li{font-size:13px}
+.brand{padding:9px 0}
+.tabs button{min-height:40px}
+.console{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.left,.right{gap:8px}
+.now{min-height:72px;padding:7px 20px}
+.scenarios{margin-bottom:10px}
+.transport button{padding:0 12px}
+/* ---- the code is its own surface: neutral graphite, like an editor, against the navy console ---- */
+.card-h em{font-style:normal;font-weight:400;color:var(--muted)}
+.code-card{background:#1b1c1f;border-color:#3b3d44;border-left-color:var(--nav)}
+.code-card .code-head{border-bottom-color:#303238}
+.code-card .tag{border-color:#3f4148;color:#c9ccd3}
+.code-card .tag.req{color:#f1efe9}
+.code-card .tag.added{color:var(--ok);border-color:color-mix(in srgb,var(--ok) 45%,#3f4148)}
+.code-card .tag.improved{color:var(--nav);border-color:color-mix(in srgb,var(--nav) 55%,#3f4148)}
+.code-card .notes{color:#b9bcc4}
+.code-card #code-file{color:#8b8e96}
+.code-card .t4bar{border-top-color:#303238;color:#8b8e96;background:#1b1c1f}
+.code-card .t4bar b{color:#c9ccd3}
+.code{background:#131416;color:#ebe9e4}
+.ln>span:first-child{color:#676a72}
+.tk-c{color:#858992}
+details.blk .code,.files .code{background:#131416;border-color:#3b3d44}
+details.blk[open]{background:#1b1c1f}
+
+/* ---- bigger map; headline, package flow and code stacked on the right ---- */
+.console{grid-template-columns:minmax(0,1.62fr) minmax(0,1fr);gap:14px}
+.now{display:block;min-height:0;padding:12px 16px 13px;margin:0}
+.now-top{display:flex;align-items:center;gap:9px;margin-bottom:8px}
+.now-top .ico{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;color:var(--actor,var(--nav));border:1.5px solid var(--actor,var(--nav));flex:none}
+.now-top .ico svg{width:16px;height:16px}
+.now-who{margin:0;font:600 13px/1.2 var(--body)}
+.now .pill{min-width:0;font-size:11.5px;padding:5px 9px;margin-left:auto}
+.now-step{font:500 12.5px/1 var(--mono);color:var(--muted);text-align:right}
+.now-head{font:600 21px/1.25 var(--body);text-wrap:balance}
+.now-sub{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:13px;margin-top:5px}
+.ico svg,.pkg svg{fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.flow{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr) auto minmax(0,1fr) auto;align-items:start;background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:14px 12px 12px}
+.station{display:flex;flex-direction:column;align-items:center;gap:2px;min-width:70px;text-align:center}
+.station .ico{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;border:2px solid var(--c);color:var(--c);background:color-mix(in srgb,var(--c) 13%,transparent);margin-bottom:3px}
+.station .ico svg{width:23px;height:23px}
+.station b{font:600 12.5px/1.2 var(--body);color:var(--ink)}
+.station small{font-size:11.5px;color:var(--faint)}
+.track{position:relative;height:44px;border:0;background:none;padding:0;min-width:0;--rail:#3a5f96}
+.track::before{content:"";position:absolute;left:2px;right:9px;top:50%;border-top:2px solid var(--rail)}
+.track::after{content:"";position:absolute;right:0;top:calc(50% - 5px);border:5px solid transparent;border-left:8px solid var(--rail)}
+.track[data-link="DEGRADED"]{--rail:var(--warn)} .track[data-link="DEGRADED"]::before{border-top-style:dashed}
+.track[data-link="LOST"]{--rail:var(--bad)} .track[data-link="LOST"]::before{border-top-style:dotted}
+.pkg{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);display:inline-flex;align-items:center;gap:6px;max-width:calc(100% - 12px);padding:6px 8px;border-radius:5px;border:1.5px solid var(--pc,#3a5f96);background:var(--bg);color:var(--ink);font:600 12px/1.1 var(--body);white-space:nowrap;transition:left .35s ease,box-shadow .2s}
+.pkg svg{flex:none;width:15px;height:15px;color:var(--pc,var(--muted));display:block}
+.pkg>span:nth-child(2){overflow:hidden;text-overflow:ellipsis}
+.pkg em{font-style:normal;color:var(--pc)}
+.pkg i{font-style:normal;color:var(--faint);font-size:10px}
+.track[data-state="ok"]{--pc:var(--ok)} .track[data-state="bad"]{--pc:var(--bad)} .track[data-state="held"]{--pc:var(--warn)}
+.track[data-state="held"] .pkg{left:40%}
+.track:hover .pkg,.track[aria-expanded="true"] .pkg{box-shadow:0 0 0 3px color-mix(in srgb,var(--pc,#3a5f96) 32%,transparent)}
+.pkg.go{animation:pkgin .6s ease-out}
+@keyframes pkgin{from{left:6%;opacity:0}}
+.t4chip{grid-column:2 / 5;justify-self:center;margin-top:9px;font:500 11.5px/1 var(--mono);color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:5px 10px;white-space:nowrap}
+.t4chip b{font-weight:500;color:var(--ink)}
+.drawer{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:11px 14px;font-size:13px;line-height:1.5;color:var(--muted)}
+.drawer h4{margin:0 0 4px;font:600 15px/1.3 var(--body);color:var(--ink)}
+.drawer .mono{font-size:12px;overflow-wrap:anywhere;display:block;margin-top:4px}
+.drawer pre{margin:8px 0 0;white-space:pre-wrap;overflow-wrap:anywhere;font:400 11.5px/1.5 var(--mono);color:var(--muted)}
+.drawer pre .k{color:var(--t3)} .drawer pre .s{color:var(--ink)}
+.code-card{min-height:240px}
+.code-top{display:flex;gap:10px;align-items:baseline;justify-content:space-between}
+.code-head{padding:11px 14px 10px}
+.code-head h2{font-size:15px}
+.code-head .tags{margin-top:7px}
+details.why{margin-top:7px}
+details.why summary{cursor:pointer;font:500 12px/1.3 var(--body);color:var(--nav);list-style:none}
+details.why summary::-webkit-details-marker{display:none}
+details.why summary::after{content:"  why \25BE";color:#8b8e96}
+details.why[open] summary::after{content:"  hide \25B4"}
+details.why .notes{margin-top:5px}
+details.why .notes b{display:none}
+.legendbox{position:absolute;left:10px;bottom:10px;background:rgba(4,20,46,.9);border:1px solid var(--line);border-radius:4px;font-size:12px;color:var(--muted);max-width:calc(100% - 190px)}
+.legendbox summary{cursor:pointer;padding:5px 10px;list-style:none;font:500 12px/1.4 var(--mono)}
+.legendbox summary::-webkit-details-marker{display:none}
+.legendbox summary::after{content:" \25B8"} .legendbox[open] summary::after{content:" \25BE"}
+.legendbox .legend{padding:2px 10px 8px;gap:5px 14px}
+
+.station{width:78px;min-width:0}
+.pkg{padding:6px 7px;gap:5px}
+.track[data-state="held"] .pkg{left:44%}
+/* code never wraps: one line of code is one line on screen, scroll sideways for the rest */
+.code{font-size:12px}
+.ln{min-width:max-content}
+.ln>span:first-child{flex:0 0 38px;padding-right:10px;position:sticky;left:0;background:#131416}
+.ln.hit>span:first-child{background:#3a3118}
+.ln>code{white-space:pre;padding-left:0;text-indent:0;overflow-wrap:normal;padding-right:16px}
+
+/* ---- the three dark surfaces keep their bright accents ---- */
+.mapwrap,.flow,.drawer,.code-card,details.blk[open],.code{
+  --ink:#f3f7fd;--muted:#b3c4de;--faint:#7d93b8;--line:#234678;
+  --nav:#f6c445;--t1:#63b1ff;--t3:#3fd0b4;--t4:#c79bff;--ok:#57d38c;--warn:#ff9248;--bad:#ff6b5e;color-scheme:dark}
+/* the package flow is navy on purpose: white = dashboard, navy = traffic between teams, graphite = code */
+.flow,.drawer{background:#005bad;border-color:#005bad;color:#f3f7fd;--bg:#005bad;--pc:rgba(255,255,255,.75)}
+.flow .track{--rail:rgba(255,255,255,.75)}
+.drawer{margin-top:-4px;border-top:1px dashed rgba(255,255,255,.45);border-top-left-radius:0;border-top-right-radius:0}
+/* light-surface details */
+body{background:var(--bg)}
+.now,.transport,.panel,.tile,.tablewrap{box-shadow:0 1px 2px rgba(15,31,58,.06)}
+.scenarios button[aria-selected="true"]{background:var(--brand);color:#fff}
+.scenarios button[aria-selected="true"] i{color:rgba(255,255,255,.75)}
+.scrub input{accent-color:var(--brand)}
+.st.pick{color:#fff}
+.code-card,details.blk[open]{box-shadow:0 2px 10px rgba(15,31,58,.18)}
+.code-card.fire{box-shadow:0 0 0 2px #f6c445,0 0 26px rgba(214,158,0,.55)}
+details.blk[open] summary h4{color:#f3f7fd}
+.mapwrap{border-color:#0a2145}
+
+/* ---- the header is a full-width blue bar, the same blue as the Play button and the active scenario ---- */
+.top{background:var(--brand);box-shadow:0 0 0 100vmax var(--brand);clip-path:inset(0 -100vmax);border-bottom:0;margin-bottom:14px}
+.brand b{color:#fff;border-color:#fff}
+.brand h1{color:#fff}
+.brand span{color:rgba(255,255,255,.82)}
+.tabs button{color:rgba(255,255,255,.78)}
+.tabs button:hover{color:#fff}
+.tabs button[aria-selected="true"]{color:#fff;border-bottom-color:#fff}
+.top :focus-visible{outline-color:#fff}
+
+@media (max-width:760px){.now{grid-template-columns:minmax(0,1fr)} .now-sub{white-space:normal} .now-step{text-align:left}}
+
+@media (max-width:1100px){
+  .console,.below{grid-template-columns:minmax(0,1fr)}
+  .files{grid-template-columns:minmax(0,1fr)}
+  .files nav{flex-direction:row;flex-wrap:wrap}
+}
+@media (max-width:560px){
+  .wrap{padding:0 16px}
+  .sprint{grid-template-columns:minmax(0,1fr);gap:6px}
+  .log button{grid-template-columns:48px 70px 1fr}
+  .brand h1{font-size:19px}
+}
+@media (prefers-reduced-motion:reduce){
+  .code-card{transition:none}
+}
+
+/* ---- phones: one column, headline first, map edge to edge, controls pinned under the thumb ---- */
+@keyframes pkgin-m{from{opacity:0;transform:translateY(6px)}}
+@media (max-width:720px){
+  .wrap{padding:0 16px}
+  .top{flex-direction:column;flex-wrap:nowrap;gap:0;margin-bottom:10px}
+  .brand{padding:10px 0 2px;margin-right:0}
+  .brand h1{font-size:17px}
+  .brand span{display:none}
+  .tabs{margin:0 -16px;padding:0 6px;overflow-x:auto;scrollbar-width:none}
+  .tabs::-webkit-scrollbar{display:none}
+  .tabs button{flex:1 0 auto;min-height:44px;padding:0 10px;white-space:nowrap;font-size:14.5px}
+  .tabs .opt{display:none}
+
+  .scenarios{flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;width:auto;max-width:none;margin:0 -16px 10px;padding-right:28px;border-left:0;border-right:0;border-radius:0;scrollbar-width:none;scroll-snap-type:x proximity;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent)}
+  .scenarios::-webkit-scrollbar{display:none}
+  .scenarios button{flex:none;min-height:44px;white-space:nowrap;scroll-snap-align:start;font-size:14px}
+  .scenarios button:last-child{border-right:1px solid var(--line)}
+
+  .console{display:flex;flex-direction:column;gap:10px}
+  .left,.right{display:contents}
+  .now{order:1;margin-bottom:0;padding:10px 14px;gap:6px;min-height:0}
+  .now-head{font-size:20px}
+  .now .pill{min-width:0;padding:7px 10px;font-size:13px}
+
+  .mapwrap{order:2;aspect-ratio:auto;margin:0 -16px;border-left:0;border-right:0;border-radius:0;container-type:inline-size}
+  #map{position:relative;inset:auto;height:auto;aspect-ratio:3/2}
+  .hud{left:8px;top:8px}
+  .legendbox,.algo-chip{bottom:auto;top:calc(66.667cqw - 8px);transform:translateY(-100%)}
+  .legendbox{left:8px;max-width:calc(100% - 176px)}
+  .algo-chip{right:8px;min-height:36px}
+  .legendbox summary{min-height:36px;display:flex;align-items:center;gap:6px}
+  .intro{position:static;transform:none;width:auto;max-height:none;overflow:visible;border:0;border-top:1px solid rgba(255,255,255,.16);border-radius:0;box-shadow:none;padding:14px 16px 16px;background:#061a38}
+  .intro button{width:100%;height:46px;font-size:15px}
+
+  .flow{order:3;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px 8px;padding:12px}
+  .station{grid-row:1;grid-column:span 2;width:auto;position:relative}
+  .station .ico{width:38px;height:38px}
+  .station .ico svg{width:20px;height:20px}
+  .track + .station::before{content:"\2192";position:absolute;left:-10px;top:8px;font-size:16px;line-height:1;color:rgba(255,255,255,.7)}
+  .track{grid-row:2;height:auto;display:flex;flex-direction:column;gap:5px;align-items:stretch;text-align:left}
+  #pkg-in{grid-column:1 / 4} #pkg-out{grid-column:4 / 7}
+  .track::before{content:attr(data-cap);position:static;border:0;font:600 11.5px/1.2 var(--body);color:rgba(255,255,255,.85)}
+  .track::after{content:none}
+  .track[data-link="DEGRADED"]::before{content:attr(data-cap) " \00B7  weak link";color:#ffd27a}
+  .track[data-link="LOST"]::before{content:attr(data-cap) " \00B7  link lost";color:#ffc0b8}
+  .pkg{position:static;transform:none;max-width:none;min-height:44px;padding:8px 10px;justify-content:flex-start;font-size:13px}
+  .pkg>span:nth-child(2){flex:1 1 auto;min-width:0;text-align:left}
+  .pkg i{margin-left:auto;font-size:12px}
+  .pkg.go{animation:pkgin-m .45s ease-out}
+  .t4chip{grid-row:3;grid-column:1 / -1;margin-top:0;white-space:normal;text-align:center;line-height:1.35}
+  .drawer{order:4;margin-top:-6px}
+
+  .code-card{order:5;flex:none;min-height:0}
+  .code-card .code{flex:none;max-height:52vh}
+  .code-top{flex-wrap:wrap;gap:2px 10px}
+
+  .transport{position:fixed;left:0;right:0;bottom:0;z-index:40;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:6px 8px;align-items:center;border:0;border-top:1px solid var(--line);border-radius:0;background:rgba(255,255,255,.97);padding:6px 12px calc(8px + env(safe-area-inset-bottom,0px));box-shadow:0 -8px 24px rgba(15,31,58,.12)}
+  .transport .scrub{order:1;grid-column:span 5;min-width:0;height:30px}
+  .transport select{order:2;grid-column:span 2;min-width:0}
+  .transport label{order:3;grid-column:span 5;justify-content:flex-end;font-size:12px}
+  .transport button{height:46px;min-width:0;padding:0 6px;font-size:14.5px}
+  #prev{order:4;grid-column:span 3} #play{order:5;grid-column:span 4} #next{order:6;grid-column:span 5}
+  .foot{padding-bottom:calc(128px + env(safe-area-inset-bottom,0px))}
+
+  .below{margin:10px 0 20px}
+  .log button{padding:9px 6px}
+  .subnav{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:8px 16px}
+  .subnav::-webkit-scrollbar{display:none}
+  .subnav button{flex:none;min-height:36px}
+  .files nav{flex-wrap:nowrap;overflow-x:auto;padding-bottom:6px}
+  .files nav button{flex:none;min-height:36px;align-items:center}
+  .sprint .did{max-width:none}
+  details.blk summary h4{min-width:0;overflow-wrap:anywhere}
+  .transport select{height:40px}
+  details.why summary{padding:8px 0}
+  #logwrap summary{padding:8px 0}
+}
+@supports selector(:has(a)){
+  @media (max-width:720px){
+    .foot{padding-bottom:26px}
+    .wrap:has(#view-simulation:not([hidden])) .foot{padding-bottom:calc(128px + env(safe-area-inset-bottom,0px))}
+  }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="brand"><b>AEGIS</b><div><h1>Navigation &amp; Autonomy</h1><span>Team 2 decision and routing system, running against Team 1's code</span></div></div>
+    <nav class="tabs" role="tablist" aria-label="Views">
+      <button role="tab" data-view="simulation" aria-selected="true">Simulation</button>
+      <button role="tab" data-view="sprints" aria-selected="false">Sprints</button>
+      <button role="tab" data-view="master" aria-selected="false">Master code<span class="opt"> &amp; evidence</span></button>
+    </nav>
+  </header>
+
+  <div id="loading">Loading the recorded runs…</div>
+
+  <main id="view-simulation" hidden>
+    <div class="scenarios" id="scenarios" role="tablist" aria-label="Scenario"></div>
+
+    <div class="console">
+      <div class="left">
+        <div class="mapwrap">
+          <canvas id="map" role="img" aria-label="Map of the operating area with the vehicle, route and obstacles"></canvas>
+          <div class="hud" id="hud-a"></div>
+          <details class="legendbox"><summary>Legend</summary>
+            <div class="legend"><span><i class="veh"></i>Vehicle</span><span><i></i>Planned route</span><span><i class="dash"></i>Proposed detour</span><span><i class="haz"></i>Blocked</span><span><i class="area"></i>Allowed area</span></div>
+          </details>
+          <button class="algo-chip" id="algo-chip" title="Show how Navigation finds its way"></button>
+          <div class="intro" id="intro" hidden>
+            <div class="intro-title" id="intro-title"></div>
+            <p id="intro-summary"></p>
+            <h3>How Navigation does it</h3>
+            <div class="algo" id="intro-algo"></div>
+            <ol id="intro-list"></ol>
+            <button id="intro-go">Start the run</button>
+          </div>
+        </div>
+        <div class="transport">
+          <button id="play">Play</button>
+          <button id="prev" title="Previous step (left arrow)">&#9664; Back</button>
+          <button id="next" title="Next step (right arrow)">Next step &#9654;</button>
+          <div class="scrub"><div class="marks" id="marks"></div><input id="scrub" type="range" min="0" max="100" value="0" step="1" aria-label="Position in the run"></div>
+          <select id="speed" aria-label="Playback speed"><option value="4">4x</option><option value="8" selected>8x</option><option value="16">16x</option><option value="32">32x</option></select>
+          <label for="hold"><input type="checkbox" id="hold" checked> Pause on steps</label>
+        </div>
+      </div>
+
+      <div class="right">
+        <section class="now" id="now" aria-live="polite">
+          <div class="now-top"><span class="ico" id="now-ico"></span><span id="now-who"></span><span class="pill" id="now-state"></span><span class="now-step" id="now-count"></span></div>
+          <div class="now-head" id="now-head"></div>
+          <div class="now-sub" id="now-sub"></div>
+        </section>
+
+        <section class="flow" aria-label="What came in from Mission control and what went out to Comms">
+          <div class="station" style="--c:var(--t1)"><span class="ico" data-ico="TEAM1"></span><b>Mission control</b><small>Team 1</small></div>
+          <button class="track" id="pkg-in" data-cap="From Mission control" aria-expanded="false" aria-controls="drawer-in" title="Open the package from Mission control">
+            <span class="pkg"><span data-ico="BOX"></span><span id="pkg-in-label"></span><i>&#9662;</i></span>
+          </button>
+          <div class="station" style="--c:var(--nav)"><span class="ico" data-ico="TEAM2"></span><b>Navigation</b><small>Team 2</small></div>
+          <button class="track" id="pkg-out" data-cap="To Comms" aria-expanded="false" aria-controls="drawer-out" title="Open the package for Comms">
+            <span class="pkg"><span data-ico="BOX"></span><span id="pkg-out-label"></span><em id="pkg-out-mark"></em><i>&#9662;</i></span>
+          </button>
+          <div class="station" style="--c:var(--t3)"><span class="ico" data-ico="TEAM3"></span><b>Comms</b><small>Team 3</small></div>
+          <div class="t4chip" id="t4"></div>
+        </section>
+        <div class="drawer" id="drawer-in" hidden></div>
+        <div class="drawer" id="drawer-out" hidden></div>
+
+        <article class="card code-card" id="code-card" aria-label="Navigation code that just ran">
+          <div class="code-head">
+            <div class="code-top"><h2 id="code-name"></h2><span id="code-file"></span></div>
+            <div class="tags" id="code-tags"></div>
+            <details class="why" id="code-why"><summary></summary><div class="notes" id="code-notes"></div></details>
+          </div>
+          <div class="code" id="code" tabindex="0"></div>
+        </article>
+      </div>
+    </div>
+
+    <div class="below">
+      <section class="panel" id="about"></section>
+      <section class="panel"><details id="logwrap"><summary><h3 id="log-title">Step log</h3></summary><div class="log" id="log"></div></details></section>
+    </div>
+  </main>
+
+  <main id="view-sprints" hidden></main>
+  <main id="view-master" hidden></main>
+
+  <footer class="foot" id="foot"></footer>
+</div>
+<!--DATA-->
+<script>
+"use strict";
+const $ = (s, r = document) => r.querySelector(s);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const h = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; };
+const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+const STATE_COLOR = {IDLE:"#9aa9c0", PLANNING:"#6ea8ff", NAVIGATING:"#57d38c", REPLANNING:"#c79bff", STOPPING:"#ff9248", STOPPED:"#ff6b5e", ARRIVED:"#f6c445"};
+const T1_COLOR = {EXECUTING:"#57d38c", READY:"#6ea8ff", VALIDATING:"#6ea8ff", REPLANNING:"#c79bff", HOLD:"#ff9248", FAULT:"#ff6b5e", COMPLETED:"#f6c445", CANCELLED:"#9aa9c0", IDLE:"#9aa9c0", REJECTED:"#ff6b5e"};
+const LINK_COLOR = {GOOD:"#3fd0b4", DEGRADED:"#ff9248", LOST:"#ff6b5e"};
+const ACTOR = {TEAM2:["Team 2","#f6c445"], TEAM1:["Team 1","#6ea8ff"], OPERATOR:["Operator","#6ea8ff"], TEAM3:["Team 3","#3fd0b4"], TEAM4:["Team 4","#c79bff"], TEAM5:["Team 5","#c79bff"], WORLD:["World","#ff6b5e"]};
+const FN = {F1:"Receive mission", F2:"Check authorization", F3:"Plan permitted route", F4:"Guide movement", F5:"Monitor progress", F6:"Report arrival"};
+const SPRINT = ["Kickoff","Requirements","Architecture","Preliminary design","Build","Integration","Validation","Final"];
+const STATE_ON_LIGHT = {IDLE: "#5b6b88", PLANNING: "#1c5fc0", NAVIGATING: "#17794a", REPLANNING: "#6b3fc4", STOPPING: "#b25a00", STOPPED: "#c23b2e", ARRIVED: "#9a6400"};
+const ACTOR_ON_LIGHT = {TEAM2: "#9a6400", TEAM1: "#1c5fc0", OPERATOR: "#1c5fc0", TEAM3: "#0a7a68", TEAM4: "#6b3fc4", TEAM5: "#6b3fc4", WORLD: "#c23b2e"};
+const KEYWORDS = "and|as|assert|break|class|continue|def|del|elif|else|except|finally|for|from|global|if|import|in|is|lambda|nonlocal|not|or|pass|raise|return|try|while|with|yield";
+
+let D, S, steps = [], stepIdx = -1, pos = 0, playing = false, holdUntil = 0, lastTs = 0, shownFrame = -1;
+let searchAnim = null, packets = [], lastPacketAt = 0, fireTimer = 0, mapDirty = true;
+
+/* ---------- Python highlighting ---------- */
+const TOKEN = new RegExp(
+  '("""[\\s\\S]*?"""|\'\'\'[\\s\\S]*?\'\'\')|(#[^\\n]*)|((?:[rfbRFB]{0,2})"(?:\\\\.|[^"\\\\\\n])*"|(?:[rfbRFB]{0,2})\'(?:\\\\.|[^\'\\\\\\n])*\')|(@[\\w.]+)|\\b(def|class)(\\s+)(\\w+)|\\b(' + KEYWORDS + ')\\b|\\b(self|True|False|None)\\b|\\b(\\d[\\d_]*(?:\\.\\d+)?)\\b', "g");
+function highlight(code) {
+  const out = []; let last = 0, m;
+  const push = (text, cls) => { if (text) out.push([text, cls]); };
+  TOKEN.lastIndex = 0;
+  while ((m = TOKEN.exec(code))) {
+    push(code.slice(last, m.index), null);
+    if (m[1]) push(m[1], "tk-s"); else if (m[2]) push(m[2], "tk-c"); else if (m[3]) push(m[3], "tk-s");
+    else if (m[4]) push(m[4], "tk-d");
+    else if (m[5]) { push(m[5], "tk-k"); push(m[6], null); push(m[7], "tk-f"); }
+    else if (m[8]) push(m[8], "tk-k"); else if (m[9]) push(m[9], "tk-b"); else if (m[10]) push(m[10], "tk-n");
+    last = TOKEN.lastIndex;
+  }
+  push(code.slice(last), null);
+  const lines = [[]];
+  for (const [text, cls] of out) {
+    const parts = text.split("\n");
+    parts.forEach((part, i) => {
+      if (i) lines.push([]);
+      if (part) lines[lines.length - 1].push(cls ? `<span class="${cls}">${esc(part)}</span>` : esc(part));
+    });
+  }
+  return lines.map(l => l.join(""));
+}
+function renderCode(box, code, firstLine, hits) {
+  const raw = code.split("\n"), html = highlight(code), hit = new Set();
+  for (const start of hits || []) {            // light the whole statement, not just its first line
+    if (start == null || start < 0 || start >= raw.length) continue;
+    let depth = 0, i = start;
+    do { hit.add(i); depth += (raw[i].match(/[(\[{]/g) || []).length - (raw[i].match(/[)\]}]/g) || []).length; i++; }
+    while (depth > 0 && i < raw.length && i < start + 8);
+  }
+  box.innerHTML = html.map((line, i) =>
+    `<div class="ln${hit.has(i) ? " hit" : ""}"><span>${firstLine + i}</span><code>${line || " "}</code></div>`).join("");
+  const lit = box.querySelectorAll(".hit");
+  if (lit.length) {
+    const top = lit[0].offsetTop - box.offsetTop, tall = lit[lit.length - 1].offsetTop - lit[0].offsetTop + lit[0].offsetHeight;
+    box.scrollTop = Math.max(0, top - Math.max(40, (box.clientHeight - tall) / 2));
+  } else box.scrollTop = 0;
+}
+function tagsFor(b, withSprint = true) {
+  let t = `<span class="tag">${b.function} ${FN[b.function]}</span>`;
+  t += b.reqs.map(r => `<span class="tag req">${r}</span>`).join("");
+  t += b.iface.map(r => `<span class="tag if">${r}</span>`).join("");
+  if (withSprint) {
+    t += `<span class="tag added">Added · Sprint ${b.added} ${SPRINT[b.added]}</span>`;
+    for (const n of Object.keys(b.improved)) t += `<span class="tag improved">Improved · Sprint ${n} ${SPRINT[n]}</span>`;
+  }
+  return t;
+}
+const notesFor = b => Object.entries(b.improved).map(([n, why]) => `<div><b>Sprint ${n}</b>${esc(why)}</div>`).join("");
+
+/* ---------- small line icons ---------- */
+const svg = d => `<svg viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;
+const ICON = {
+  TEAM1: svg('<path d="M12 11v10M8 21h8M8.5 8.5a5 5 0 0 1 7 0M5.5 5.5a9.2 9.2 0 0 1 13 0"/><circle cx="12" cy="11" r="1.4"/>'),
+  TEAM2: svg('<rect x="4" y="9" width="16" height="7" rx="2"/><circle cx="7.5" cy="18.3" r="1.7"/><circle cx="12" cy="18.3" r="1.7"/><circle cx="16.5" cy="18.3" r="1.7"/><path d="M14 9V5h3.5"/>'),
+  TEAM3: svg('<path d="M4 9.5a11.5 11.5 0 0 1 16 0M7 12.5a7.2 7.2 0 0 1 10 0M10 15.5a3 3 0 0 1 4 0"/><circle cx="12" cy="18.8" r="1.1"/>'),
+  TEAM4: svg('<circle cx="12" cy="12" r="7.5"/><circle cx="12" cy="12" r="2"/><path d="M12 4.5V10M12 14v5.5M4.5 12H10M14 12h5.5"/>'),
+  TEAM5: svg('<path d="M3.5 8 12 3.5 20.5 8v8L12 20.5 3.5 16zM3.5 8 12 12.5 20.5 8M12 12.5v8"/>'),
+  BOX: svg('<path d="M3.5 8 12 3.5 20.5 8v8L12 20.5 3.5 16zM3.5 8 12 12.5 20.5 8M12 12.5v8"/>'),
+  OPERATOR: svg('<circle cx="12" cy="8" r="3.3"/><path d="M5 20c.8-4 3.6-6 7-6s6.2 2 7 6"/>'),
+  WORLD: svg('<path d="M12 4 21 20H3zM12 10v5M12 17.4v.2"/>'),
+};
+const T1_ON_LIGHT = {EXECUTING: "#17794a", READY: "#1c5fc0", VALIDATING: "#1c5fc0", REPLANNING: "#6b3fc4", HOLD: "#b25a00", FAULT: "#c23b2e", COMPLETED: "#9a6400", CANCELLED: "#5b6b88", IDLE: "#5b6b88", REJECTED: "#c23b2e"};
+const SHORT = m => {                             // a few characters for the package label
+  const ev = m.p.event, code = m.p.fault_code;
+  if (m.ty === "NAV_STATUS") return ev ? ({STOP_REQUESTED: "Stopping", STOP_CONFIRMED: "Stopped", ROUTE_BLOCKED: "Replan", LINK_RESTORED: "Outage", BOUNDARY_WARNING: "Boundary"}[ev] || "Status") : "Status";
+  return {ROUTE_BLOCKED: "Detour", REROUTE_ESTIMATE: "Estimate", ARRIVAL: "Arrival", FAULT_CLEARED: "Cleared"}[m.ty]
+    || {NO_VALID_ROUTE: "No route", POSITION_UNRELIABLE: "Position", MISSION_REJECTED: "Rejected", STOP_NOT_CONFIRMED: "Stop fault"}[code] || "Fault";
+};
+const bump = el => { const k = el.querySelector(".pkg"); k.classList.remove("go"); void k.offsetWidth; k.classList.add("go"); };
+let lastOutSeq = -1;
+
+/* ---------- plain words for every step ---------- */
+const T1_PLAIN = {IDLE: "No mission yet", VALIDATING: "Checking the mission", READY: "Mission ready, not started", EXECUTING: "Mission is running",
+  REPLANNING: "Reviewing our detour", HOLD: "Mission on hold", FAULT: "Mission halted by a fault", COMPLETED: "Mission complete", CANCELLED: "Mission cancelled", REJECTED: "Mission rejected"};
+function friendly(m) {                         // what a frame is, without the field names
+  const ev = m.p.event, code = m.p.fault_code;
+  if (m.ty === "NAV_STATUS") return ev ? ({STOP_REQUESTED: "Stopping notice", STOP_CONFIRMED: "Stopped notice", ROUTE_BLOCKED: "Replanning notice", LINK_RESTORED: "Link outage report", BOUNDARY_WARNING: "Boundary warning"}[ev] || "Status update") : "Status update";
+  if (m.ty === "ROUTE_BLOCKED") return "Detour proposal";
+  if (m.ty === "REROUTE_ESTIMATE") return "Route distance estimate";
+  if (m.ty === "ARRIVAL") return "Arrival report";
+  if (m.ty === "FAULT_CLEARED") return "Fault cleared notice";
+  return {NO_VALID_ROUTE: "No-route report", POSITION_UNRELIABLE: "Position fault report", MISSION_REJECTED: "Mission rejection", STOP_NOT_CONFIRMED: "Stop fault report"}[code] || "Fault report";
+}
+const NAV_HEAD = {
+  update: "Team 1 changed the destination", on_route_blocked: "Route blocked. Stopping to replan.", on_reroute_approved: "Detour approved. Moving again.",
+  on_cancel: "Mission cancelled. Stopping safely.", on_hold: "Team 1 paused the mission. Stopping.", on_stop_confirmed: "Vehicle has stopped",
+  on_stop_timeout: "Vehicle did not confirm the stop", on_cancel_complete: "Mission closed", on_link_lost: "Link lost. Stopping safely.",
+  on_link_restored: "Link is back", on_resume: "Clear to move. Planning from here.", on_position_unreliable: "Position can't be trusted. Stopping.",
+  on_position_reliable: "Position is trusted again", on_update: "New destination. Replanning.", on_arrival: "Arrived at the destination",
+  on_arrival_confirmed: "Arrival reported to Team 1", send: "Message queued for Team 3"};
+function headline(s) {
+  const has = k => s.kinds.includes(k), all = s.texts.join(" ");
+  if (s.block) {
+    const fn = s.block.split(".").pop();
+    if (fn === "receive") return has("MISSION_REJECTED") ? "Navigation rejected the mission" : "Mission received from Team 1";
+    if (fn === "authorize") return {START: "Team 1 authorized the mission", HOLD: / to FAULT/.test(all) ? "Team 1 halted the mission (fault)" : "Team 1 has the mission on hold", RESUME: "Team 1 resumed the mission", REROUTE_APPROVED: "Team 1 approved the detour", CANCEL: "Team 1 cancelled the mission", CLOSE: "Team 1 closed the mission"}[(all.match(/command (\w+)/) || [])[1]] || "Team 1 changed state";
+    if (fn === "on_authorized") return /no valid route/.test(all) ? "No route to the destination" : "Authorized. Planning a route.";
+    if (fn === "plan_route") return has("NO_ROUTE") ? "A* found no permitted route" : "Route planned with A*";
+    if (fn === "monitor") return has("OBSTACLE_SEEN") ? "Obstacle spotted ahead" : "Close to the boundary. Warning sent.";
+    if (fn === "propose_detour") return has("DETOUR_PROPOSED") ? "Detour proposed to Team 1" : "No way through. Staying stopped.";
+    return NAV_HEAD[fn] || fn;
+  }
+  const e = s.ev, call = e.d.call || "";
+  if (e.k === "HAZARD") return e.x.split(/[.:]/)[0];
+  if (e.k === "LINK") return {DEGRADED: "The radio link starts dropping out", DOWN: "The radio link goes down", GOOD: "The radio link comes back"}[e.d.physical];
+  if (e.k === "GPS") return /6\.0/.test(e.x) ? "The position sensor starts drifting" : "The position sensor recovers";
+  if (e.k === "T1_REFUSED") return e.a === "TEAM3" ? "Team 1 refused our stop report" : "Team 1 refused: a fault is still open";
+  if (e.k === "DELIVERED") { const m = S.messages.find(x => x.seq === e.d.seq && x.d === e.i); return `Team 1 received our ${(m ? friendly(m) : "message").toLowerCase()}`; }
+  if (call.startsWith("receive_mission")) return (e.d.states || []).includes("REJECTED") ? "Team 1 rejected the mission" : "Operator sends a mission to Team 1";
+  if (call.startsWith("start")) return "Operator starts the mission";
+  if (call.startsWith("cancel")) return "Operator cancels the mission";
+  if (call.startsWith("reset")) return "Operator clears the old mission";
+  if (call.startsWith("resume")) return /DEF-01/.test(call) ? "Team 1 resumes on its own (workaround)" : "Operator resumes the mission";
+  if (call.startsWith("recover_from_fault")) return "Operator clears the fault";
+  if (call.startsWith("evaluate_reroute")) return (e.d.states || []).includes("EXECUTING") ? "Team 1 approves the detour: enough range" : "Team 1 turns the detour down";
+  if (call.startsWith("complete")) return "Team 1 completes the mission";
+  if (/POWER_STATUS/.test(call)) return "Team 4 reports its remaining range";
+  if (/FAULT_REPORT/.test(call)) return "Team 4 reports a critical fault";
+  if (/FAULT_CLEARED/.test(call)) return "Team 4's fault is cleared";
+  if (/PAYLOAD_STATUS/.test(call)) return "Team 5 confirms the delivery";
+  if (/connected=False/.test(call)) return "Team 3 tells Team 1 the link is down";
+  if (/connected=True/.test(call)) return "Team 3 tells Team 1 the link is back";
+  return e.x;
+}
+function subline(s) {
+  const cap = t => t.charAt(0).toUpperCase() + t.slice(1);
+  if (s.block) return esc([...new Set(s.texts.map((t, i) => cap(s.kinds[i] === "STATE" ? t.replace(/^[A-Z]+ to [A-Z]+: /, "") : t)))].slice(0, 2).join(" "));
+  const e = s.ev, states = e.d.states || [];
+  if (e.k === "T1_REFUSED") return "Team 1's code answered: " + esc((e.x.split("Team 1 refused: ")[1] || "").replace(/\.$/, "")) + (e.a === "TEAM3" ? ". Logged as DEF-02." : ".");
+  if (e.k === "DELIVERED") return `Team 1's mission is now ${states[states.length - 1]}.`;
+  if (e.d.call) return `Team 1 code: <span class="mono">${esc(e.d.call.replace(/\s+\[.*$/, ""))}</span>` + (states.length ? `, mission is now ${states[states.length - 1]}` : "");
+  if (e.k === "GPS") return esc(e.x.replace("Position source error heading to", "Its reported error is heading to"));
+  if (e.k === "LINK") return {DEGRADED: "Short dropouts, still under the 3 second limit.", DOWN: "No connection at all.", GOOD: "Team 3 can carry frames again."}[e.d.physical];
+  return esc(cap(e.x.split(/[.:] /).slice(1).join(". ")));
+}
+
+/* ---------- steps: what the presenter walks through ---------- */
+function buildSteps(sc) {
+  const list = [];
+  let lastRefused = -99;
+  for (const e of sc.events) {
+    if (e.m) continue;
+    if (e.b) {
+      let merged = null;
+      for (let j = list.length - 1; j >= 0 && list[j].i === e.i; j--) if (list[j].block === e.b) { merged = list[j]; break; }
+      if (merged) { merged.lines.push(e.l); merged.texts.push(e.x); merged.kinds.push(e.k); continue; }
+      list.push({i: e.i, t: e.t, actor: "TEAM2", block: e.b, lines: [e.l], texts: [e.x], kinds: [e.k]});
+    } else {
+      if (e.k === "DELIVERED" && !(e.d.states && e.d.states.length)) continue;
+      if (e.k === "T1_REFUSED" && e.a === "TEAM3") { if (e.i - lastRefused < 40) continue; lastRefused = e.i; }
+      list.push({i: e.i, t: e.t, actor: e.a, block: null, lines: [], texts: [e.x], kinds: [e.k], ev: e});
+    }
+  }
+  return list;
+}
+const lastBefore = (list, frame, key = "i") => { let lo = 0, hi = list.length - 1, ans = -1; while (lo <= hi) { const mid = (lo + hi) >> 1; if (list[mid][key] <= frame) { ans = mid; lo = mid + 1; } else hi = mid - 1; } return ans; };
+const fmtT = s => { const m = Math.floor(s / 60), r = Math.floor(s % 60); return `T+${String(m).padStart(2, "0")}:${String(r).padStart(2, "0")}`; };
+
+/* ---------- scenario loading ---------- */
+function loadScenario(key, keepPlaying) {
+  S = D.scenarios.find(s => s.key === key) || D.scenarios[0];
+  steps = buildSteps(S);
+  S.inEvents = S.events.filter(e => e.k === "T1_CALL" || (e.k === "T1_REFUSED" && e.a !== "TEAM3"));
+  S.readEvents = S.events.filter(e => ["MISSION_ACCEPTED", "MISSION_REJECTED", "TEAM1_COMMAND"].includes(e.k));
+  S.stateEvents = S.events.filter(e => e.k === "STATE");
+  S.missionEvents = S.events.filter(e => e.k === "MISSION_ACCEPTED");
+  S.clearEvents = S.events.filter(e => e.k === "ROUTE_CLEARED");
+  S.planned = S.routes.filter(r => r.kind === "planned"); S.active = S.routes.filter(r => r.kind === "active");
+  S.n = S.cols.x.length;
+  document.querySelectorAll("#scenarios button").forEach(b => b.setAttribute("aria-selected", b.dataset.key === S.key));
+  const bar = $("#scenarios"), sel = bar.querySelector('[aria-selected="true"]');   // on a phone the bar scrolls sideways: keep the chosen one in view
+  if (sel && bar.scrollWidth > bar.clientWidth) bar.scrollTo({left: sel.offsetLeft - bar.offsetLeft - (bar.clientWidth - sel.offsetWidth) / 2, behavior: "auto"});
+  const scrub = $("#scrub"); scrub.max = S.n - 1;
+  $("#marks").innerHTML = steps.map(s => `<i style="left:${(s.i / (S.n - 1) * 100).toFixed(2)}%;--c:${ACTOR_ON_LIGHT[s.actor]}"></i>`).join("");
+  renderAbout(); renderLog(); $("#log-title").textContent = `Step log (${steps.length} steps)`;
+  playing = !!keepPlaying; pos = 0; stepIdx = -1; packets = []; searchAnim = null; shownFrame = -1; callout = null; lastOutSeq = -1;
+  $("#intro-title").textContent = S.title; $("#intro-summary").textContent = S.summary;
+  const firstNav = steps.find(s => s.block);
+  seek(firstNav ? firstNav.i : 0, true);
+  updatePlayButton(); showIntro(!playing);
+}
+function renderAbout() {
+  const sc = S;
+  $("#about").innerHTML = `<h3>What to watch for</h3>
+    <ul style="margin-top:0">${sc.watch.map(w => `<li>${esc(w)}</li>`).join("")}</ul>
+    <div class="tags" style="margin-top:10px">${sc.reqs.map(r => `<span class="tag req">${r}</span>`).join("")}</div>
+    <div class="facts"><span><b>${sc.duration_s} s</b> simulated</span><span><b>${sc.distance_m} m</b> driven</span>
+    <span><b>${sc.accepted}</b> of ${sc.frames_queued} frames accepted by Team 1</span>${sc.refused ? `<span><b>${sc.refused}</b> refused</span>` : ""}</div>`;
+}
+function renderLog() {
+  $("#log").innerHTML = steps.map((s, i) => {
+    const [name, color] = ACTOR[s.actor];
+    return `<button data-step="${i}" style="--c:${ACTOR_ON_LIGHT[s.actor]}"><time>${fmtT(s.t).slice(2)}</time><span class="who">${name}</span><span class="what"><b>${esc(headline(s))}</b><br><span class="muted">${s.texts.map(esc).join("<br>")}</span></span></button>`;
+  }).join("");
+}
+
+/* ---------- showing one step ---------- */
+let callout = null;
+function showStep(idx, fire) {
+  stepIdx = idx;
+  const s = steps[idx];
+  document.querySelectorAll("#log button").forEach((b, i) => b.classList.toggle("now", i === idx));
+  if (!s) return;
+  const [name, color] = ACTOR[s.actor];
+  $("#now").style.setProperty("--actor", ACTOR_ON_LIGHT[s.actor]);
+  $("#now-ico").innerHTML = ICON[s.actor];
+  $("#now-who").textContent = s.actor === "TEAM2" ? "Navigation" : name;
+  $("#now-head").textContent = headline(s);
+  $("#now-sub").innerHTML = subline(s);
+  $("#now-count").textContent = `${idx + 1} / ${steps.length}`;
+  if (s.block) {
+    const b = D.blocks[s.block], improved = Object.keys(b.improved);
+    $("#code-name").textContent = s.block + "()";
+    $("#code-file").textContent = `${b.file.split("/").pop()}:${b.first_line}`;
+    $("#code-tags").innerHTML = `<span class="tag">${b.function} ${FN[b.function]}</span>` + b.reqs.slice(0, 2).map(r => `<span class="tag req">${r}</span>`).join("")
+      + (b.reqs.length > 2 ? `<span class="tag">+${b.reqs.length - 2}</span>` : "") + `<span class="tag added">Added in Sprint ${b.added}</span>`;
+    const why = $("#code-why"); why.hidden = !improved.length; why.open = false;
+    why.querySelector("summary").textContent = improved.map(n => `Improved in Sprint ${n}`).join(", ");
+    $("#code-notes").innerHTML = notesFor(b);
+    renderCode($("#code"), b.code, b.first_line, s.lines);
+    const card = $("#code-card");
+    card.classList.remove("fire");
+    if (fire) { void card.offsetWidth; card.classList.add("fire"); clearTimeout(fireTimer); fireTimer = setTimeout(() => card.classList.remove("fire"), 2600); }
+    if (fire && !reduceMotion && s.kinds.includes("ROUTE_PLANNED")) {
+      const r = S.planned[lastBefore(S.planned, s.i)]; if (r) searchAnim = {route: r, start: performance.now()};
+    }
+    if (fire) callout = {text: headline(s), frame: s.i, start: performance.now()};
+  }
+  if (fire && !reduceMotion && (s.kinds.includes("MISSION_ACCEPTED") || s.kinds.includes("TEAM1_COMMAND"))) { packets.push({up: true, start: performance.now()}); bump($("#pkg-in")); }
+}
+function syncCode(idx) {            // an outside event keeps the last navigation block on screen
+  if (idx < 0 || steps[idx].block) return;
+  for (let j = idx - 1; j >= 0; j--) if (steps[j].block) { showStep(j, false); return; }
+}
+function seek(frame, fire) {
+  pos = Math.max(0, Math.min(S.n - 1, frame));
+  let idx = -1; for (let i = 0; i < steps.length && steps[i].i <= pos; i++) idx = i;
+  syncCode(idx); showStep(idx, fire); renderFrame(true);
+}
+
+/* ---------- per-frame readouts ---------- */
+function renderFrame(force) {
+  const f = Math.floor(pos), c = S.cols, cfg = D.meta.config;
+  mapDirty = true;
+  if (f === shownFrame && !force) return;
+  shownFrame = f;
+  $("#scrub").value = f;
+  const nav = D.meta.nav_states[c.nav[f]], t1 = D.meta.team1_states[c.t1[f]], link = D.meta.links[c.link[f]];
+  const ns = $("#now-state"); ns.textContent = nav; ns.style.color = STATE_ON_LIGHT[nav]; ns.style.borderColor = STATE_ON_LIGHT[nav];
+  $("#hud-a").innerHTML = `<span><b>${fmtT(f * D.meta.dt)}</b> · ${c.v[f].toFixed(1)} m/s`
+    + (c.rem[f] > 0 ? ` · ${c.rem[f]} m to go` : "")
+    + (c.sigma[f] > 1 ? ` · <b style="color:${c.sigma[f] > cfg.POS_SIGMA_MAX_M ? "var(--bad)" : "inherit"}">position ±${c.sigma[f].toFixed(1)} m</b>` : "") + `</span>`;
+
+  // the package from Mission control: Team 1's mission state, with the call behind it in the drawer
+  const pin = $("#pkg-in"); pin.style.setProperty("--pc", T1_COLOR[t1]); $("#pkg-in-label").textContent = t1.charAt(0) + t1.slice(1).toLowerCase();
+  const call = S.inEvents[lastBefore(S.inEvents, f)], read = S.readEvents[lastBefore(S.readEvents, f)];
+  let html = `<h4>${T1_PLAIN[t1]}</h4>`;
+  if (call) {
+    const refused = call.k === "T1_REFUSED", states = (call.d.states || []).join(" → "), note = (call.d.call.match(/\[(.*)\]/) || [])[1];
+    html += `<span class="mono">${ACTOR[call.a][0]} called ${esc(call.d.call.replace(/\s+\[.*$/, ""))}`
+         + `${refused ? ' <span style="color:var(--bad)">refused by Team 1</span>' : states ? "  ⇒ " + esc(states) : ""}`
+         + `${note ? ` <span style="color:var(--warn)">${esc(note)}</span>` : ""}</span>`;
+  }
+  if (read) html += `<span class="mono">Navigation read: ${esc(read.x)}</span>`;
+  $("#drawer-in").innerHTML = html;
+
+  // the package for Comms: the newest frame Navigation queued
+  const pout = $("#pkg-out"); pout.dataset.link = link;
+  const m = S.messages[lastBefore(S.messages, f)];
+  if (m) {
+    const r = S.results[m.r], delivered = m.d != null && m.d <= f;
+    const state = delivered ? (r === "ACCEPTED" ? "ok" : "bad") : "held";
+    pout.dataset.state = state;
+    $("#pkg-out-label").textContent = SHORT(m);
+    $("#pkg-out-mark").textContent = state === "ok" ? "✓" : state === "bad" ? "✕" : (c.queue[f] > 1 ? `×${c.queue[f]}` : "");
+    pout.title = state === "held" ? `Open the package for Comms (${Math.max(1, c.queue[f])} waiting for the link)` : "Open the package for Comms";
+    const env = {mission_id: m.mid, source: "TEAM2", message_type: m.ty, payload: m.p, message_id: m.id, destination: "TEAM1", timestamp: m.ts, schema_version: "0.1-proposed"};
+    const show = k => `<span class="k">"${k}"</span>: <span class="s">${esc(JSON.stringify(env[k]).replace(/,"/g, ', "').replace(/":/g, '": '))}</span>`;
+    const status = state === "ok" ? `<span style="color:var(--ok)">Delivered. Team 1 accepted it.</span>` : state === "bad" ? `<span style="color:var(--bad)">Delivered. Team 1 refused it.</span>`
+      : r === "SUPERSEDED" ? `<span style="color:var(--warn)">Held, then replaced by a newer one.</span>` : `<span style="color:var(--warn)">Waiting in the outbox until the link returns.</span>`;
+    $("#drawer-out").innerHTML = `<h4>${friendly(m)}</h4>${m.n} bytes. ${status}<pre>{ ${[["message_type", "mission_id", "source", "destination"], ["payload"], ["message_id", "timestamp", "schema_version"]]
+      .map(group => group.map(show).join(", ")).join(",\n  ")} }</pre>`;
+    if (!m.rt && m.seq !== lastOutSeq && playing && !reduceMotion) bump(pout);
+    lastOutSeq = m.seq;
+  } else {
+    pout.dataset.state = "none"; $("#pkg-out-label").textContent = "Nothing yet"; $("#pkg-out-mark").textContent = ""; lastOutSeq = -1;
+    $("#drawer-out").innerHTML = `<h4>Nothing sent yet</h4>Status starts once Team 1 authorizes the mission.`;
+  }
+
+  // the command Navigation is giving Team 4 right now
+  const cmd = c.cmd[f];
+  $("#t4").innerHTML = `to Team 4: <b>${cmd === 1 ? `move ${c.cspd[f].toFixed(1)} m/s` : cmd === 2 ? (c.stopped[f] ? "stopped, confirmed" : "stop requested") : "no command"}</b>`;
+
+  if (playing && !reduceMotion) {            // an event frame carried by Team 3 becomes a dot on the map
+    const now = performance.now();
+    if (now - lastPacketAt > 110 && S.messages.some(m => m.d === f && !m.rt)) { packets.push({up: false, start: now}); lastPacketAt = now; }
+  }
+}
+
+/* ---------- map ---------- */
+const canvas = $("#map"), ctx = canvas.getContext("2d");
+let K = 1, CW = 600, CH = 400, DPR = 1, ground = null;
+function fitCanvas() {
+  const r = canvas.getBoundingClientRect();
+  if (!r.width) return;
+  DPR = Math.min(window.devicePixelRatio || 1, 2);
+  CW = r.width; CH = r.height; K = CW / 600;
+  canvas.width = Math.round(CW * DPR); canvas.height = Math.round(CH * DPR);
+  ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+  ground = null; mapDirty = true;
+}
+const X = x => x * K, Y = y => (400 - y) * K;
+const TAU = Math.PI * 2;
+function poly(c, points, close) { c.beginPath(); points.forEach((p, i) => i ? c.lineTo(X(p[0]), Y(p[1])) : c.moveTo(X(p[0]), Y(p[1]))); if (close) c.closePath(); }
+function shapePath(c, sh, grow = 0) {           // trace a box or a set of discs
+  c.beginPath();
+  if (sh[0] === "box") {
+    const [, cx, cy, len, wid, ang] = sh;
+    c.save(); c.translate(X(cx), Y(cy)); c.rotate(-ang * Math.PI / 180);
+    c.roundRect(-len * K / 2 - grow, -wid * K / 2 - grow, len * K + 2 * grow, wid * K + 2 * grow, 2.5 * K + grow); c.restore();
+  } else for (const [a, b, r] of sh[1]) { c.moveTo(X(a) + r * K + grow, Y(b)); c.arc(X(a), Y(b), r * K + grow, 0, TAU); }
+}
+function shapeCentre(sh) {
+  if (sh[0] === "box") return [sh[1], sh[2]];
+  const d = sh[1]; return [d.reduce((s, p) => s + p[0], 0) / d.length, d.reduce((s, p) => s + p[1], 0) / d.length];
+}
+function label(c, text, x, y, color = "#b9c5d8", size = 11, align = "center", weight = 500, italic = false) {
+  const px = Math.max(10, size * Math.min(1.35, Math.max(.9, K / 1.25)));
+  c.font = `${italic ? "italic " : ""}${weight} ${px}px "Public Sans","Helvetica Neue",Arial,sans-serif`;
+  c.textAlign = align; c.textBaseline = "middle"; c.lineJoin = "round";
+  let tx = X(x); const half = c.measureText(text).width / 2 + 5;      // keep a centred label inside the map on a narrow screen
+  if (align === "center" && CW > 2 * half) tx = Math.max(half, Math.min(CW - half, tx));
+  c.lineWidth = 3.5; c.strokeStyle = "rgba(9,13,21,.82)"; c.strokeText(text, tx, Y(y));
+  c.fillStyle = color; c.fillText(text, tx, Y(y));
+}
+const TEAM1_AT = [46, 328];
+function rand(seed) { let s = seed; return () => (s = (s * 16807) % 2147483647) / 2147483647; }
+
+/* The ground is drawn once per size: terrain, creek, crossings, buildings, trees, boundary. */
+function drawGround() {
+  const site = D.meta.site, g = document.createElement("canvas");
+  g.width = canvas.width; g.height = canvas.height;
+  const c = g.getContext("2d"); c.setTransform(DPR, 0, 0, DPR, 0, 0);
+  const creek = site.creek[1], half = site.creek[2];
+  const creekX = y => { const i = Math.max(0, Math.min(creek.length - 2, Math.floor((y + 10) / 10))); const t = (y - creek[i][1]) / 10; return creek[i][0] + (creek[i + 1][0] - creek[i][0]) * t; };
+  // soil
+  const soil = c.createLinearGradient(0, 0, CW, CH); soil.addColorStop(0, "#16212a"); soil.addColorStop(.55, "#141e26"); soil.addColorStop(1, "#172229");
+  c.fillStyle = soil; c.fillRect(0, 0, CW, CH);
+  for (const [x, y, r, a] of [[130, 300, 150, .05], [470, 130, 170, .045], [330, 60, 120, -.10], [250, 330, 110, -.08], [520, 320, 110, .04]]) {
+    const s = c.createRadialGradient(X(x), Y(y), 0, X(x), Y(y), r * K);
+    s.addColorStop(0, a > 0 ? `rgba(150,190,160,${a})` : `rgba(0,0,0,${-a})`); s.addColorStop(1, "rgba(0,0,0,0)");
+    c.fillStyle = s; c.fillRect(0, 0, CW, CH);
+  }
+  // contour lines of a gentle landform that dips toward the creek
+  const height = (x, y) => Math.sin(x / 70 + 1.3) * Math.cos(y / 55) + .6 * Math.sin((x + y) / 40) + .4 * Math.cos((x - 2 * y) / 63) - 1.3 * Math.exp(-Math.pow((x - creekX(y)) / 46, 2));
+  const step = 8, nx = 75, ny = 50, v = [];
+  for (let j = 0; j <= ny; j++) { v.push([]); for (let i = 0; i <= nx; i++) v[j].push(height(i * step, j * step)); }
+  c.lineWidth = 1; c.lineCap = "round";
+  for (let level = -2.2; level <= 1.8; level += .6) {
+    c.strokeStyle = `rgba(160,190,175,${Math.abs(Math.round(level * 10)) % 12 === 2 ? .11 : .06})`;
+    c.beginPath();
+    for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) {
+      const pts = [], corner = [[i, j], [i + 1, j], [i + 1, j + 1], [i, j + 1]];
+      for (let e = 0; e < 4; e++) {
+        const [ai, aj] = corner[e], [bi, bj] = corner[(e + 1) % 4], a = v[aj][ai], b = v[bj][bi];
+        if ((a < level) !== (b < level)) { const t = (level - a) / (b - a); pts.push([(ai + (bi - ai) * t) * step, (aj + (bj - aj) * t) * step]); }
+      }
+      for (let k = 0; k + 1 < pts.length; k += 2) { c.moveTo(X(pts[k][0]), Y(pts[k][1])); c.lineTo(X(pts[k + 1][0]), Y(pts[k + 1][1])); }
+    }
+    c.stroke();
+  }
+  // scattered grass
+  const rnd = rand(4217);
+  for (let n = 0; n < 200; n++) { const x = rnd() * 600, y = rnd() * 400, r = (.5 + rnd() * .9) * K; c.fillStyle = `rgba(140,185,150,${.05 + rnd() * .09})`; c.beginPath(); c.arc(X(x), Y(y), r, 0, TAU); c.fill(); }
+
+  // creek: bank, water, light on the water
+  c.lineJoin = "round"; c.lineCap = "round";
+  poly(c, creek); c.strokeStyle = "#20302c"; c.lineWidth = (half * 2 + 7) * K; c.stroke();
+  poly(c, creek); c.strokeStyle = "#17425c"; c.lineWidth = half * 2 * K; c.stroke();
+  poly(c, creek); c.strokeStyle = "rgba(70,150,190,.45)"; c.lineWidth = half * .9 * K; c.stroke();
+  poly(c, creek); c.strokeStyle = "rgba(170,220,240,.30)"; c.lineWidth = 1; c.setLineDash([2 * K, 9 * K]); c.stroke(); c.setLineDash([]);
+  // crossings
+  for (const cr of site.crossings) {
+    const [, cx, cy, len, wid] = cr.deck;
+    if (cr.name.includes("bridge")) {
+      c.fillStyle = "rgba(0,0,0,.35)"; c.fillRect(X(cx - len / 2) + 2, Y(cy + wid / 2) + 3, len * K, wid * K);
+      c.fillStyle = "#6a5f4e"; c.fillRect(X(cx - len / 2), Y(cy + wid / 2), len * K, wid * K);
+      c.strokeStyle = "rgba(30,24,16,.55)"; c.lineWidth = 1;
+      for (let x = cx - len / 2 + 3; x < cx + len / 2; x += 3) { c.beginPath(); c.moveTo(X(x), Y(cy + wid / 2)); c.lineTo(X(x), Y(cy - wid / 2)); c.stroke(); }
+      c.strokeStyle = "#b9a98c"; c.lineWidth = 1.6;
+      for (const s of [1, -1]) { c.beginPath(); c.moveTo(X(cx - len / 2), Y(cy + s * wid / 2)); c.lineTo(X(cx + len / 2), Y(cy + s * wid / 2)); c.stroke(); }
+    } else {
+      c.fillStyle = "rgba(120,185,205,.42)"; c.beginPath(); c.ellipse(X(cx), Y(cy), (half + 4) * K, wid / 2 * K, 0, 0, TAU); c.fill();
+      const r2 = rand(91);
+      for (let n = 0; n < 26; n++) { const x = cx - half - 3 + r2() * (half * 2 + 6), y = cy - wid / 2 + 1.5 + r2() * (wid - 3); c.fillStyle = `rgba(190,200,205,${.35 + r2() * .4})`; c.beginPath(); c.ellipse(X(x), Y(y), (1 + r2() * 1.4) * K, (.8 + r2()) * K, r2() * 3, 0, TAU); c.fill(); }
+    }
+  }
+  // buildings, tree stands, pond
+  for (const [name, sh] of site.obstacles) {
+    if (sh[0] === "box") {
+      const [, cx, cy, len, wid, ang] = sh;
+      c.save(); c.translate(3 * K, 4 * K); shapePath(c, sh); c.fillStyle = "rgba(0,0,0,.38)"; c.fill(); c.restore();
+      shapePath(c, sh, 3 * K); c.fillStyle = "rgba(60,70,80,.35)"; c.fill();              // gravel apron
+      shapePath(c, sh); c.fillStyle = "#2b364a"; c.fill(); c.strokeStyle = "#50617f"; c.lineWidth = 1.2; c.stroke();
+      c.save(); c.translate(X(cx), Y(cy)); c.rotate(-ang * Math.PI / 180);
+      c.fillStyle = "rgba(255,255,255,.045)"; c.fillRect(-len * K / 2, -wid * K / 2, len * K, wid * K / 2);
+      c.strokeStyle = "rgba(160,180,210,.35)"; c.beginPath(); c.moveTo(-len * K / 2 + 3, 0); c.lineTo(len * K / 2 - 3, 0); c.stroke(); c.restore();
+    } else if (name === "Pond") {
+      shapePath(c, sh, 3 * K); c.fillStyle = "#20302c"; c.fill();
+      shapePath(c, sh); c.fillStyle = "#17425c"; c.fill();
+      c.save(); shapePath(c, sh); c.clip(); for (const [a, b, r] of sh[1]) { c.beginPath(); c.arc(X(a - r * .15), Y(b + r * .15), r * .6 * K, 0, TAU); c.fillStyle = "rgba(70,150,190,.28)"; c.fill(); } c.restore();
+    } else {
+      const r3 = rand(name.length * 733 + 5);
+      for (const [a, b, r] of sh[1]) { c.beginPath(); c.arc(X(a) + 3 * K, Y(b) + 4 * K, r * K, 0, TAU); c.fillStyle = "rgba(0,0,0,.30)"; c.fill(); }
+      for (const [a, b, r] of sh[1]) {
+        c.beginPath(); c.arc(X(a), Y(b), r * K, 0, TAU); c.fillStyle = "#1c3a2b"; c.fill();
+        for (let n = 0; n < 5; n++) { const ang = r3() * TAU, d = r3() * r * .55, rr = r * (.3 + r3() * .3); c.beginPath(); c.arc(X(a + Math.cos(ang) * d), Y(b + Math.sin(ang) * d), rr * K, 0, TAU); c.fillStyle = `rgba(${50 + r3() * 25},${105 + r3() * 35},${75 + r3() * 20},.55)`; c.fill(); }
+      }
+    }
+  }
+  // everything outside the allowed area is dimmed
+  c.beginPath(); c.rect(0, 0, CW, CH); site.area.forEach((p, i) => i ? c.lineTo(X(p[0]), Y(p[1])) : c.moveTo(X(p[0]), Y(p[1]))); c.closePath();
+  c.fillStyle = "rgba(6,9,15,.66)"; c.fill("evenodd");
+  poly(c, site.area, true); c.strokeStyle = "rgba(190,205,230,.55)"; c.lineWidth = 1.3; c.setLineDash([8, 6]); c.stroke(); c.setLineDash([]);
+  // names
+  for (const cr of site.crossings) label(c, cr.name, cr.deck[1] + cr.deck[3] / 2 + 6, cr.deck[2] + 15, "#c9d4e4", 11, "left");
+  label(c, "creek", creekX(196) + 15, 196, "rgba(150,205,230,.7)", 10.5, "left", 400, true);
+  label(c, "Allowed area", 150, 37, "#7f8ea8", 10.5, "left", 400);
+  c.strokeStyle = "#aab7cc"; c.lineWidth = 1.3; c.beginPath(); c.moveTo(X(34), Y(36) - 4); c.lineTo(X(34), Y(36)); c.lineTo(X(134), Y(36)); c.lineTo(X(134), Y(36) - 4); c.stroke();
+  label(c, "100 m", 84, 44, "#aab7cc", 10, "center", 400);
+  return g;
+}
+
+function routePath(pts) {                      // the route with its corners eased, as the vehicle drives it
+  ctx.beginPath(); ctx.moveTo(X(pts[0][0]), Y(pts[0][1]));
+  for (let i = 1; i < pts.length - 1; i++) {
+    const a = pts[i - 1], b = pts[i], d = pts[i + 1];
+    const l1 = Math.hypot(b[0] - a[0], b[1] - a[1]), l2 = Math.hypot(d[0] - b[0], d[1] - b[1]);
+    const cos = ((a[0] - b[0]) * (d[0] - b[0]) + (a[1] - b[1]) * (d[1] - b[1])) / (l1 * l2 || 1);
+    const tangent = Math.min(14, l1 * .45, l2 * .45), radius = tangent * Math.tan(Math.acos(Math.max(-1, Math.min(1, cos))) / 2);
+    if (radius > .5 && isFinite(radius)) ctx.arcTo(X(b[0]), Y(b[1]), X(d[0]), Y(d[1]), radius * K); else ctx.lineTo(X(b[0]), Y(b[1]));
+  }
+  const z = pts[pts.length - 1]; ctx.lineTo(X(z[0]), Y(z[1]));
+}
+
+function drawMap(now) {
+  const site = D.meta.site, c = S.cols, f = Math.floor(pos), frac = pos - f, g = Math.min(f + 1, S.n - 1), cfg = D.meta.config;
+  const vx = c.x[f] + (c.x[g] - c.x[f]) * frac, vy = c.y[f] + (c.y[g] - c.y[f]) * frac;
+  const dh = ((c.hdg[g] - c.hdg[f] + 540) % 360) - 180, vh = c.hdg[f] + dh * frac;
+  const nav = D.meta.nav_states[c.nav[f]], link = D.meta.links[c.link[f]];
+  if (!ground) ground = drawGround();
+  ctx.clearRect(0, 0, CW, CH); ctx.drawImage(ground, 0, 0, CW, CH);
+
+  // hazards: in the world from frame z.i, known to Navigation from z.known
+  for (const z of S.hazards) {
+    if (z.i > f) continue;
+    const known = z.known != null && z.known <= f, [hx, hy] = shapeCentre(z.shape);
+    ctx.save(); shapePath(ctx, z.shape); ctx.clip();
+    ctx.fillStyle = known ? "rgba(255,107,94,.34)" : "rgba(255,107,94,.12)"; ctx.fillRect(0, 0, CW, CH);
+    ctx.strokeStyle = known ? "rgba(255,150,140,.85)" : "rgba(255,107,94,.40)"; ctx.lineWidth = 1.4;
+    for (let d = -CH; d < CW; d += 7) { ctx.beginPath(); ctx.moveTo(d, CH); ctx.lineTo(d + CH, 0); ctx.stroke(); }
+    ctx.restore();
+    shapePath(ctx, z.shape); ctx.lineWidth = 1.6; ctx.strokeStyle = "#ff6b5e"; if (!known) ctx.setLineDash([4, 4]); ctx.stroke(); ctx.setLineDash([]);
+    ctx.beginPath(); ctx.moveTo(X(hx), Y(hy) - 8); ctx.lineTo(X(hx) + 8, Y(hy) + 6); ctx.lineTo(X(hx) - 8, Y(hy) + 6); ctx.closePath();
+    ctx.fillStyle = "#ff6b5e"; ctx.fill(); ctx.fillStyle = "#1a0d0b"; ctx.fillRect(X(hx) - .9, Y(hy) - 3.5, 1.8, 5.5); ctx.fillRect(X(hx) - .9, Y(hy) + 3, 1.8, 1.8);
+    const drop = (z.shape[0] === "box" ? z.shape[4] / 2 : z.shape[1][0][2]) + 9;
+    label(ctx, z.name + (known ? "" : " (not seen yet)"), hx, hy - drop, "#ffb0a8", 11);
+  }
+  // A* search front, briefly, when a route has just been planned
+  if (searchAnim) {
+    const age = now - searchAnim.start, cells = searchAnim.route.opened, cell = cfg.CELL_M;
+    if (age > 1900) searchAnim = null;
+    else {
+      const upto = Math.max(0, Math.min(cells.length, Math.floor(cells.length * age / 1000)));
+      ctx.fillStyle = `rgba(110,168,255,${age < 1200 ? .26 : .26 * (1 - (age - 1200) / 700)})`;
+      const size = Math.max(1, Math.sqrt(searchAnim.route.expanded / cells.length)) * cell * K * .5;
+      for (let i = 0; i < upto; i++) { ctx.beginPath(); ctx.arc(X(cells[i][0] * cell + cell / 2), Y(cells[i][1] * cell + cell / 2), size, 0, TAU); ctx.fill(); }
+      mapDirty = true;
+    }
+  }
+  // routes
+  const ai = lastBefore(S.active, f), pi = lastBefore(S.planned, f), ci = lastBefore(S.clearEvents, f);
+  let active = ai >= 0 ? S.active[ai] : null; const planned = pi >= 0 ? S.planned[pi] : null;
+  if (active && ci >= 0 && S.clearEvents[ci].i >= active.i) active = null;
+  const pending = planned && (!active || planned.i > active.i) && !(ci >= 0 && S.clearEvents[ci].i >= planned.i) ? planned : null;
+  ctx.lineJoin = "round"; ctx.lineCap = "round";
+  const drawRoute = (r, color, width, dash, glow) => {
+    if (glow) { routePath(r.waypoints); ctx.strokeStyle = "rgba(246,196,69,.16)"; ctx.lineWidth = width + 7; ctx.stroke(); }
+    routePath(r.waypoints); ctx.strokeStyle = color; ctx.lineWidth = width; ctx.setLineDash(dash || []); ctx.stroke(); ctx.setLineDash([]);
+  };
+  if (active) drawRoute(active, pending ? "rgba(246,196,69,.30)" : "#f6c445", pending ? 1.8 : 2.4, pending ? [2, 7] : null, !pending);
+  if (pending) drawRoute(pending, "#f6c445", 2.2, [9, 7], false);
+  // where the vehicle has been: two faint wheel tracks
+  for (const side of [-1, 1]) {
+    ctx.beginPath();
+    for (let i = 0; i <= f; i += 2) { const a = (c.hdg[i] + 90) * Math.PI / 180, px = X(c.x[i]) + Math.cos(a) * side * 3.2, py = Y(c.y[i]) - Math.sin(a) * side * 3.2; i ? ctx.lineTo(px, py) : ctx.moveTo(px, py); }
+    ctx.strokeStyle = "rgba(225,232,242,.30)"; ctx.lineWidth = 1.1; ctx.stroke();
+  }
+  // sites
+  const mis = S.missionEvents[lastBefore(S.missionEvents, f)], dest = mis ? mis.d.tasking.destination : null;
+  ctx.beginPath(); ctx.roundRect(X(site.start[0]) - 9, Y(site.start[1]) - 9, 18, 18, 4); ctx.fillStyle = "rgba(170,183,204,.10)"; ctx.fill(); ctx.strokeStyle = "#aab7cc"; ctx.lineWidth = 1.2; ctx.setLineDash([3, 3]); ctx.stroke(); ctx.setLineDash([]);
+  label(ctx, "Forward base", site.start[0], site.start[1] - 19, "#c9d4e4", 11);
+  for (const [name, p] of Object.entries(site.sites)) {
+    const on = name === dest && (active || pending || nav !== "IDLE"), col = on ? "#f6c445" : "#aab7cc";
+    ctx.beginPath(); ctx.arc(X(p[0]), Y(p[1]), cfg.ARRIVAL_TOL_M * K, 0, TAU); ctx.fillStyle = on ? "rgba(246,196,69,.16)" : "rgba(170,183,204,.08)"; ctx.fill(); ctx.strokeStyle = col; ctx.lineWidth = 1.2; ctx.stroke();
+    ctx.beginPath(); ctx.arc(X(p[0]), Y(p[1]), 2.4, 0, TAU); ctx.fillStyle = col; ctx.fill();
+    if (p[0] > 545) label(ctx, name, 596, p[1] + 16, col, 11.5, "right"); else label(ctx, name, p[0], p[1] - 16, col, 11.5);
+  }
+  // Team 1 mission control and the Team 3 link
+  const tx = X(TEAM1_AT[0]), ty = Y(TEAM1_AT[1]);
+  ctx.beginPath(); ctx.moveTo(tx, ty); ctx.lineTo(X(vx), Y(vy));
+  ctx.strokeStyle = link === "GOOD" ? "rgba(63,208,180,.20)" : link === "DEGRADED" ? "rgba(255,146,72,.50)" : "rgba(255,107,94,.50)";
+  ctx.lineWidth = 1; ctx.setLineDash(link === "GOOD" ? [1, 5] : link === "DEGRADED" ? [6, 6] : [2, 9]); ctx.stroke(); ctx.setLineDash([]);
+  if (link === "LOST") { const mx = (tx + X(vx)) / 2, my = (ty + Y(vy)) / 2; ctx.strokeStyle = "#ff6b5e"; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(mx - 5, my - 5); ctx.lineTo(mx + 5, my + 5); ctx.moveTo(mx + 5, my - 5); ctx.lineTo(mx - 5, my + 5); ctx.stroke(); }
+  ctx.beginPath(); ctx.arc(tx, ty, 4.5, 0, TAU); ctx.fillStyle = "#6ea8ff"; ctx.fill();
+  ctx.beginPath(); ctx.arc(tx, ty, 9, 0, TAU); ctx.strokeStyle = "rgba(110,168,255,.45)"; ctx.lineWidth = 1; ctx.stroke();
+  label(ctx, "Team 1", TEAM1_AT[0] + 13, TEAM1_AT[1], "#8fbaff", 11, "left");
+  packets = packets.filter(p => now - p.start < 520);
+  for (const p of packets) {
+    const t = Math.max(0, Math.min(1, (now - p.start) / 520)), u = p.up ? t : 1 - t;
+    ctx.beginPath(); ctx.arc(X(vx) + (tx - X(vx)) * (1 - u), Y(vy) + (ty - Y(vy)) * (1 - u), 2.6, 0, TAU);
+    ctx.fillStyle = p.up ? "#6ea8ff" : "#3fd0b4"; ctx.fill(); mapDirty = true;
+  }
+  // vehicle: sensor range, position uncertainty, rover
+  const color = STATE_COLOR[nav], px = X(vx), py = Y(vy);
+  const sense = ctx.createRadialGradient(px, py, 0, px, py, cfg.SENSOR_RANGE_M * K);
+  sense.addColorStop(0, "rgba(231,237,246,.07)"); sense.addColorStop(1, "rgba(231,237,246,0)");
+  ctx.beginPath(); ctx.arc(px, py, cfg.SENSOR_RANGE_M * K, 0, TAU); ctx.fillStyle = sense; ctx.fill();
+  ctx.strokeStyle = "rgba(231,237,246,.14)"; ctx.lineWidth = 1; ctx.setLineDash([2, 5]); ctx.stroke(); ctx.setLineDash([]);
+  const sig = c.sigma[f];
+  if (sig > 1) { ctx.beginPath(); ctx.arc(px, py, sig * 2 * K, 0, TAU); ctx.fillStyle = sig > cfg.POS_SIGMA_MAX_M ? "rgba(255,107,94,.20)" : "rgba(231,237,246,.08)"; ctx.fill(); ctx.strokeStyle = sig > cfg.POS_SIGMA_MAX_M ? "#ff6b5e" : "rgba(231,237,246,.3)"; ctx.stroke(); }
+  if (c.queue[f] > 1) label(ctx, `${c.queue[f]} frames held`, vx, vy - 20, "#ffb27d", 11);
+  if (callout && now - callout.start < 900 && !reduceMotion) {
+    const t = Math.max(0, (now - callout.start) / 900);
+    ctx.beginPath(); ctx.arc(px, py, 12 + 44 * t, 0, TAU); ctx.strokeStyle = color; ctx.globalAlpha = .7 * (1 - t); ctx.lineWidth = 2.5; ctx.stroke(); ctx.globalAlpha = 1; mapDirty = true;
+  }
+  if (callout && (callout.frame === f || now - callout.start < 2600)) {
+    ctx.font = `600 ${Math.max(12, 12.5 * Math.min(1.25, K))}px "Public Sans","Helvetica Neue",Arial,sans-serif`;
+    const w = ctx.measureText(callout.text).width + 22, hgt = 28, above = py > 70;
+    const bx = Math.max(6, Math.min(CW - w - 6, px - w / 2)), by = above ? py - 26 - hgt : py + 26;
+    ctx.beginPath(); ctx.moveTo(px, above ? py - 13 : py + 13); ctx.lineTo(px, above ? by + hgt : by); ctx.strokeStyle = color; ctx.lineWidth = 1.5; ctx.stroke();
+    ctx.beginPath(); ctx.roundRect(bx, by, w, hgt, 5); ctx.fillStyle = "rgba(4,20,46,.94)"; ctx.fill(); ctx.strokeStyle = color; ctx.lineWidth = 1.5; ctx.stroke();
+    ctx.fillStyle = "#f3f7fd"; ctx.textAlign = "left"; ctx.textBaseline = "middle"; ctx.fillText(callout.text, bx + 11, by + hgt / 2 + .5);
+    if (callout.frame !== f) mapDirty = true;
+  }
+  const u = Math.max(1.15, Math.min(1.6, K));
+  ctx.save(); ctx.translate(px, py); ctx.rotate(-vh * Math.PI / 180); ctx.scale(u, u);
+  ctx.beginPath(); ctx.ellipse(1.5, 2.5, 12, 8, 0, 0, TAU); ctx.fillStyle = "rgba(0,0,0,.35)"; ctx.fill();
+  ctx.fillStyle = "#11161f"; for (const wx of [-7, 0, 7]) for (const wy of [-7.6, 4.6]) { ctx.beginPath(); ctx.roundRect(wx - 2.6, wy, 5.2, 3, 1.2); ctx.fill(); }
+  ctx.shadowColor = color; ctx.shadowBlur = 14;
+  ctx.beginPath(); ctx.roundRect(-10, -5.2, 20, 10.4, 3); ctx.fillStyle = "#dfe6f0"; ctx.fill(); ctx.shadowBlur = 0;
+  ctx.beginPath(); ctx.roundRect(3.5, -3.6, 4.6, 7.2, 1.4); ctx.fillStyle = "#2b3850"; ctx.fill();           // sensor mast at the front
+  ctx.beginPath(); ctx.roundRect(-8, -3.4, 9.5, 6.8, 1.6); ctx.fillStyle = color; ctx.fill();               // payload bed shows the state
+  ctx.restore();
+}
+
+/* ---------- the algorithm card shown before each run ---------- */
+function fillIntro() {
+  const cfg = D.meta.config, name = {astar: "A* search", dijkstra: "Dijkstra", greedy: "Greedy best-first"}[cfg.PLANNER];
+  const ratio = D.trade.planner.map(cs => cs.rows.find(r => r.algorithm === "dijkstra").cells / cs.rows.find(r => r.algorithm === "astar").cells);
+  $("#intro-algo").textContent = `${name} + pure pursuit`;
+  $("#intro-list").innerHTML = [
+    ["Plan", `${name} on a ${cfg.CELL_M} m grid finds the shortest permitted route (${Math.min(...ratio).toFixed(1)} to ${Math.max(...ratio).toFixed(1)} times fewer cells searched than Dijkstra).`],
+    ["Follow", `Pure pursuit steers along it, up to ${cfg.CRUISE_MPS} m/s.`],
+    ["React", `If the route is blocked: stop, then plan again.`],
+  ].map(([k, v]) => `<li><b>${k}</b><span>${v}</span></li>`).join("");
+  $("#algo-chip").textContent = `${name.replace(" search", "")} + pure pursuit`;
+}
+const showIntro = on => { $("#intro").hidden = !on; };
+
+/* ---------- playback ---------- */
+function updatePlayButton() { $("#play").textContent = playing ? "Pause" : pos >= S.n - 1 ? "Replay" : "Play"; }
+function frame(ts) {
+  const dtReal = Math.min(.1, (ts - lastTs) / 1000 || 0); lastTs = ts;
+  if (playing && ts >= holdUntil) {
+    let target = pos + dtReal * Number($("#speed").value) / D.meta.dt;
+    const nxt = steps[stepIdx + 1];
+    if (nxt && nxt.i <= target) {
+      pos = nxt.i; showStep(stepIdx + 1, true);
+      if ($("#hold").checked) holdUntil = ts + (nxt.block ? 1500 : 950);
+    } else pos = target;
+    if (pos >= S.n - 1) { pos = S.n - 1; playing = false; updatePlayButton(); }
+    renderFrame();
+  }
+  if (mapDirty || playing || packets.length || searchAnim) { mapDirty = false; drawMap(performance.now()); }
+  requestAnimationFrame(frame);
+}
+function stepTo(idx) { if (idx < 0 || idx >= steps.length) return; showIntro(false); playing = false; holdUntil = 0; pos = steps[idx].i; syncCode(idx); showStep(idx, true); renderFrame(true); updatePlayButton(); }
+
+/* ---------- sprints view ---------- */
+function blockDetails(name, why) {
+  const b = D.blocks[name], d = h("details", "blk");
+  d.innerHTML = `<summary><h4>${name}()</h4>${tagsFor(b, false)}${why ? `<span class="why">${esc(why)}</span>` : ""}</summary><div class="code"></div>`;
+  d.addEventListener("toggle", () => { if (d.open && !d.dataset.done) { renderCode(d.querySelector(".code"), b.code, b.first_line, []); d.dataset.done = 1; } });
+  return d;
+}
+function snippetDetails(sn, open) {
+  const d = h("details", "blk"); d.open = !!open;
+  d.innerHTML = `<summary><h4>${esc(sn.title)}</h4><span class="tag file">${esc(sn.file)}</span></summary><div class="code"></div>`;
+  const draw = () => { if (!d.dataset.done) { renderCode(d.querySelector(".code"), sn.code, 1, []); d.dataset.done = 1; } };
+  d.addEventListener("toggle", () => d.open && draw()); if (open) draw();
+  return d;
+}
+function tradeTables() {
+  const wrap = h("div");
+  for (const cs of D.trade.planner) {
+    wrap.append(h("div", "sub", `Planner trade: ${esc(cs.case)}`));
+    wrap.append(h("div", "tablewrap", `<table><thead><tr><th>Planner</th><th class="num">Grid path</th><th class="num">Over best</th><th class="num">Smoothed route</th><th class="num">Cells searched</th><th class="num">Time</th><th></th></tr></thead><tbody>${
+      cs.rows.map(r => `<tr><td>${{astar: "A*", dijkstra: "Dijkstra", greedy: "Greedy best-first"}[r.algorithm]}</td><td class="num">${r.grid_path_m} m</td><td class="num">${r.extra_m} m</td><td class="num">${r.length_m} m</td><td class="num">${r.cells.toLocaleString()}</td><td class="num">${r.ms} ms</td><td>${r.algorithm === "astar" ? '<span class="st pick">Selected</span>' : ""}</td></tr>`).join("")}</tbody></table>`));
+  }
+  wrap.append(h("div", "sub", "Grid cell size trade: A*, base to Alpha"));
+  wrap.append(h("div", "tablewrap", `<table><thead><tr><th>Cell</th><th class="num">Grid cells</th><th class="num">Map build</th><th class="num">Route</th><th class="num">Cells searched</th><th class="num">Plan time</th><th class="num">Free cells across bridge</th><th></th></tr></thead><tbody>${
+    D.trade.cell_size.map(r => `<tr><td>${r.cell_m} m</td><td class="num">${r.grid_cells.toLocaleString()}</td><td class="num">${r.build_ms} ms</td><td class="num">${r.length_m} m</td><td class="num">${r.cells.toLocaleString()}</td><td class="num">${r.ms} ms</td><td class="num">${r.bridge_free_cells}</td><td>${r.cell_m === 2 ? '<span class="st pick">Selected</span>' : ""}</td></tr>`).join("")}</tbody></table>`));
+  return wrap;
+}
+const openItemsTable = () => h("div", "tablewrap", `<table><thead><tr><th>ID</th><th>Owner</th><th>Finding</th><th>What we do now</th></tr></thead><tbody>${
+  D.open_items.map(o => `<tr><td><span class="st ${o[0].startsWith("DEF") ? "fail" : "open"}">${o[0]}</span></td><td>${esc(o[1])}</td><td>${esc(o[2])}</td><td class="muted">${esc(o[3])}</td></tr>`).join("")}</tbody></table>`);
+function renderSprints() {
+  const root = $("#view-sprints"); root.innerHTML = "";
+  for (const sp of D.sprints) {
+    const sec = h("section", "sprint");
+    sec.append(h("div", "num", `${sp.label ? "F" : "S" + sp.n}<small>${sp.label || "Sprint " + sp.n}</small>`));
+    const body = h("div");
+    body.append(h("h2", null, esc(sp.name)), h("p", "out", "Handbook outcome: " + esc(sp.outcome)), h("p", "did", esc(sp.did)));
+    sp.snippets.forEach((sn, i) => body.append(snippetDetails(sn, i === 0 && sp.n < 4)));
+    const added = Object.keys(D.blocks).filter(n => D.blocks[n].added === sp.n);
+    const improved = Object.keys(D.blocks).filter(n => D.blocks[n].improved[sp.n]);
+    if (added.length) { body.append(h("div", "sub", `Code blocks added in this sprint (${added.length})`)); added.forEach(n => body.append(blockDetails(n, D.blocks[n].doc))); }
+    if (improved.length) { body.append(h("div", "sub", `Code blocks improved in this sprint (${improved.length})`)); improved.forEach(n => body.append(blockDetails(n, D.blocks[n].improved[sp.n]))); }
+    if (sp.show === "trade") body.append(tradeTables());
+    if (sp.show === "tests") {
+      const t = D.tests;
+      body.append(h("div", "sub", "Verification run"), h("p", "did", `<b>${t.passed} of ${t.ran}</b> tests passed on ${esc(t.when)} (Python ${esc(t.python)}, ${t.seconds} s). Team 1's own ${D.meta.team1_tests} tests still pass beside our package. The full list is under Master code &amp; evidence.`));
+      body.append(h("div", "sub", "Defects and gaps found by integration"), openItemsTable());
+    }
+    if (sp.show === "ironhawk") {
+      const ih = D.scenarios.find(s => s.key === "ironhawk");
+      body.append(h("div", "sub", "Result"), h("p", "did", `${ih.duration_s} s simulated, ${ih.distance_m} m driven, ${ih.frames_queued} frames queued, ${ih.accepted} accepted by Team 1, ${ih.refused} refused (DEF-02), ${ih.violations} cycles on forbidden ground. Team 1 mission path: <span class="mono" style="font-size:12px">${ih.team1_history.join(" › ")}</span>`));
+      const btn = h("button", "linkbtn", "Run IRON HAWK in the simulation"); btn.onclick = () => { location.hash = "simulation"; setView("simulation"); loadScenario("ironhawk"); window.scrollTo(0, 0); };
+      body.append(btn);
+    }
+    if (sp.show === "lessons") {
+      body.append(h("div", "sub", "Lessons learned"), h("ul", "did", D.lessons.map(l => `<li>${esc(l)}</li>`).join("")));
+      const btn = h("button", "linkbtn", "Open the master code and evidence"); btn.onclick = () => { location.hash = "master"; setView("master"); window.scrollTo(0, 0); };
+      body.append(btn);
+    }
+    sec.append(body); root.append(sec);
+  }
+}
+
+/* ---------- master code and evidence ---------- */
+function renderMaster() {
+  const root = $("#view-master"), t = D.tests; root.innerHTML = "";
+  const passReq = D.rtm.filter(r => r.status === "PASS").length;
+  root.append(h("div", "tiles", [
+    [`${t.passed}/${t.ran}`, "verification tests passed"], [`${passReq}/${D.rtm.length}`, "requirements traced to a passing test"],
+    [D.scenarios.length, "scenarios run against Team 1's code"], [D.meta.code_lines.toLocaleString(), "lines in the navigation package"],
+    [Object.keys(D.blocks).length, "traced code blocks"], [`${D.meta.team1_tests}/${D.meta.team1_tests}`, "Team 1 tests still passing"]]
+    .map(([b, s]) => `<div class="tile"><b>${b}</b><span>${s}</span></div>`).join("")));
+  const nav = h("div", "subnav"); root.append(nav);
+  const section = (id, title, intro) => { const s = h("section", "sec"); s.id = "m-" + id; s.innerHTML = `<h2>${title}</h2>${intro ? `<p>${intro}</p>` : ""}`; root.append(s);
+    const b = h("button", null, title); b.onclick = () => s.scrollIntoView({behavior: reduceMotion ? "auto" : "smooth", block: "start"}); nav.append(b); return s; };
+
+  const code = section("code", "Master code", `The package as it stands. Built ${esc(D.meta.built)}. Team 1's project is imported unmodified from the folder beside it.`);
+  const files = h("div", "files"), list = h("nav"), view = h("div", "code"); view.tabIndex = 0; files.append(list, view); code.append(files);
+  D.files.forEach((f, i) => { const b = h("button", null, `${esc(f.path)}<small>${f.code.split("\n").length}</small>`); b.setAttribute("aria-selected", i === 1);
+    b.onclick = () => { list.querySelectorAll("button").forEach(x => x.setAttribute("aria-selected", x === b)); renderCode(view, f.code, 1, []); }; list.append(b); });
+  renderCode(view, D.files[1].code, 1, []);
+
+  const tests = section("tests", "Verification", `Run ${esc(t.when)} with <span class="mono">python -m unittest discover -s tests -v</span>. Every test drives the real code; scenario tests run against Team 1's MissionManager.`);
+  tests.append(h("div", "tablewrap", `<table><thead><tr><th>Result</th><th>Requirement</th><th>Check</th><th>Group</th><th class="num">Time</th></tr></thead><tbody>${
+    t.rows.slice().sort((a, b) => a.req.localeCompare(b.req)).map(r => `<tr><td><span class="st ${r.status === "PASS" ? "pass" : "fail"}">${r.status}</span></td><td class="mono">${r.req}</td><td>${esc(r.doc)}<div class="mono muted">${r.name}</div></td><td class="muted">${esc(r.group)}</td><td class="num">${r.ms} ms</td></tr>`).join("")}</tbody></table>`));
+
+  const rtm = section("rtm", "Traceability matrix", "Generated from the requirement tags on each code block and from the test names. Source: T1 confirmed by Team 1, T2 Team 2 proposal, T3 agreed with Team 3.");
+  rtm.append(h("div", "tablewrap", `<table><thead><tr><th>Requirement</th><th>Source</th><th>Function</th><th>Code blocks</th><th>Verification</th><th>Result</th></tr></thead><tbody>${
+    D.rtm.map(r => `<tr><td><b class="mono">${r.req}</b><div>${esc(r.text)}</div></td><td>${r.source}</td><td>${r.functions.join(" ")}</td><td class="mono">${r.blocks.map(b => b + "()").join("<br>") || "config"}</td><td class="mono">${r.tests.join("<br>")}</td><td><span class="st ${r.status === "PASS" ? "pass" : "fail"}">${r.status}</span></td></tr>`).join("")}</tbody></table>`));
+
+  section("trade", "Trade studies", "Run on the site map by trade_study.py. A* and Dijkstra find the same shortest grid path; A* searches 4 to 7 times fewer cells. Greedy searches the fewest cells but gives up the shortest-path guarantee. Times vary a little from run to run; path lengths and cell counts do not.").append(tradeTables());
+
+  const dec = section("decisions", "Design decisions", "Made in this build where Sprint 2 left a value proposed or TBD.");
+  dec.append(h("div", "tablewrap", `<table><thead><tr><th>Topic</th><th>Decision</th><th>Why</th></tr></thead><tbody>${D.decisions.map(d => `<tr><td><b>${esc(d[0])}</b></td><td>${esc(d[1])}</td><td class="muted">${esc(d[2])}</td></tr>`).join("")}</tbody></table>`));
+
+  const chg = section("changes", "Changes to the Sprint 2 baseline", "Each change names the requirement, what it said, what it says now and why.");
+  chg.append(h("div", "tablewrap", `<table><thead><tr><th>Requirement</th><th>Was</th><th>Now</th><th>Reason</th></tr></thead><tbody>${D.changes.map(c => `<tr><td class="mono">${esc(c[0])}</td><td class="was">${esc(c[1])}</td><td>${esc(c[2])}</td><td class="muted">${esc(c[3])}</td></tr>`).join("")}</tbody></table>`));
+
+  section("open", "Open items and defects", "Found by running against Team 1's code. None is hidden by the simulation: each shows in the step log when it happens.").append(openItemsTable());
+}
+
+/* ---------- views ---------- */
+function setView(name) {
+  if (!["simulation", "sprints", "master"].includes(name)) name = "simulation";
+  for (const v of ["simulation", "sprints", "master"]) $("#view-" + v).hidden = v !== name;
+  document.querySelectorAll(".tabs button").forEach(b => b.setAttribute("aria-selected", b.dataset.view === name));
+  if (name === "simulation") requestAnimationFrame(fitCanvas);
+}
+
+async function start() {
+  const inline = document.getElementById("aegis-data");
+  try { D = inline ? JSON.parse(inline.textContent) : await (await fetch("data.json")).json(); }
+  catch (err) { $("#loading").textContent = "The recorded runs (data.json) could not be loaded. Open this page from its published link, or use the offline copy."; return; }
+  $("#loading").hidden = true;
+  $("#scenarios").innerHTML = D.scenarios.map((s, i) => `<button role="tab" data-key="${s.key}" aria-selected="false"><i>${i + 1}</i>${esc(s.title)}</button>`).join("");
+  $("#foot").innerHTML = `Simulation only. Team 1's MissionManager is their real, unmodified code; Teams 3, 4 and 5 are Team 2 stand-ins. Thresholds marked proposed are not cross-team approved. Scenario, test and trade-study results come from the run built ${esc(D.meta.built)}.`;
+  renderSprints(); renderMaster(); fillIntro();
+  document.querySelectorAll("[data-ico]").forEach(el => { el.outerHTML = el.classList.contains("ico") ? `<span class="ico">${ICON[el.dataset.ico]}</span>` : ICON[el.dataset.ico]; });
+  for (const side of ["in", "out"]) $("#pkg-" + side).onclick = e => {
+    const btn = e.currentTarget, open = btn.getAttribute("aria-expanded") !== "true";
+    btn.setAttribute("aria-expanded", open); $("#drawer-" + side).hidden = !open;
+  };
+  setView((location.hash || "#simulation").slice(1));
+  fitCanvas(); loadScenario("nominal");
+
+  $("#scenarios").addEventListener("click", e => { const b = e.target.closest("button"); if (b) loadScenario(b.dataset.key); });
+  document.querySelector(".tabs").addEventListener("click", e => { const b = e.target.closest("button"); if (b) { location.hash = b.dataset.view; setView(b.dataset.view); } });
+  addEventListener("hashchange", () => setView(location.hash.slice(1)));
+  $("#play").onclick = () => { showIntro(false); if (pos >= S.n - 1) { seek(0, false); stepIdx = -1; } playing = !playing; holdUntil = 0; updatePlayButton(); };
+  $("#intro-go").onclick = () => { if (!playing) $("#play").click(); };
+  $("#algo-chip").onclick = () => { playing = false; updatePlayButton(); showIntro($("#intro").hidden); };
+  $("#next").onclick = () => stepTo(stepIdx + 1);
+  $("#prev").onclick = () => stepTo(stepIdx - 1);
+  $("#scrub").addEventListener("input", e => { showIntro(false); playing = false; seek(Number(e.target.value), false); updatePlayButton(); });
+  $("#log").addEventListener("click", e => { const b = e.target.closest("button"); if (b) stepTo(Number(b.dataset.step)); });
+  addEventListener("keydown", e => {
+    if (e.target.closest("input,select,textarea") || $("#view-simulation").hidden) return;
+    if (e.key === " ") { if (e.target.closest("button,summary")) return; e.preventDefault(); $("#play").click(); }
+    else if (e.key === "ArrowRight") { e.preventDefault(); stepTo(stepIdx + 1); }
+    else if (e.key === "ArrowLeft") { e.preventDefault(); stepTo(stepIdx - 1); }
+    else if (/^[1-7]$/.test(e.key)) loadScenario(D.scenarios[Number(e.key) - 1].key);
+  });
+  new ResizeObserver(fitCanvas).observe(canvas);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { ground = null; mapDirty = true; });
+  requestAnimationFrame(frame);
+}
+start();
+</script>
+</body>
+</html>

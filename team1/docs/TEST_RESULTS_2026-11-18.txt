@@ -1,0 +1,119 @@
+test_audit_log_export (test_fault_recovery.TestFaultRecovery.test_audit_log_export) ... ok
+test_cancel_from_fault (test_fault_recovery.TestFaultRecovery.test_cancel_from_fault) ... ok
+test_cannot_recover_with_active_fault (test_fault_recovery.TestFaultRecovery.test_cannot_recover_with_active_fault) ... ok
+test_clear_recover_and_resume (test_fault_recovery.TestFaultRecovery.test_clear_recover_and_resume) ... ok
+test_critical_fault_enters_fault (test_fault_recovery.TestFaultRecovery.test_critical_fault_enters_fault) ... ok
+test_duplicate_fault_ignored (test_fault_recovery.TestFaultRecovery.test_duplicate_fault_ignored) ... ok
+test_invalid_fault_rejected (test_fault_recovery.TestFaultRecovery.test_invalid_fault_rejected) ... ok
+test_unknown_clear_rejected (test_fault_recovery.TestFaultRecovery.test_unknown_clear_rejected) ... ok
+test_warning_blocks_resume_until_cleared (test_fault_recovery.TestFaultRecovery.test_warning_blocks_resume_until_cleared) ... ok
+test_warning_enters_hold (test_fault_recovery.TestFaultRecovery.test_warning_enters_hold) ... ok
+test_cancel_and_reset (test_mission_manager.MissionManagerTests.test_cancel_and_reset) ... ok
+test_cannot_complete_without_both_evidence (test_mission_manager.MissionManagerTests.test_cannot_complete_without_both_evidence) ... ok
+test_cannot_start_from_idle (test_mission_manager.MissionManagerTests.test_cannot_start_from_idle) ... ok
+test_invalid_payload_rejected (test_mission_manager.MissionManagerTests.test_invalid_payload_rejected) ... ok
+test_normal_mission (test_mission_manager.MissionManagerTests.test_normal_mission) ... ok
+test_pause_resume (test_mission_manager.MissionManagerTests.test_pause_resume) ... ok
+test_comms_loss_hold (test_subsystem_messages.TestSubsystemCommunication.test_comms_loss_hold) ... ok
+test_completion_requires_both_evidence (test_subsystem_messages.TestSubsystemCommunication.test_completion_requires_both_evidence) ... ok
+test_duplicate (test_subsystem_messages.TestSubsystemCommunication.test_duplicate) ... ok
+test_invalid_range (test_subsystem_messages.TestSubsystemCommunication.test_invalid_range) ... ok
+test_route_feasible (test_subsystem_messages.TestSubsystemCommunication.test_route_feasible) ... ok
+test_route_insufficient_range (test_subsystem_messages.TestSubsystemCommunication.test_route_insufficient_range) ... ok
+test_unknown_source_type (test_subsystem_messages.TestSubsystemCommunication.test_unknown_source_type) ... ok
+test_wrong_mission (test_subsystem_messages.TestSubsystemCommunication.test_wrong_mission) ... ok
+
+----------------------------------------------------------------------
+Ran 24 tests in 0.002s
+
+OK
+Mission state: VALIDATING
+Mission state: READY
+Mission state: EXECUTING
+Mission state: FAULT
+Mission state: VALIDATING
+Mission state: READY
+Mission state: EXECUTING
+Mission state: FAULT
+Mission state: CANCELLED
+Mission state: VALIDATING
+Mission state: READY
+Mission state: EXECUTING
+Mission state: FAULT
+Mission state: VALIDATING
+Mission state: READY
+Mission state: EXECUTING
+Mission state: FAULT
+Mission state: HOLD
+Mission state: EXECUTING
+Mission state: VALIDATING
+Mission state: READY
+Mission state: EXECUTING
+Mission state: FAULT
+Mission state: VALIDATING
+Mission state: READY
+Mission state: EXECUTING
+Mission state: FAULT
+Mission state: VALIDATING
+Mission state: READY
+Mission state: EXECUTING
+Mission state: VALIDATING
+Mission state: READY
+Mission state: EXECUTING
+Mission state: VALIDATING
+Mission state: READY
+Mission state: EXECUTING
+Mission state: HOLD
+Mission state: EXECUTING
+Mission state: VALIDATING
+Mission state: READY
+Mission state: EXECUTING
+Mission state: HOLD
+Mission state: VALIDATING
+Mission state: READY
+Mission state: CANCELLED
+Mission state: IDLE
+Mission state: VALIDATING
+Mission state: READY
+Mission state: EXECUTING
+Mission state: VALIDATING
+Mission state: REJECTED
+Mission state: VALIDATING
+Mission state: READY
+Mission state: EXECUTING
+Mission state: COMPLETED
+Mission state: VALIDATING
+Mission state: READY
+Mission state: EXECUTING
+Mission state: HOLD
+Mission state: EXECUTING
+Mission state: VALIDATING
+Mission state: READY
+Mission state: EXECUTING
+Mission state: HOLD
+Mission state: VALIDATING
+Mission state: READY
+Mission state: EXECUTING
+Mission state: COMPLETED
+Mission state: VALIDATING
+Mission state: READY
+Mission state: EXECUTING
+Mission state: VALIDATING
+Mission state: READY
+Mission state: EXECUTING
+Mission state: VALIDATING
+Mission state: READY
+Mission state: EXECUTING
+Mission state: REPLANNING
+Mission state: EXECUTING
+Mission state: VALIDATING
+Mission state: READY
+Mission state: EXECUTING
+Mission state: REPLANNING
+Mission state: HOLD
+Mission state: VALIDATING
+Mission state: READY
+Mission state: EXECUTING
+Mission state: VALIDATING
+Mission state: READY
+Mission state: EXECUTING

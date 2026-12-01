@@ -1,0 +1,84 @@
+PROJECT AEGIS  Team 2 Navigation & Autonomy  verification run
+Run 2026-11-30 02:47:32 CST   Python 3.13.18   command: python -m unittest discover -s tests -v
+Result: 40 of 40 passed in 9.0 s
+
+PASS  NAV-021  test_nav021_blocked_route_stops_replans_and_waits_for_team1
+        Stop, propose a detour, and move again only after Team 1 approves it.
+PASS  NAV-021  test_nav021_detour_refused_by_team1_keeps_the_vehicle_stopped
+        If Team 1's range gate refuses the detour, Navigation stays stopped.
+PASS  NAV-022  test_nav022_no_valid_route_is_reported_and_navigation_waits
+        No route after a block: report it, stop, and wait for Team 1's direction.
+PASS  NAV-023  test_nav023_no_stop_confirmation_raises_a_stop_fault
+        If Team 4 never confirms, Navigation reports a fault and never claims STOPPED.
+PASS  NAV-023  test_nav023_stopped_is_reported_only_after_team4_confirms
+        STOPPING on the request; STOPPED only once the vehicle is stationary.
+PASS  NAV-024  test_nav024_mission_update_replans_to_the_new_destination
+        An authorized change of destination is replanned and followed.
+PASS  NAV-025  test_nav025_a_degraded_link_does_not_stop_the_vehicle
+        Dropouts shorter than 3 s are not a lost link: the vehicle keeps driving.
+PASS  NAV-025  test_nav025_resume_is_automatic_and_the_loss_is_reported
+        When the link returns the loss is reported and movement resumes with no operator call.
+PASS  NAV-025  test_nav025_three_seconds_of_silence_is_a_lost_link_and_a_safe_stop
+        Navigation keeps driving at 2.8 s of silence and requests a stop at 3.0 s.
+PASS  NAV-026  test_nav026_team1_cannot_resume_while_our_fault_is_active
+        Team 1 refuses resume() while Navigation's position fault is still open.
+PASS  NAV-026  test_nav026_unreliable_position_stops_and_is_reported
+        Above 2.5 m of position error: stop, fault to Team 1, and no resume until it clears.
+PASS  NAV-001  test_nav001_accepts_a_valid_team1_mission
+        A Team 1 Mission becomes a tasking with ID, destination, priority and area.
+PASS  NAV-002  test_nav002_every_output_carries_the_active_mission_id
+        Every frame queued during IRON HAWK is tagged with the mission active at that moment.
+PASS  NAV-003  test_nav003_rejects_a_destination_outside_the_allowed_area
+        A destination outside the allowed operating area is refused at intake.
+PASS  NAV-003  test_nav003_rejects_an_unknown_destination_and_does_not_move
+        A mission Navigation cannot read is rejected, reported, and causes no movement.
+PASS  NAV-010  test_nav010_priority_is_carried_but_does_not_change_the_route
+        Priority is undefined by Team 1, so it must have no effect on planning.
+PASS  NAV-004  test_nav004_no_planning_or_movement_before_team1_authorizes
+        With the mission READY but not started, Navigation neither plans nor moves.
+PASS  NAV-005  test_nav005_only_team1_executing_authorizes
+        Authorization comes only from Team 1's EXECUTING state for a mission Team 1 sent.
+PASS  NAV-006  test_nav006_plans_from_the_vehicle_to_the_destination
+        The route starts at the vehicle position and ends at the mission destination.
+PASS  NAV-007  test_nav007_every_route_point_is_inside_the_allowed_area
+        Sampled every metre, both routes stay inside the area with clearance to spare.
+PASS  NAV-008  test_nav008_reports_when_no_valid_route_exists_at_the_start
+        Both crossings closed before the mission: no route, reported, no movement.
+PASS  NAV-009  test_nav009_route_avoids_a_known_obstacle
+        With the bridge known blocked, the route uses the ford and never enters the block.
+PASS  NAV-011  test_nav011_initial_route_within_the_time_limit
+        The first route is produced far inside the 10 second limit.
+PASS  NAV-012  test_nav012_stopping_distance_fits_inside_the_boundary_margin
+        Analysis: at cruise speed and Team 4's placeholder deceleration, the vehicle stops in less than the 10 m boundary margin.
+PASS  NAV-013  test_nav013_vehicle_never_leaves_the_area_or_touches_an_obstacle
+        Across all seven scenarios the true vehicle position is always on permitted ground.
+PASS  NAV-015  test_nav015_movement_commands_follow_the_route_within_limits
+        While NAVIGATING a movement command is issued every cycle, never above cruise speed.
+PASS  NAV-014  test_nav014_boundary_warning_inside_the_margin
+        Approaching Supply Point Bravo, a warning is reported once inside 10 m of the boundary.
+PASS  NAV-016  test_nav016_new_obstacle_information_is_checked_against_the_route
+        The cycle that sees the blocked bridge is the cycle that declares the route blocked.
+PASS  NAV-017  test_nav017_status_once_per_second_while_the_mission_is_active
+        Routine status is queued every second from authorization to arrival.
+PASS  NAV-018  test_nav018_status_carries_what_the_operator_display_needs
+        Each status has state, position, progress, distance remaining and link quality.
+PASS  NAV-019  test_nav019_arrival_only_inside_the_tolerance
+        Arrival is declared within 5 m and the vehicle comes to rest within 5 m.
+PASS  NAV-020  test_nav020_reports_completion_and_leaves_the_mission_to_team1
+        Team 1 accepts our ARRIVAL; the mission completes only when Team 1 says so.
+PASS  IF-T1    test_if_t1_all_six_team2_message_types_are_exercised
+        The scenarios use every message type Team 1 allows from Team 2.
+PASS  IF-T1    test_if_t1_every_frame_passes_team1_validation_after_a_json_round_trip
+        Each frame survives JSON and rebuilds into a SubsystemMessage Team 1's validate() accepts.
+PASS  IF-T1    test_if_t1_team1_accepts_every_frame_except_after_cancel
+        Team 1 accepts all delivered frames; the only refusals are the known DEF-02 case.
+PASS  IF-T3    test_if_t3_frames_are_small_and_held_while_the_link_is_down
+        Frames stay under 400 bytes; during the outage nothing is delivered, then the queue flushes.
+PASS  SYSTEM   test_state_machine_uses_only_the_twelve_documented_transitions
+        Every state change in every scenario is one of the 12 transitions in document 04.
+PASS  SYSTEM   test_team1_code_is_unmodified_and_its_own_tests_still_pass
+        Team 1's 38 tests pass with our package loaded beside their project.
+PASS  SYSTEM   test_iron_hawk_drives_team1_through_nine_of_its_ten_states
+        IRON HAWK takes Team 1's mission through hold, replanning, cancel, fault and completion (every Team 1 state except REJECTED).
+PASS  SYSTEM   test_scenarios_end_in_the_expected_states
+        Each scenario finishes with Navigation IDLE and Team 1 in the expected state.

@@ -1,0 +1,138 @@
+{
+ "planner": [
+  {
+   "case": "Base to Alpha",
+   "rows": [
+    {
+     "algorithm": "astar",
+     "grid_path_m": 537.1,
+     "length_m": 514.2,
+     "cells": 7999,
+     "ms": 59.3,
+     "waypoints": 5,
+     "extra_m": 0.0
+    },
+    {
+     "algorithm": "dijkstra",
+     "grid_path_m": 537.1,
+     "length_m": 514.2,
+     "cells": 37168,
+     "ms": 180.5,
+     "waypoints": 5,
+     "extra_m": 0.0
+    },
+    {
+     "algorithm": "greedy",
+     "grid_path_m": 589.8,
+     "length_m": 536.9,
+     "cells": 549,
+     "ms": 41.2,
+     "waypoints": 8,
+     "extra_m": 52.7
+    }
+   ]
+  },
+  {
+   "case": "Base to Bravo",
+   "rows": [
+    {
+     "algorithm": "astar",
+     "grid_path_m": 576.1,
+     "length_m": 557.6,
+     "cells": 6008,
+     "ms": 54.5,
+     "waypoints": 5,
+     "extra_m": 0.0
+    },
+    {
+     "algorithm": "dijkstra",
+     "grid_path_m": 576.1,
+     "length_m": 548.9,
+     "cells": 39705,
+     "ms": 202.6,
+     "waypoints": 6,
+     "extra_m": 0.0
+    },
+    {
+     "algorithm": "greedy",
+     "grid_path_m": 580.6,
+     "length_m": 552.0,
+     "cells": 268,
+     "ms": 32.1,
+     "waypoints": 5,
+     "extra_m": 4.5
+    }
+   ]
+  },
+  {
+   "case": "Detour to Alpha, bridge blocked",
+   "rows": [
+    {
+     "algorithm": "astar",
+     "grid_path_m": 533.5,
+     "length_m": 512.1,
+     "cells": 8180,
+     "ms": 46.9,
+     "waypoints": 6,
+     "extra_m": 0.0
+    },
+    {
+     "algorithm": "dijkstra",
+     "grid_path_m": 533.5,
+     "length_m": 512.1,
+     "cells": 36093,
+     "ms": 155.1,
+     "waypoints": 6,
+     "extra_m": 0.0
+    },
+    {
+     "algorithm": "greedy",
+     "grid_path_m": 535.2,
+     "length_m": 511.4,
+     "cells": 2430,
+     "ms": 27.9,
+     "waypoints": 6,
+     "extra_m": 1.7
+    }
+   ]
+  }
+ ],
+ "cell_size": [
+  {
+   "algorithm": "astar",
+   "grid_path_m": 536.7,
+   "length_m": 516.7,
+   "cells": 31146,
+   "ms": 261.7,
+   "waypoints": 5,
+   "cell_m": 1.0,
+   "grid_cells": 240000,
+   "build_ms": 1350,
+   "bridge_free_cells": 8
+  },
+  {
+   "algorithm": "astar",
+   "grid_path_m": 537.1,
+   "length_m": 514.2,
+   "cells": 7999,
+   "ms": 60.1,
+   "waypoints": 5,
+   "cell_m": 2.0,
+   "grid_cells": 60000,
+   "build_ms": 295,
+   "bridge_free_cells": 4
+  },
+  {
+   "algorithm": "astar",
+   "grid_path_m": 535.9,
+   "length_m": 512.8,
+   "cells": 1911,
+   "ms": 14.9,
+   "waypoints": 5,
+   "cell_m": 4.0,
+   "grid_cells": 15000,
+   "build_ms": 72,
+   "bridge_free_cells": 2
+  }
+ ]
+}
