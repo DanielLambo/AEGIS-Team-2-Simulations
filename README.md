@@ -7,7 +7,7 @@ Teams 3, 4 and 5 are Team 2 stand-ins (`integration/stubs.py`).
 ## Run it
 
 ```bash
-python -m unittest discover -s tests -v   # 44 verification tests
+python -m unittest discover -s tests -v   # 45 verification tests
 python trade_study.py                     # Sprint 3 trade studies
 python build_demo.py                      # run all 7 scenarios, write evidence + the demo page
 ```
@@ -42,6 +42,11 @@ To see the demo without running anything, open `AEGIS_Navigation_Demo.html` in t
   `StatusReporter.outbox`, in the cross-team envelope below. Each report first passes Team 1's own
   `validate()`. While the link is down, event frames are kept and only the newest routine status is
   kept; frames replayed after an outage carry `buffered: true`.
+- **In from Team 5 (IF-T5), agreed 30 Nov 2026:** `payload.interlock` (`departure_permitted`, `reason`)
+  on I6. Navigation will not depart while it is false, and treats a missing interlock as false
+  (NAV-027). It gates departure only: Team 5 sets it false by design once the vehicle is travelling,
+  so it never stops a moving vehicle. Payload problems during the trip go to the operator, who can
+  abort (through Team 1) or press E-STOP (through Team 4).
 - **Team 4 (IF-T4), from Team 4's answers of 30 Nov 2026:** `MoveCommand(speed_mps, steering_rate_rps)`
   or `StopRequest(reason)` out, at 5 Hz. In: the `t1.power_health` fields `actual_speed_mps`,
   one `brake_engaged` flag per motor, and `system_mode`. A stop is confirmed only when speed is 0.0

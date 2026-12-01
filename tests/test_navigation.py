@@ -324,6 +324,26 @@ class BehaviorRules(unittest.TestCase):
         fault = frames_of_type(h, "FAULT_REPORT")[0]["envelope"]["body"]
         self.assertEqual((fault["fault_code"], fault["severity"]), ("STOP_NOT_CONFIRMED", "CRITICAL"))
 
+    def test_nav027_no_departure_until_team5_permits_and_no_stop_after(self):
+        """Team 5's interlock holds departure; once moving, its false value never stops us."""
+        def script(h):
+            h.payload_set(False)
+            h.operator_mission("M-27", "Supply Point Alpha", 250)
+            yield h.after(1)
+            h.team1_start()
+            yield h.after(6)
+            h.payload_set(True)
+            yield h.when(h.arrival_accepted)
+        h = run_script(script)
+        secured = next(e["i"] for e in h.events if e["kind"] == "PAYLOAD" and "secured:" in e["text"]
+                       and "not" not in e["text"])
+        self.assertTrue(all(f[SPEED] == 0.0 for f in h.frames[:secured]))   # still until secured
+        held = [m for m in frames_of_type(h, "NAV_STATUS")
+                if m["envelope"]["body"].get("event") == "DEPARTURE_HELD"]
+        self.assertEqual(len(held), 1)
+        self.assertEqual(held[0]["envelope"]["body"]["reason"], "PAYLOAD_NOT_SECURED")
+        self.assertTrue(h.manager.navigation_arrived)          # interlock false while travelling
+
     def test_nav024_mission_update_replans_to_the_new_destination(self):
         """An authorized change of destination is replanned and followed."""
         def script(h):

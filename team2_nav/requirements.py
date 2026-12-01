@@ -34,4 +34,7 @@ REQUIREMENTS = {
     "NAV-025": ("Lost link: 3 s of silence, controlled safe stop, automatic resume, "
                 "report the loss when the link returns", "T3", "F4 F5"),
     "NAV-026": ("Unreliable position: stop, report, resume only when reliable", "T2", "F5 F4"),
+    # Added 30 Nov 2026 from Team 5's departure interlock (their AEG-511).
+    "NAV-027": ("Do not depart while Team 5's departure_permitted is false; it never stops "
+                "a moving vehicle", "T5", "F2"),
 }
