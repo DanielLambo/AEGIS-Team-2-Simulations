@@ -8,8 +8,8 @@ import math
 from team2_nav.config import (CRUISE_MPS, ESTOP_NAME, LINK_LOSS_S, MODE3_MPS, MODE3_NAME,
                               SENSOR_RANGE_M, TEAM4_MAX_ACCEL, TEAM4_MAX_DECEL,
                               TEAM4_MAX_TURN_RPS)
-from team2_nav.interfaces import (LinkStatus, MoveCommand, PositionFix, StopRequest,
-                                  VehicleFeedback)
+from team2_nav.interfaces import (LinkStatus, MoveCommand, PayloadInterlock, PositionFix,
+                                  StopRequest, VehicleFeedback)
 from team2_nav.world import shape_gap
 
 
@@ -52,6 +52,32 @@ class Team4Vehicle:
         """Mechanical brakes engage at zero speed and zero turn (fail-safe)."""
         brakes = self.speed == 0.0 and self.turn_rps == 0.0
         return VehicleFeedback(round(self.speed, 2), (brakes, brakes), self.mode)
+
+
+class Team5Payload:
+    """IF-T5. Team 5's payload controller, as far as Navigation sees it (payload.interlock).
+
+    Per Team 5's contract: departure is permitted only while the payload is SECURED and
+    the vehicle has not left; once the vehicle moves it becomes TRAVELLING and the flag
+    goes false by design.
+    """
+
+    def __init__(self):
+        self.secured = True
+        self.travelling = False
+
+    def interlock(self, vehicle):
+        if vehicle.speed > 0.0:
+            self.travelling = True
+        if self.travelling:
+            return PayloadInterlock(False, "TRAVELLING")
+        if not self.secured:
+            return PayloadInterlock(False, "PAYLOAD_NOT_SECURED")
+        return PayloadInterlock(True)
+
+    def new_mission(self):
+        """A new mission assignment re-secures the payload before the next departure."""
+        self.travelling = False
 
 
 class PositionSource:

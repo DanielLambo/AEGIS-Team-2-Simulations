@@ -212,8 +212,10 @@ OPEN_ITEMS = [
     ("OPEN-T4", "Team 4", "Limits, drive command and stop confirmation follow Team 4's 30 Nov answers; "
                           "exact message fields, steering sign and the Mode 3 name are our assumptions.",
      "2 m stopping distance at 2.0 m/s and 1.0 m/s2. Team 4's real transport is not connected."),
-    ("OPEN-T5", "Team 5", "Operator display content is not agreed.",
-     "Status already carries state, position, progress and link quality."),
+    ("OPEN-T5", "Team 5", "Operator display content is not fully matched: Team 5's nav.state also "
+                          "lists speed, ETA, route and at-origin.",
+     "Departure interlock agreed 30 Nov and implemented (NAV-027). Status carries state, position, "
+     "progress and link quality."),
 ]
 
 LESSONS = [

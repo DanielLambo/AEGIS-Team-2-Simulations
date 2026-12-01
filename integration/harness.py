@@ -19,7 +19,7 @@ from team2_nav.status import team1_message
 from team2_nav.trace import listen
 from team2_nav.world import SITE
 
-from .stubs import ObstacleSensor, PositionSource, Team3Link, Team4Vehicle
+from .stubs import ObstacleSensor, PositionSource, Team3Link, Team4Vehicle, Team5Payload
 
 DT = 0.2    # seconds per control cycle (5 Hz)
 
@@ -30,6 +30,7 @@ class Harness:
         self.manager = MissionManager()                  # Team 1, unmodified
         self.vehicle = Team4Vehicle(*SITE["start"])
         self.gps, self.sensor, self.link = PositionSource(), ObstacleSensor(), Team3Link()
+        self.payload = Team5Payload()
         self.ticks = 0
         self.frames, self.events, self.messages, self.hazards = [], [], [], []
         self.handed_over = set()        # mission IDs already given to Navigation
@@ -92,6 +93,7 @@ class Harness:
 
     def operator_mission(self, mission_id, destination, payload_lb):
         mission = Mission(mission_id, destination, payload_lb)
+        self.payload.new_mission()       # Team 5 secures the payload for the new assignment
         self.team1(f"receive_mission(Mission('{mission_id}', '{destination}', {payload_lb} lb))",
                    self.manager.receive_mission, mission, actor="OPERATOR")
 
@@ -156,6 +158,11 @@ class Harness:
                   "dropouts of about 1.4 s.", "DOWN": "Link down: no connection."}[physical],
                   physical=physical)
 
+    def payload_set(self, secured):
+        self.payload.secured = secured
+        self.note("TEAM5", "PAYLOAD", "Payload secured: departure permitted." if secured
+                  else "Payload not secured: departure not permitted.")
+
     def gps_set(self, sigma):
         self.gps.target = sigma
         self.note("WORLD", "GPS", f"Position source error heading to {sigma} m.")
@@ -205,7 +212,8 @@ class Harness:
             for hazard in self.hazards:
                 if hazard["name"] == name:
                     hazard["known_i"] = len(self.frames)
-        command = self.nav.step(self.t, fix, feedback, status, seen)
+        command = self.nav.step(self.t, fix, feedback, status, seen,
+                                self.payload.interlock(self.vehicle))
         self.vehicle.apply(command, DT)
 
         # Downlink (Navigation to Team 1): Team 3 takes whatever is in the outbox.

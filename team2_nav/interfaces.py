@@ -77,6 +77,13 @@ class StopRequest:       # a request, not proof of a stop
     reason: str
 
 
+# ---- IF-T5: Team 5 payload.interlock on I6 (agreed 30 Nov 2026) --------------
+@dataclass(frozen=True)
+class PayloadInterlock:  # gates departure only; it is false by design while travelling
+    departure_permitted: bool
+    reason: str = None
+
+
 @dataclass(frozen=True)
 class VehicleFeedback:   # the fields of Team 4's t1.power_health that Navigation reads
     actual_speed_mps: float

@@ -31,13 +31,14 @@ class BehaviorController:
         self.stop_fault = False
         self.detour = None           # route proposed to Team 1, not yet approved
         self.gave_up_on = None       # mission already reported as having no valid route
+        self.held_for_payload = None  # mission whose departure Team 5 is holding (reported once)
 
     # ---- the control cycle ---------------------------------------------------
     @block("F5", reqs="NAV-004 NAV-021 NAV-023 NAV-025 NAV-026", part="Behavior controller",
            iface="IF-T1 IF-T3 IF-T4", added=4,
            improved={5: "one cycle now reads Team 3 link status and Team 1 commands "
                         "before deciding, so a stop always wins over movement"})
-    def step(self, now, fix, feedback, link, detections=()):
+    def step(self, now, fix, feedback, link, detections=(), interlock=None):
         """One 5 Hz cycle: read every input, decide, return the command for Team 4."""
         self.now = self.reporter.clock = now
         self.watch_link(link)                          # IF-T3
@@ -49,7 +50,8 @@ class BehaviorController:
         if self.state is S.IDLE:
             mission = self.missions.tasking
             if (self.missions.authorized and self.clear_to_move()
-                    and mission.mission_id != self.gave_up_on):
+                    and mission.mission_id != self.gave_up_on
+                    and self.departure_permitted(interlock)):
                 self.on_authorized(fix)
         elif self.state is S.NAVIGATING:
             seen = self.follower.monitor(fix, self.grid, detections)
@@ -157,6 +159,25 @@ class BehaviorController:
         self.reporter.send("FAULT_REPORT", {
             "fault_code": "NO_VALID_ROUTE", "severity": "WARNING",
             "destination": self.missions.tasking.destination})
+
+    # ---- NAV-027 departure interlock (Team 5) -----------------------------------
+    @block("F2", reqs="NAV-027", part="Behavior controller", iface="IF-T5", added=6)
+    def departure_permitted(self, interlock):
+        """Team 5 must permit departure. Checked only before leaving, never while moving.
+
+        No interlock message counts as not permitted: the vehicle must never leave
+        with an unsecured payload.
+        """
+        if interlock is not None and interlock.departure_permitted:
+            return True
+        mission_id = self.missions.tasking.mission_id
+        if self.held_for_payload != mission_id:
+            self.held_for_payload = mission_id
+            reason = (interlock.reason if interlock else None) or "no payload interlock received"
+            self.reporter.send("NAV_STATUS", {"status": "IDLE", "event": "DEPARTURE_HELD",
+                                              "reason": reason})
+            emit("DEPARTURE_HELD", f"Authorized, but Team 5 does not permit departure: {reason}.")
+        return False
 
     # ---- F2 to F3: start of a mission -----------------------------------------
     @block("F2", reqs="NAV-004 NAV-006 NAV-008 NAV-011", part="Behavior controller",
