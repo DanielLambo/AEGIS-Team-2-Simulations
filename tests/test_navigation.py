@@ -199,6 +199,40 @@ class F3_RoutePlanning(unittest.TestCase):
         stopping = config.CRUISE_MPS ** 2 / (2 * config.TEAM4_MAX_DECEL)
         self.assertLess(stopping, config.BOUNDARY_MARGIN_M)
 
+    def test_nav012_team1_payload_limit_stays_below_team4_heavy_haul(self):
+        """Analysis: Team 1's 500 lb payload limit is 226.8 kg, under Team 4's 500 kg
+        heavy-haul threshold, so the 2.0 m/s nominal cap (not 1.5 m/s) applies to every
+        mission Team 1 can authorize."""
+        from mission_manager import MissionManager
+        heaviest_kg = MissionManager.MAX_PAYLOAD_LB * config.KG_PER_LB
+        self.assertAlmostEqual(heaviest_kg, 226.8, places=1)
+        self.assertLess(heaviest_kg, config.HEAVY_HAUL_KG)
+
+    def test_nav012_500_lb_boundary_delivers_and_heavier_never_moves(self):
+        """A 500 lb mission is accepted and delivered within the 2.0 m/s cap; at 500.1 lb
+        Team 1 rejects it and Navigation never commands movement."""
+        def mission_of(mission_id, payload_lb):
+            def script(h):
+                h.operator_mission(mission_id, "Supply Point Alpha", payload_lb)
+                yield h.after(2)
+                if h.manager.state is MissionState.READY:
+                    h.team1_start()
+                    yield h.when(h.arrival_accepted)
+                    yield from h.deliver_payload()
+                else:
+                    yield h.after(8)
+            return script
+
+        at_limit = run_script(mission_of("AEGIS-500", 500.0))
+        self.assertEqual(at_limit.manager.state.value, "COMPLETED")
+        moving = [f for f in at_limit.frames if f[CMD] == 1]
+        self.assertTrue(moving)
+        self.assertLessEqual(max(f[CMD_SPEED] for f in moving), config.CRUISE_MPS)
+
+        over = run_script(mission_of("AEGIS-501", 500.1))
+        self.assertEqual(over.manager.state.value, "REJECTED")
+        self.assertFalse([f for f in over.frames if f[CMD] == 1])
+
 
 class F4_GuideMovement(unittest.TestCase):
     def test_nav013_vehicle_never_leaves_the_area_or_touches_an_obstacle(self):

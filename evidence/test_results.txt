@@ -1,6 +1,6 @@
 PROJECT AEGIS  Team 2 Navigation & Autonomy  verification run
-Run 2026-11-30 21:04:17 CST   Python 3.14.7   command: python -m unittest discover -s tests -v
-Result: 47 of 47 passed in 4.1 s
+Run 2026-12-03 16:13:45 CST   Python 3.13.18   command: python -m unittest discover -s tests -v
+Result: 50 of 50 passed in 7.6 s
 
 PASS  NAV-021  test_nav021_blocked_route_stops_replans_and_waits_for_team1
         Stop, propose a detour, and move again only after Team 1 approves it.
@@ -48,8 +48,12 @@ PASS  NAV-009  test_nav009_route_avoids_a_known_obstacle
         With the bridge known blocked, the route uses the ford and never enters the block.
 PASS  NAV-011  test_nav011_initial_route_within_the_time_limit
         The first route is produced far inside the 10 second limit.
+PASS  NAV-012  test_nav012_500_lb_boundary_delivers_and_heavier_never_moves
+        A 500 lb mission is accepted and delivered within the 2.0 m/s cap; at 500.1 lb Team 1 rejects it and Navigation never commands movement.
 PASS  NAV-012  test_nav012_stopping_distance_fits_inside_the_boundary_margin
         Analysis: at Team 4's 2.0 m/s max speed and ~1.0 m/s2 braking, the vehicle stops in less than the 10 m boundary margin.
+PASS  NAV-012  test_nav012_team1_payload_limit_stays_below_team4_heavy_haul
+        Analysis: Team 1's 500 lb payload limit is 226.8 kg, under Team 4's 500 kg heavy-haul threshold, so the 2.0 m/s nominal cap (not 1.5 m/s) applies to every mission Team 1 can authorize.
 PASS  NAV-013  test_nav013_vehicle_never_leaves_the_area_or_touches_an_obstacle
         Across all seven scenarios the true vehicle position is always on permitted ground.
 PASS  NAV-015  test_nav015_movement_commands_follow_the_route_within_limits
@@ -86,6 +90,8 @@ PASS  IF-T4    test_if_t4_stop_is_confirmed_only_by_team4s_power_health_rule
         Team 4: stopped = speed 0.0 and both motor brakes engaged, or EMERGENCY_STOP mode.
 PASS  IF-T5    test_if_t5_messages_match_team5s_schema_exactly
         nav.state and nav.route_blocked carry exactly the fields Team 5's schema requires, with the right types. Checked against Team 5's own schema file, no packages needed.
+PASS  IF-T5    test_if_t5_messages_pass_team5s_full_schema_validator
+        With the jsonschema package installed, run Team 5's full schema on every Team 5 frame.
 PASS  IF-T5    test_if_t5_nav_state_shows_origin_moving_and_destination
         Team 5's payload controller sees at_origin, then moving, then at_destination stopped.
 PASS  SYSTEM   test_state_machine_uses_only_the_twelve_documented_transitions
