@@ -27,3 +27,24 @@ scenarios end as before, with zero cycles on forbidden ground.
 **Trade study re-check.** `python trade_study.py` reproduced the 30 Nov results exactly (same path
 lengths and cells searched for A*, Dijkstra and greedy); only run times differ, so the recorded
 evidence was left unchanged.
+
+## 4 Dec 2026 · GAP-02 updated with Team 1's answer on mission commands
+
+**Why.** GAP-02 still said Team 1 had only *proposed* sending mission commands to Team 2. Team 1
+answered on 4 Dec with the format and their plan for the demo.
+
+**What Team 1 said.** Commands use Team 1's own I6 command envelope, sent over Team 3. For the demo,
+their integration layer turns them into calls to our existing `receive()` and `authorize()`, so
+Team 2 needs no change. `UPDATE_MISSION` is sent only before a mission starts and carries the whole
+mission; the newest `msg_id` wins. A running mission is changed by cancelling it and assigning a new
+one. Team 1 asked for `RECEIVED` / `COMPLETED` / `REJECTED` acknowledgments, linked by `corr_id`.
+
+**Decision.** Build nothing before the demo, as Team 1 advised. The acknowledgments are deferred
+until after it.
+
+| File | Change |
+|---|---|
+| `narrative.py`, `README.md` | GAP-02 rewritten to record Team 1's 4 Dec answer. No code change. |
+| `demo/`, `AEGIS_Navigation_Demo.html` | Regenerated with `python build_demo.py` so the demo's open-items list matches. |
+
+**Result.** 50 of 50 tests pass. No behavior change.
