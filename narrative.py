@@ -201,10 +201,12 @@ OPEN_ITEMS = [
     ("GAP-01", "Team 1", "Team 1's Mission has no coordinates or allowed area.",
      "Site table resolves the destination name. Priority was dropped (NAV-010 deleted): "
      "Team 1 confirmed on 30 Nov it is unused."),
-    ("GAP-02", "Team 1", "Team 1 has no message addressed to Team 2 (authorize, cancel, update).",
-     "Team 1 proposed on 30 Nov to send START_MISSION, HOLD, RESUME, CANCEL_MISSION and UPDATE_MISSION "
-     "directly to Team 2. Until they ship it, Navigation reads Team 1's MissionState; "
-     "mission update (NAV-024) is verified at unit level only."),
+    ("GAP-02", "Team 1", "Team 1 sends START_MISSION, HOLD, RESUME, CANCEL_MISSION and UPDATE_MISSION "
+     "in its own I6 command envelope over Team 3; Navigation does not read that envelope yet.",
+     "Team 1 answered 4 Dec: for the demo their integration layer turns these commands into calls to "
+     "our receive() and authorize(), so no Team 2 change is needed. UPDATE_MISSION comes only before "
+     "a mission starts (newest msg_id wins), so mission update (NAV-024) is verified at unit level only. "
+     "The RECEIVED / COMPLETED / REJECTED acknowledgments Team 1 asked for come after the demo."),
     ("GAP-03", "Team 1", "No message types for no valid route, mission rejection or boundary warning.",
      "Mapped onto FAULT_REPORT codes and a NAV_STATUS event field."),
     ("OPEN-T3", "Team 3", "Frame format, size limit and the 1 Hz status rate are our proposal.",
