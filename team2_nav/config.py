@@ -33,6 +33,11 @@ APPROACH_DECEL = 0.8           # m/s2 used to slow down for arrival; Team 4 says
 TEAM4_MAX_DECEL = 1.0          # m/s2 Team 4 normal braking, used for a safe stop (was 1.5)
 TEAM4_MAX_ACCEL = 1.2          # m/s2 Team 4 upper acceleration (1.0 to 1.2)
 TEAM4_MAX_TURN_RPS = math.radians(45.0)   # 45 deg/s, confirmed by Team 4
+HEAVY_HAUL_KG = 500.0          # Team 4: above 500 kg (up to 1,000 kg) the cap is 1.5 m/s
+HEAVY_HAUL_MPS = 1.5           # Not applied: Team 1 accepts at most 500 lb (226.8 kg), so
+                               # every mission Navigation can receive is under 500 kg
+                               # (checked by test_nav012_team1_payload_limit_...)
+KG_PER_LB = 0.45359237
 STEER_GAIN = 5.0               # 1/s: heading error to steering rate, closed in one 5 Hz cycle
 # Team 2 assumptions Team 4 did not specify:
 #   a positive steering_rate_rps turns left (counter-clockwise)

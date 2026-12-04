@@ -7,7 +7,7 @@ Teams 3, 4 and 5 are Team 2 stand-ins (`integration/stubs.py`).
 ## Run it
 
 ```bash
-python -m unittest discover -s tests -v   # 48 verification tests (47 run, 1 needs jsonschema)
+python -m unittest discover -s tests -v   # 50 verification tests (49 run, 1 needs jsonschema)
 python trade_study.py                     # Sprint 3 trade studies
 python build_demo.py                      # run all 7 scenarios, write evidence + the demo page
 ```
@@ -52,6 +52,8 @@ To see the demo without running anything, open `AEGIS_Navigation_Demo.html` in t
   one `brake_engaged` flag per motor, and `system_mode`. A stop is confirmed only when speed is 0.0
   and both brakes are engaged, or `system_mode == "EMERGENCY_STOP"`. Limits: 2.0 m/s nominal,
   1.0 m/s in Mode 3, about 1.0 m/s² braking, 1.2 m/s² acceleration, 45 deg/s turn.
+  Team 4's heavy-haul cap (1.5 m/s above 500 kg) never applies: Team 1 accepts at most
+  500 lb (226.8 kg), so the 2.0 m/s cap holds for every mission (two NAV-012 tests).
   Our assumptions (not stated by Team 4): positive steering rate turns left, Mode 3 is reported as
   `system_mode == "MODE_3"`, and the field names above are used as written.
 
